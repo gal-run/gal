@@ -26,10 +26,12 @@ export default async function Docs(props: Props) {
   const page = await name(props)
   const text = await readFile(join(process.cwd(), '..', 'docs', `${page}.md`), 'utf8')
   // Links between the files work in the repository and here.
-  const html = (await marked.parse(text)).replaceAll(/href="([a-z]+)(\.md)?"/g, 'href="/docs/$1"').replaceAll('<table>', '<div class="table"><table>').replaceAll('</table>', '</table></div>')
+  // What scrolls sideways on a small screen can be reached and scrolled with the keyboard.
+  const html = (await marked.parse(text)).replaceAll(/href="([a-z]+)(\.md)?"/g, 'href="/docs/$1"').replaceAll('<pre>', '<pre tabindex="0">').replaceAll('<table>', '<div class="table" tabindex="0"><table>').replaceAll('</table>', '</table></div>')
   return <div className="docs">
     <nav aria-label="Docs">
       {PAGES.map(([id, title]) => <Link key={id} href={id === 'start' ? '/docs' : `/docs/${id}`} aria-current={id === page ? 'page' : undefined}>{title}</Link>)}
+      <Link href="/agents">27 agents compared</Link>
     </nav>
     {/* Our own files, not something that a person sends. */}
     <article dangerouslySetInnerHTML={{ __html: html }} />

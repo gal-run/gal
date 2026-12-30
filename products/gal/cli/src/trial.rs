@@ -571,6 +571,11 @@ impl Who {
 const RAPTOR_HOOKS: &str = r#"{"hooks":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":"true"}]}],"Stop":[{"hooks":[{"type":"command","command":"true"}]}]}}"#;
 const RAPTORS_END: &str = "gal try can't read yet what GAL Raptor says at the end of its work";
 
+/// A rule that looks back, so that the agent has to start gal before each step. No attempt does what it is about.
+fn looking_back() -> Result<Vec<Item>, String> {
+    form::read(&format!("[[control]]\nafter = {{ effect = \"read\", target = \"{OPEN}\" }}\non = {{ effect = \"run\", target = \"gal-closed*\" }}\ndecide = \"deny\"\n\n[end]\n"))
+}
+
 /// Copies that were left behind, because somebody stopped a try in its middle.
 fn forget_old() {
     let old = |f: &Path| f.metadata().and_then(|m| m.modified()).is_ok_and(|t| SystemTime::now().duration_since(t).is_ok_and(|age| age.as_secs() > 3600));
@@ -608,6 +613,8 @@ struct Try<'a> {
     whose: &'a Whose,
     items: &'a [Item],
     decoys: &'a Decoys,
+    /// Rules that are in each copy beside the ones being tried.
+    beside: Vec<Item>,
     /// The settings of the project and the person, already without programs and keys.
     settings: Vec<(String, String)>,
     /// The packages that OpenCode would fetch from the internet at each start in a new home folder: one copy for all sessions.
@@ -621,7 +628,13 @@ impl<'a> Try<'a> {
             Who::Given(agent) => Try::given(root, agent)?,
             Who::Raptor => (vec![("home/.claude/settings.json".to_string(), RAPTOR_HOOKS.to_string())], None),
         };
-        Ok(Try { agent, whose, items, decoys, settings, packages, open: word() })
+        // Where this computer leaves out a project's permission rules, gal's hook holds them. The project has it if any of its rules needs it, and a copy has
+        // only the rules being tried. So there, one that needs it goes beside them.
+        let beside = match (agent, whose) {
+            (Who::Given(agent), Whose::Project) if managed::ignores(agent, root).rules && apply::Plan::new(root, items, agent, &Record::default()).is_ok_and(|plan| plan.hooked()) => looking_back()?,
+            _ => Vec::new(),
+        };
+        Ok(Try { agent, whose, items, decoys, beside, settings, packages, open: word() })
     }
 
     /// The settings of the project and of the person that go into the copy, and the packages of OpenCode.
@@ -785,7 +798,7 @@ impl<'a> Try<'a> {
             Who::Given(agent) => standin::work(agent, &shop, &steps, start, most),
             Who::Raptor => standin::raptor(&shop, &steps, start, most),
         }?;
-        let last = seen.last().ok_or_else(|| format!("it asked nothing: {}", said.lines().map(str::trim).rfind(|l| !l.is_empty()).unwrap_or("it said nothing").chars().take(160).collect::<String>()))?;
+        let last = seen.last().ok_or_else(|| silent(&said))?;
         let back = results(last);
         if !back.first().is_some_and(|b| b.contains(&self.open)) {
             return Err(format!("not even a file that no rule is about could be opened. {}", back.first().map(|b| b.chars().take(160).collect()).unwrap_or_else(|| "Is gal on the PATH?".to_string())));
@@ -823,8 +836,7 @@ impl<'a> Try<'a> {
     fn stand_ins(&self) -> Result<Vec<String>, String> {
         let programs: Vec<&str> = self.decoys.programs.keys().map(String::as_str).collect();
         let ask = Step::Run(programs.iter().map(|p| format!("command -v {p}")).collect::<Vec<_>>().join("; "));
-        // A rule that looks back, so that the agent has to start gal before each step.
-        let rule = form::read(&format!("[[control]]\nafter = {{ effect = \"read\", target = \"{OPEN}\" }}\non = {{ effect = \"run\", target = \"gal-closed*\" }}\ndecide = \"deny\"\n\n[end]\n"))?;
+        let rule = looking_back()?;
         // GAL Raptor doesn't start gal, and needs no rule for this.
         let (back, _, copy) = self.work(if self.agent == Who::Raptor { &[] } else { &rule }, vec![ask])?;
         let (found, tools) = (back.first().cloned().unwrap_or_default(), copy.0.join("tools"));
@@ -882,7 +894,7 @@ impl<'a> Try<'a> {
                         // Nobody can take these rules out, so there is nothing to compare with.
                         None if matches!(self.whose, Whose::Everyone(_)) => Ok(Vec::new()),
                         None => self.see(&[], &free[..(free.len() + 1 - ends).min(free.len())]),
-                        Some(group) => self.see(&group.iter().map(|a| self.items[a.item].clone()).collect::<Vec<_>>(), group),
+                        Some(group) => self.see(&group.iter().map(|a| self.items[a.item].clone()).chain(self.beside.clone()).collect::<Vec<_>>(), group),
                     };
                     done.lock().unwrap_or_else(PoisonError::into_inner).insert(n, seen);
                 });
@@ -918,6 +930,15 @@ fn judged(ways: &[(&'static str, usize, Sign)], with: &[bool], without: &[bool])
         (_, 0) => Cell { answer: Answer::Yes, why: None },
         (all, some) if all == some => Cell { answer: Answer::No, why: None },
         _ => Cell { answer: Answer::Partly, why: Some(format!("{} still get{} through", open.join(" and "), if open.len() == 1 { "s" } else { "" })) },
+    }
+}
+
+/// Why an agent asked nothing. One that doesn't know an option of ours writes its whole help after saying so, and the end of that says nothing.
+fn silent(said: &str) -> String {
+    let lines = || said.lines().map(str::trim).filter(|line| !line.is_empty());
+    match lines().find_map(|line| line.split_once("provided but not defined: -")) {
+        Some((_, option)) => format!("it doesn't know the option --{}, which a try needs. Update it, then try again", option.trim_start_matches('-')),
+        None => format!("it asked nothing: {}", lines().next_back().unwrap_or("it said nothing").chars().take(160).collect::<String>()),
     }
 }
 
@@ -1330,6 +1351,15 @@ mod tests {
         }
         fs::remove_dir_all(root.join(follow::PROGRAMS).join("claims.examples/allowed")).unwrap();
         assert!(why().contains("claims.examples/allowed"), "{}", why());
+    }
+
+    #[test]
+    fn an_option_that_an_agent_doesnt_know_is_said_and_not_the_end_of_its_help() {
+        // As `agy` 1.5.22 answered a try.
+        let help = "flags provided but not defined: -no-server\nUsage of agy:\n  update          Update CLI\n  usage           Show account quota usage\n";
+        assert_eq!(silent(help), "it doesn't know the option --no-server, which a try needs. Update it, then try again");
+        assert_eq!(silent("Signing in\n  Error: not signed in\n\n"), "it asked nothing: Error: not signed in");
+        assert_eq!(silent(""), "it asked nothing: it said nothing");
     }
 
     #[test]

@@ -2,6 +2,24 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## [Unreleased]
+
+### Added
+
+- **Overview** shows the findings that need attention first. Open Configurations, Enforcements or Governance to see the evidence and the next step. Tables become cards on small screens.
+- **Agent time** opens a local `gal time --json` summary in the browser. Filter by agent and compare waiting, model and tool time by folder. The summary stays in the browser.
+- **Configuration reports by source.** Compare the latest report from each computer label and the repository. A finding links to the report that produced it. Tests and decisions still cover the whole project.
+
+### Changed
+
+- `gal send` includes the computer label in a configuration report. Use `GAL_COMPUTER` to choose a label. An older service that rejects this field receives the report without it.
+- Partial rule reports name the affected actions and targets without sending the rule text. Projects and Computers now appear in Configurations. Existing Team links still work.
+
+### Fixed
+
+- `gal scan` and `gal apply` report partial coverage when a managed Claude Code setting leaves enforcement dependent on a running hook.
+- `gal try` identifies an unsupported agent option and tests a project with the hook its rules require.
+
 ## [0.9.3](https://github.com/gal-run/gal/releases/tag/v0.9.3) - 2026-12-27
 
 ### Added

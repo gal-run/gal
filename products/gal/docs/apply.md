@@ -82,7 +82,7 @@ So `gal apply` also lets Claude Code and Codex ask `gal` before each command. It
 
 - **Only Claude Code asks a person here.** An `ask` that Codex's own rules can't say becomes a refusal, and so does every `ask` in Gemini CLI, Antigravity CLI and OpenCode. Gemini CLI could ask. But when it runs by itself, as in `gemini -p`, it waits for an answer for ever, and it doesn't tell `gal` which of the two it is. Antigravity CLI lets an `ask` through when it runs with `--dangerously-skip-permissions`.
 - **Codex sees a file only when a command names it**, where its sandbox can't close it: with `ask`, with more than 100 files, and in a rule that looks back. The same holds for web addresses.
-- **A company can switch off a project's rules** in Claude Code (`allowManagedPermissionRulesOnly`). Claude Code doesn't say so. `gal scan` does.
+- **A company can switch off a project's rules** in Claude Code (`allowManagedPermissionRulesOnly`). Claude Code doesn't say so. `gal scan` does. Where `gal` has to run anyway, it refuses there itself. For a rule that it only says why about, its hook lets the action go on when `gal` gives no answer, so `gal scan` says *partly*.
 - **`allow` in Codex, Gemini CLI, Antigravity CLI and OpenCode.** They decide by themselves what they allow.
 - **`allow` without an owner and a date.** Add [both](format.md#who-decided-and-until-when).
 - **A check at the end in OpenCode.** It has no moment at which a program can refuse that.

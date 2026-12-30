@@ -94,7 +94,7 @@ The step installs `gal` where only an administrator can write, gives the rules t
 
 Elsewhere, install `gal` [for everyone](#for-everyone-on-a-computer) and run `sudo gal join company.gal --key KEY --everyone`. We haven't tried this with agents in their makers' clouds.
 
-`gal send` tells your team which number a computer has. The web app shows it under Computers: where the newest rules count, where they are old, and which computer nobody has heard of for a week.
+`gal send` tells your team which number a computer has. The web app shows it on the Configurations page, under Computers: where the newest rules count, where they are old, and which computer nobody has heard of for a week.
 
 ## For everyone on a computer
 

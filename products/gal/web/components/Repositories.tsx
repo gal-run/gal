@@ -1,12 +1,6 @@
 import { Github } from 'lucide-react'
-import type { Repositories as Found } from '@/lib/api'
-
-const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`
-
-function ago(iso: string) {
-  const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60_000))
-  return minutes < 1 ? 'just now' : minutes < 120 ? `${many(minutes, 'minute', 'minutes')} ago` : `${Math.round(minutes / 60)} hours ago`
-}
+import { ago, type Repositories as Found } from '@/lib/api'
+import { many } from '@/lib/world'
 
 /** The way to connect the team's repositories, or what was found in them. A team that already sends its projects gets only a line about it. */
 export function Repositories({ found, team, sends }: { found: Found; team?: string; sends: boolean }) {

@@ -1,0 +1,98 @@
+.timePage {
+  --strong: var(--ink);
+  --secondary: var(--muted);
+  --panel: var(--raised);
+  --keyline: var(--line);
+  --canvas: var(--paper);
+  --signal: var(--yes);
+  --curve: .75rem;
+  --band-0: #c36b19;
+  --band-1: #147761;
+  --band-2: #5862c4;
+  --band-3: #909ba9;
+  max-width: 59rem;
+  margin: 0 auto;
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) {
+  .timePage { --band-0: #ffb557; --band-1: #44c6a0; --band-2: #a6a9ff; --band-3: #8c96a4 }
+}
+.timeHeader, .timeActions, .timeFilters, .timeFilters label, .timeName, .timeActions button, .timeCard dt {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.timeHeader, .timeFilters { flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem }
+.timeHeader h1 { margin: 0 }
+.timePage p { margin: .5rem 0; color: var(--secondary); max-width: 68ch }
+.timeActions { flex-wrap: wrap; margin: 1.25rem 0 1.75rem }
+.timeActions button, .timeFilters select {
+  min-height: 44px;
+  border: 1px solid var(--keyline);
+  border-radius: .6rem;
+  background: var(--canvas);
+  padding: 0 .875rem;
+  color: var(--strong);
+  font: inherit;
+  font-size: .9375rem;
+  cursor: pointer;
+}
+.timeActions button:first-of-type { background: var(--strong); color: var(--canvas); font-weight: 600; border-color: transparent }
+.timePage button:hover, .timeFilters select:hover { border-color: var(--signal); box-shadow: 0 0 0 1px var(--signal) }
+.timePage .timeError { color: var(--no); margin-bottom: 1rem }
+.timeHelp, .timeEmpty, .timeCard, .timeList { border-radius: var(--curve); border: 1px solid var(--keyline) }
+.timeHelp, .timeEmpty { background: var(--panel); padding: 1.5rem; max-width: 46rem }
+.timeHelp h2 { margin-top: 0 }
+.timeHelp pre { color: var(--strong); background: var(--canvas); padding: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: .5rem }
+.timeFilters { font-size: .9375rem; color: var(--secondary); margin-bottom: .8rem }
+.timeFilters h2, .timeFilters strong { color: var(--strong); margin: 0 }
+.timeFilters select { padding: .25rem .6rem }
+.timeCard { display: grid; align-items: center; grid-template-columns: minmax(11rem, 2fr) 3fr; gap: 7%; padding: 1.5rem 6% }
+.timeRing { width: min(100%, 14rem); margin: auto; display: grid; place-items: center; text-align: center }
+.timeRing svg, .timeRing div { grid-area: 1 / 1 }
+.timeRing svg { transform: rotate(-90deg); width: 100%; display: block; overflow: visible }
+.timeRing span, .timeList dt { font-size: .875rem; color: var(--secondary) }
+.timeRing strong { display: block; font-size: clamp(1rem, 2.3vw, 1.55rem); line-height: 1.2; letter-spacing: -.03em; overflow-wrap: anywhere; max-width: 13ch }
+.timePage dl, .timePage dd { margin: 0 }
+.timeCard dl > div { display: grid; grid-template-columns: 1fr auto 3.4rem; gap: .75rem; padding: .8rem 0; align-items: center }
+.timeCard dl > div + div, .timeList details + details { border-top: 1px solid var(--keyline) }
+.timeCard i { border-radius: .2rem; width: .72rem; height: .72rem; flex: none }
+.timeCard dd { text-align: right; font-weight: 600 }
+.timeCard dd:last-child { color: var(--secondary); font-weight: 400 }
+.timeList summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) minmax(6rem, 2.3fr) minmax(5rem, auto) 1rem;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 3.65rem;
+  padding: .8rem 1.2rem;
+}
+.timeList summary::-webkit-details-marker { display: none }
+.timeList summary::after { content: ''; width: .45rem; height: .45rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); color: var(--secondary); justify-self: center }
+.timeList details[open] summary::after { transform: rotate(225deg) }
+.timeList summary:hover, .timeList details[open] { background: var(--panel); border-radius: var(--curve) }
+.timeList strong { font-weight: 600; text-align: right }
+.timeName { min-width: 0; overflow-wrap: anywhere }
+.timeName svg { flex: none; color: var(--secondary) }
+.timeBar { display: flex; background: var(--keyline); border-radius: 4px; height: .75rem; overflow: hidden }
+.timeList dl { display: grid; grid-template-columns: repeat(4, 1fr); padding: .2rem 1.2rem 1rem; gap: .5rem }
+.timePage .timeNote { font-size: .875rem; margin: 1.2rem 0; max-width: 78ch }
+@media (max-width: 870px) {
+  .timeCard { grid-template-columns: 1fr; padding: 1.2rem; gap: .75rem }
+  .timeRing { width: 11.5rem }
+  .timeRing strong { font-size: 1.3rem }
+  .timeList summary { grid-template-columns: 1fr auto .7rem; gap: .8rem; padding: .9rem }
+  .timeBar { grid-column: 1 / -1; grid-row: 2 }
+  .timeList dl { grid-template-columns: 1fr 1fr; padding-inline: .9rem }
+}
+@media (max-width: 460px) {
+  .timeCard { padding: 1rem .8rem }
+  .timeCard dl > div { font-size: .875rem; gap: .35rem; grid-template-columns: 1fr auto 2.4rem }
+  .timeCard dt { gap: .35rem }
+  .timeActions button { flex: auto; justify-content: center }
+  .timeHelp { padding: .95rem }
+  .timeFilters { font-size: .875rem }
+}
+.timePage .sourceBadge { display: inline-flex; gap: .5rem; align-items: center; font-size: .875rem; background: var(--panel); border-radius: 1rem; padding: .4rem .7rem }

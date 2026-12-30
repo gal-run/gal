@@ -7,6 +7,7 @@ const policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src
 const moved = {
   '/dashboard': '/', '/devices': '/computers', '/get-started': '/', '/github/setup': '/projects', '/onboarding': '/',
   '/settings': '/team', '/signup': '/login', '/start': '/', '/welcome': '/',
+  '/computers': '/configurations', '/accounts': '/team',
 }
 
 const config: NextConfig = {
@@ -16,7 +17,10 @@ const config: NextConfig = {
   // For the image: one folder with only what the app needs (../Dockerfile).
   output: process.env.GAL_IMAGE ? 'standalone' : undefined,
   outputFileTracingRoot: __dirname,
-  redirects: async () => Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: false })),
+  redirects: async () => [
+    { source: '/projects', has: [{ type: 'query', key: 'installation_id' }], destination: '/configurations', permanent: false },
+    ...Object.entries(moved).map(([source, destination]) => ({ source, destination, permanent: false })),
+  ],
   headers: async () => process.env.NODE_ENV === 'production'
     ? [{ source: '/:path*', headers: [{ key: 'Content-Security-Policy', value: policy }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }]
     : [],

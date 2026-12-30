@@ -336,6 +336,17 @@ fn a_dry_run_writes_nothing_and_tells_what_doesnt_arrive() {
     }
 }
 
+/// The report that `gal send` brings names what doesn't arrive, by what it does and on what, and never by its words.
+#[test]
+fn the_scan_names_the_items_that_dont_arrive() {
+    let p = Project::new("[[guidance]]\nsay = \"Use pnpm.\"\n\n[[guidance]]\nevents = 3\nset = { effort = \"low\" }\n\n[[control]]\non = { effect = \"send\" }\ndecide = \"ask\"\nsay = \"Only Dana sends.\"\n\n[end]\n");
+    p.apply(&["--for", "claude"]);
+    let report: Value = serde_json::from_slice(&p.gal(&["scan", "--json", "--for", "claude"], None).stdout).unwrap();
+    let cell = &report["arrives"][0]["agents"]["claude-code"];
+    assert_eq!(cell["why"], "3 of 4 items don't arrive, or not fully: say send, ask send, set (gal apply --dry-run says why)", "{cell}");
+    assert!(!report.to_string().contains("Only Dana sends"));
+}
+
 /// `*` stands for the folder too, so `**/.env` begins one folder further down. In other files that is often different.
 #[test]
 fn a_file_in_the_top_folder_that_a_rule_leaves_out_is_named() {
@@ -975,6 +986,12 @@ fn rules_that_a_company_switched_off_dont_arrive() {
     // And when the programs are switched off as well, nothing is left.
     p.put("../home/managed/managed-settings.d/a.json", "{\"allowManagedHooksOnly\": true, \"allowManagedPermissionRulesOnly\": true}");
     assert_eq!(says(&p), "no");
+    // Where gal only says why, only gal refuses there, and its hook lets the action go on when gal gives no answer. So the rule holds in part.
+    fs::remove_file(p.root.join("../home/managed/managed-settings.d/a.json")).unwrap();
+    p.put("../home/managed/managed-settings.json", "{\"allowManagedPermissionRulesOnly\": true}");
+    p.put(FILE, &format!("{rule}say = \"Ask a person.\"\n\n[end]\n"));
+    assert!(p.apply(&[]).contains("only a working gal refuses it here"));
+    assert_eq!((says(&p), p.does("claude", "Read", json!({ "file_path": "secrets/k" }))), (json!("partly"), "deny".into()));
 }
 
 #[test]

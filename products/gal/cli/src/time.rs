@@ -23,7 +23,7 @@ use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-const USAGE: &str = "usage: gal time [FOLDER or SESSION.jsonl] [--days N]
+const USAGE: &str = "usage: gal time [FOLDER or SESSION.jsonl] [--days N] [--json]
 
 Shows where the time of your agents went: waiting for your answer, programs running, the model at work,
 and after the agent had stopped, for each folder in which a session was started. Below it, the tokens that each
@@ -32,6 +32,8 @@ model read and wrote. It reads the lists that Claude Code, Codex and GAL Raptor 
   FOLDER          only the sessions that were started in it, or below it
   SESSION.jsonl   one session
   --days N        the last N days. 7 if you don't say
+  --json          local Agent time summary, including folder names but no parent paths
+  --stdin         one session on standard input, with --json only (64 MiB maximum)
 
 Of the lists it takes the times, the names of tools and models, the counts of tokens and the folders, never a text.
 Nothing leaves this computer.";
@@ -166,7 +168,11 @@ fn codex(line: &Value, in_turn: &mut bool) -> Option<Step> {
 
 /// Reads one list. `None` if it can't be read. Of a helper's list only the tokens count, not the time.
 fn read(list: &Path, agent: Option<&'static str>) -> Option<Session> {
-    let mut lines = BufReader::new(fs::File::open(list).ok()?).split(b'\n').map_while(Result::ok).peekable();
+    decode(fs::File::open(list).ok()?, agent, true)
+}
+
+fn decode(input: impl Read, agent: Option<&'static str>, tokens: bool) -> Option<Session> {
+    let mut lines = BufReader::new(input).split(b'\n').map_while(Result::ok).peekable();
     // A list of Codex begins with where the session was started.
     let first: Value = lines.peek().and_then(|line| serde_json::from_slice(line).ok()).unwrap_or_default();
     let (as_codex, about) = (first["type"] == "session_meta", &first["payload"]);
@@ -181,7 +187,7 @@ fn read(list: &Path, agent: Option<&'static str>) -> Option<Session> {
         if line["type"] == "turn_context" {
             model = word(&line["payload"]["model"]);
         }
-        let used = if !as_codex { claude_used(&line) } else if line["payload"]["type"] == "token_count" { codex_used(&line, &model, &mut sum) } else { None };
+        let used = if !tokens { None } else if !as_codex { claude_used(&line) } else if line["payload"]["type"] == "token_count" { codex_used(&line, &model, &mut sum) } else { None };
         if let Some(used) = used {
             // The lines of one answer follow each other, and the last has all of it.
             if session.used.last().is_some_and(|last| last.id == used.id) {
@@ -393,30 +399,65 @@ fn tokens(models: BTreeMap<String, [u64; 4]>) -> String {
     out
 }
 
-fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
+/// Preserve distinct folders with the same last component. IDs belong to this
+/// report only. The original name is never serialized as a key.
+#[derive(Default, serde::Serialize)]
+struct TimeRow {
+    sessions: usize,
+    ms: [i64; 4],
+}
+
+fn label(folder: &str) -> String {
+    let leaf = folder.rsplit(['/', '\\']).next().unwrap_or("");
+    let name: String = leaf.trim().chars().filter(|c| {
+        !c.is_control() && !matches!(c, '\u{061c}' | '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{206f}' | '\u{feff}' | '\u{e0000}'..='\u{e007f}')
+    }).take(64).collect();
+    if name.trim().is_empty() || name == "." || name == ".." { "Unnamed".into() } else { name }
+}
+
+fn tells(asked: Option<PathBuf>, days: u64, json: bool, stdin: bool) -> Result<String, String> {
+    if stdin && (!json || asked.is_some()) {
+        return Err("--stdin needs --json and no path".into());
+    }
     let one = asked.as_ref().filter(|path| path.is_file());
     let root = match (&asked, one) {
         (Some(folder), None) => Some(folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?),
         _ => None,
     };
-    let since = if one.is_some() { i64::MIN } else { watch::now() * 1000 - days as i64 * 86_400_000 };
+    let single = one.is_some() || stdin;
+    let since = if single { i64::MIN } else { watch::now() * 1000 - days as i64 * 86_400_000 };
     let lists: Vec<_> = match one {
+        None if stdin => Vec::new(),
+        // The desktop file picker authorizes a single file. Helpers only contribute
+        // token counts, which the time summary doesn't use.
+        Some(file) if json => vec![(None, file.clone())],
         Some(file) => std::iter::once(file.clone()).chain(helpers(std::slice::from_ref(file))).map(|list| (None, list)).collect(),
         None => lists(since).into_iter().map(|(agent, list)| (Some(agent), list)).collect(),
     };
     let (mut total, mut waits) = ([0; 4], Vec::new());
     let mut agents: BTreeMap<&str, usize> = BTreeMap::new();
     let mut folders: BTreeMap<String, [i64; 4]> = BTreeMap::new();
+    let mut groups: BTreeMap<String, BTreeMap<&str, TimeRow>> = BTreeMap::new();
     // By model: how many answers, and the tokens read, read from the cache, and written.
     let mut models: BTreeMap<String, [u64; 4]> = BTreeMap::new();
     let mut counted = HashSet::new();
-    let mut sessions = read_all(&lists);
+    let mut sessions = if stdin {
+        const LIMIT: usize = 64 * 1024 * 1024;
+        let mut input = Vec::new();
+        std::io::stdin().lock().take(LIMIT as u64 + 1).read_to_end(&mut input).map_err(|_| "can't read session")?;
+        if input.len() > LIMIT {
+            return Err("session exceeds 64 MiB".into());
+        }
+        vec![decode(&input[..], None, false).ok_or("can't read session")?]
+    } else {
+        read_all(&lists)
+    };
     mark_copies(&mut sessions);
     for mut session in sessions {
         if root.as_ref().is_some_and(|root| !Path::new(&session.folder).starts_with(root)) {
             continue;
         }
-        for used in session.used.into_iter().filter(|used| used.at >= since) {
+        for used in session.used.into_iter().filter(|used| !json && used.at >= since) {
             if counted.insert(used.id) {
                 let sum = models.entry(clean(if used.model.is_empty() { "not said" } else { &used.model })).or_default();
                 *sum = [sum[0] + 1, sum[1] + used.read, sum[2] + used.cached, sum[3] + used.wrote];
@@ -426,10 +467,34 @@ fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
         if spent == [0; 4] {
             continue;
         }
+        if json {
+            // A standalone rollout does not identify which of the two agents produced it.
+            let agent = if single && session.agent == "Codex" { "Codex format" } else { session.agent };
+            let row = groups.entry(session.folder).or_default().entry(agent).or_default();
+            row.sessions += 1;
+            for (sum, elapsed) in row.ms.iter_mut().zip(spent) {
+                *sum = sum.checked_add(elapsed).ok_or("time range too large")?;
+            }
+            continue;
+        }
         let folder = folders.entry(folder_name(&session.folder)).or_default();
         (0..4).for_each(|n| (total[n], folder[n]) = (total[n] + spent[n], folder[n] + spent[n]));
         *agents.entry(session.agent).or_default() += 1;
         waits.extend(waited);
+    }
+    if json {
+        let mut rows = Vec::new();
+        for (i, (folder, by_agent)) in groups.into_iter().enumerate() {
+            for (agent, row) in by_agent {
+                rows.push(serde_json::json!({
+                    "group": i + 1, "folder": label(&folder), "agent": agent,
+                    "sessions": row.sessions, "ms": row.ms
+                }));
+            }
+        }
+        let window = (!single).then_some(days);
+        let report = serde_json::json!({"schema":"gal.time/1", "days":window, "rows":rows});
+        return Ok(format!("{report}\n"));
     }
     let when = match one {
         Some(_) => "in this session".to_string(),
@@ -477,6 +542,7 @@ fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
 
 pub fn run(args: Vec<String>) -> i32 {
     let (mut asked, mut days) = (None, watch::DAYS);
+    let (mut json, mut stdin) = (false, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -484,6 +550,8 @@ pub fn run(args: Vec<String>) -> i32 {
                 println!("{USAGE}");
                 return 0;
             }
+            "--json" if !json => json = true,
+            "--stdin" if !stdin => stdin = true,
             "--days" => match args.next().and_then(|n| n.parse::<u64>().ok()) {
                 Some(n) => days = n.clamp(1, 365),
                 None => {
@@ -498,7 +566,7 @@ pub fn run(args: Vec<String>) -> i32 {
             _ => asked = Some(PathBuf::from(arg)),
         }
     }
-    match tells(asked, days) {
+    match tells(asked, days, json, stdin) {
         Ok(text) => {
             print!("{text}");
             0

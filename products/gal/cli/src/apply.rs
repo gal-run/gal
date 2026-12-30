@@ -361,6 +361,8 @@ const SANDBOX: [&str; 4] = ["default_permissions", "permissions", "sandbox_mode"
 pub struct Plan {
     pub agent: Agent,
     ways: Vec<Found>,
+    /// Each item without its words, in the order of `ways`: a report names those that don't arrive.
+    names: Vec<String>,
     wrote: Wrote,
     changes: Vec<Change>,
     /// The tool servers of the project, and why this agent can't have one.
@@ -402,6 +404,11 @@ fn text_of(root: &Path, path: &str) -> Result<Option<String>, String> {
 const ON_THIS_COMPUTER: &str = "the settings on this computer switch off";
 
 impl Plan {
+    /// Does the agent ask gal at every step, to carry one of these items?
+    pub fn hooked(&self) -> bool {
+        !self.wrote.follows.is_empty()
+    }
+
     /// The items that the agent's own settings hold, and gal only where it is sure.
     pub fn helps(&self) -> &BTreeSet<usize> {
         &self.wrote.helps
@@ -580,6 +587,8 @@ impl Plan {
         for (n, way) in ways.iter_mut().enumerate() {
             match way {
                 Ok((Way::Rules(..) | Way::Theirs, _)) if ignores.rules && !carried => *way = Err(format!("{ON_THIS_COMPUTER} a project's permission rules")),
+                // gal carries it there, but its hook for a rule that it only explains lets the action go on when gal gives no answer.
+                Ok((Way::Rules(..) | Way::Theirs, why @ None)) if ignores.rules && wrote.tells => *why = Some(format!("only a working gal refuses it here, because {ON_THIS_COMPUTER} a project's permission rules")),
                 // The agent's own rules carry it, and not what gal adds to them.
                 Ok((Way::Rules(decision, _, true), why)) if ignores.hooks => {
                     let half = if *decision == Decision::Allow { "it doesn't end on its date" } else { "it holds only for the agent's own tools" };
@@ -591,7 +600,8 @@ impl Plan {
             }
         }
         let asked = !ignores.hooks && !(wrote.helps.is_empty() && wrote.follows.is_empty());
-        Ok(Plan { agent, ways, wrote, changes, servers, recorded, asked })
+        let names = items.iter().map(named).collect();
+        Ok(Plan { agent, ways, names, wrote, changes, servers, recorded, asked })
     }
 
     /// What is ours in the files of this agent when only these changes were made.
@@ -609,12 +619,17 @@ impl Plan {
 
     /// The answer for all items together.
     pub fn cell(&self) -> Cell {
-        let (none, half) = (self.ways.iter().filter(|w| w.is_err()).count(), self.ways.iter().filter(|w| matches!(w, Ok((_, Some(_))))).count());
-        match (none, half) {
-            (0, 0) => Cell { answer: Answer::Yes, why: None },
-            (n, _) if n == self.ways.len() => Cell { answer: Answer::No, why: Some("nothing in it can be told to this agent".into()) },
-            _ => Cell { answer: Answer::Partly, why: Some(format!("{} of {} items don't arrive, or not fully: gal apply --dry-run says which", none + half, self.ways.len())) },
+        let missing: Vec<&str> = self.ways.iter().zip(&self.names).filter(|(way, _)| !matches!(way, Ok((_, None)))).map(|(_, name)| name.as_str()).collect();
+        if missing.is_empty() {
+            return Cell { answer: Answer::Yes, why: None };
         }
+        if self.ways.iter().all(Result::is_err) {
+            return Cell { answer: Answer::No, why: Some("nothing in it can be told to this agent".into()) };
+        }
+        // Three by name: the services take no line that is longer than 500 bytes.
+        let more = missing.len().checked_sub(3).filter(|n| *n > 0).map_or(String::new(), |n| format!(" and {n} more"));
+        let named = missing.iter().take(3).copied().collect::<Vec<_>>().join(", ");
+        Cell { answer: Answer::Partly, why: Some(format!("{} of {} items don't arrive, or not fully: {named}{more} (gal apply --dry-run says why)", missing.len(), self.ways.len())) }
     }
 }
 
@@ -892,6 +907,29 @@ pub(crate) fn unique(names: impl Iterator<Item = String>) -> Vec<String> {
         if *n > 1 { format!("{name} ({n})") } else { name }
     };
     names.map(one).collect()
+}
+
+/// An item without its words, which stay on this computer: what it does, and on what.
+fn named(item: &Item) -> String {
+    let does = item.then.get("decide").and_then(Value::as_str).or_else(|| item.word().map(|(word, _)| word)).unwrap_or("?");
+    let on = item.on.iter().flat_map(|on| ["by", "effect", "target"].iter().filter_map(|k| on.get(*k).and_then(Value::as_str)));
+    let name = [does].into_iter().chain(on).collect::<Vec<_>>().join(" ");
+    // The service counts bytes. Keep a valid UTF-8 prefix even for long non-ASCII targets.
+    let mut end = name.len().min(80);
+    while !name.is_char_boundary(end) {
+        end -= 1;
+    }
+    name[..end].to_owned()
+}
+
+#[test]
+fn report_labels_fit_the_service_and_never_split_utf8() {
+    let mut items = form::read("[[control]]\non = { effect = \"read\", target = \"folder\" }\ndecide = \"deny\"\n\n[end]\n").unwrap();
+    let item = &mut items[0];
+    for (target, expected) in [("a".repeat(70), "a".repeat(70)), ("a".repeat(71), "a".repeat(70)), ("界".repeat(80), "界".repeat(23))] {
+        item.on.as_mut().unwrap().insert("target".into(), Value::String(target));
+        assert_eq!(named(item), format!("deny read {expected}"));
+    }
 }
 
 /// An item in a few words.

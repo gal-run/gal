@@ -104,6 +104,67 @@ fn has(said: &str, lines: &[&str]) {
 }
 
 #[test]
+fn stdin_uses_one_open_file_and_never_discovers_other_sessions() {
+    let dir = home(0);
+    let path = ".claude/projects/-work-shop/one.jsonl";
+    let input = fs::File::open(dir.path().join(path)).unwrap();
+    let output = Command::new(BIN).args(["time","--json","--stdin"]).env_clear().env("HOME",dir.path()).stdin(input).output().unwrap();
+    assert!(output.status.success());
+    let (_, expected) = time(dir.path(), &["--json",path]);
+    assert_eq!(output.stdout, expected.as_bytes());
+    assert!(output.stderr.is_empty());
+    assert_eq!(time(dir.path(), &["--stdin"]).0,2);
+    assert_eq!(time(dir.path(), &["--json",path,"--stdin"]).0,2);
+}
+
+#[test]
+fn json_uses_the_same_times_without_parents_or_messages() {
+    let dir = home(0);
+    let (code, said) = time(dir.path(), &["--json"]);
+    assert_eq!(code, 0);
+    assert!(!said.contains("work"));
+    assert_eq!(serde_json::from_str::<Value>(&said).unwrap(), json!({
+        "schema":"gal.time/1", "days":7,
+        "rows":[
+            {"group":1,"folder":"api","agent":"Codex","sessions":1,"ms":[300000,1200000,960000,3600000]},
+            {"group":2,"folder":"shop","agent":"Claude Code","sessions":2,"ms":[1800000,3600000,3120000,36600000]},
+            {"group":2,"folder":"shop","agent":"GAL Raptor","sessions":1,"ms":[0,0,1800000,0]}
+        ]
+    }));
+    let (_, one) = time(dir.path(), &[".codex/sessions/2026/12/26/rollout-one.jsonl","--json"]);
+    let report: Value = serde_json::from_str(&one).unwrap();
+    assert!(report["days"].is_null());
+    assert_eq!(report["rows"][0]["agent"],"Codex format");
+    assert_eq!(report["rows"].as_array().unwrap().len(),1);
+    let aged = home(9 * 24 * 60);
+    let (_, out) = time(aged.path(), &["--days","1","--json"]);
+    assert_eq!(serde_json::from_str::<Value>(&out).unwrap(),json!({"schema":"gal.time/1","days":1,"rows":[]}));
+    assert_eq!(time(dir.path(), &["--json","--json"]).0,2);
+}
+
+#[test]
+fn reports_keep_namesakes_separate_even_after_sanitizing_the_labels() {
+    let dir = folder();
+    let start = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+    for (i, path) in ["/SECRET-A/design","C:\\SECRET-B\\design","/SECRET-C/de\u{202e}sign"].iter().enumerate() {
+        write(&dir.path().join(format!(".codex/sessions/2026/12/26/rollout-{i}.jsonl")), &[
+            json!({"type":"session_meta","payload":{"cwd":path}}),
+            json!({"type":"event_msg","timestamp":at(start,5),"payload":{"type":"task_started"}}),
+            json!({"type":"event_msg","timestamp":at(start,3),"payload":{"type":"task_complete"}}),
+        ]);
+    }
+    let (_, out) = time(dir.path(), &["--json"]);
+    let report: Value = serde_json::from_str(&out).unwrap();
+    let rows = report["rows"].as_array().unwrap();
+    assert_eq!(rows.len(),3);
+    for (i, row) in rows.iter().enumerate() {
+        assert_eq!(row["group"],i+1);
+        assert_eq!(row["folder"],"design");
+        assert_eq!(row["ms"],json!([0,0,120000,0]));
+    }
+}
+
+#[test]
 fn the_time_of_all_three_agents_is_added_up_by_folder() {
     let dir = home(0);
     let (code, said) = time(dir.path(), &[]);

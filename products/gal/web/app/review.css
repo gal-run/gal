@@ -1,0 +1,83 @@
+/* The app runs with its own palette when the host supplies no Gravity theme. */
+body[data-gravity] {
+  --canvas: var(--gravity-bg, var(--paper));
+  --panel: var(--gravity-surface, var(--raised));
+  --keyline: var(--gravity-border, var(--line));
+  --strong: var(--gravity-text, var(--ink));
+  --secondary: var(--gravity-text-muted, var(--muted));
+  --signal: var(--gravity-accent, var(--yes));
+  --curve: var(--gravity-radius-md, .75rem);
+  font-family: var(--gravity-font-sans, Inter, system-ui, sans-serif);
+  background: var(--canvas);
+  color: var(--strong);
+}
+body[data-gravity] main { max-width: 78rem }
+main h1 { overflow-wrap: anywhere; letter-spacing: -.035em }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline-offset: 3px }
+.reportHeading, .reportSource p:first-child { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.reportHeading { margin-bottom: .5rem }
+.reportHeading h1, .reportSource p { margin: 0; max-width: none }
+.sourceBadge { display: inline-flex; align-items: center; gap: .5rem; padding: .375rem .75rem; border-radius: 2rem; background: var(--panel); border: 1px solid var(--keyline); font-size: .875rem; font-weight: 500; overflow-wrap: anywhere }
+.sourceBadge svg { color: var(--yes); flex: none }
+.reportSource, .scopeNote { max-width: none; font-size: .875rem; overflow-wrap: anywhere; color: var(--secondary); background: var(--panel); border-left: .25rem solid var(--signal); border-radius: 0 var(--curve) var(--curve) 0; padding: .75rem 1rem }
+.reportSource { display: grid; gap: .25rem; margin-top: 1rem }
+.reportSource strong { color: var(--strong); font-weight: 600 }
+.reportSource time { font-variant-numeric: tabular-nums; font-size: .8125rem }
+.tiles { gap: .875rem; margin-top: 1.5rem }
+.tiles a { gap: .375rem; background: var(--panel); border-color: var(--keyline); padding: 1rem 1.125rem; border-radius: var(--curve); overflow-wrap: anywhere }
+.tiles .label { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; color: var(--strong) }
+.tiles .label svg { flex: none; color: var(--secondary) }
+.tiles .label svg:last-child { margin-left: auto }
+.tileQuestion { font-size: .8125rem; color: var(--secondary) }
+.tileQuestion::first-letter { text-transform: uppercase }
+.tiles .answer { padding-top: .625rem; border-top: 1px solid var(--keyline); margin-top: .375rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25 }
+.tiles .answer svg, .sign svg { border-radius: 50%; background: color-mix(in srgb, currentColor 11%, transparent); padding: .25rem; width: 1.5rem; height: 1.5rem; flex: none }
+.tiles .under, .needs .meta { color: var(--secondary) }
+.attention { margin-top: 2rem }
+.chips a[aria-current] { color: var(--strong); background: color-mix(in srgb, var(--signal) 12%, var(--canvas)); box-shadow: inset 0 0 0 1px var(--signal) }
+.panel { scroll-margin-block-start: 1rem }
+.attention h2 { font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: .875rem }
+.needs { gap: 0; border: 1px solid var(--keyline); border-radius: var(--curve) }
+.needs li { padding: 1rem 1.125rem; border: 0; border-radius: 0; background: var(--canvas); align-items: start }
+.needs li:first-child { border-radius: var(--curve) var(--curve) 0 0 }
+.needs li:last-child { border-radius: 0 0 var(--curve) var(--curve) }
+.needs li + li { border-top: 1px solid var(--keyline) }
+.needs .sign { padding: 0 }
+.needs .title { font-size: .9375rem; line-height: 1.5; font-weight: 600 }
+.needs .meta { margin-top: .25rem; overflow-wrap: anywhere }
+.needs .page { align-self: center; text-underline-offset: .2em }
+.needs .next { min-width: 0; align-self: center; font-size: .875rem; overflow-wrap: anywhere }
+.needs .next .command { background: var(--panel); border-color: var(--keyline) }
+@media (min-width: 701px) {
+  body[data-gravity] > aside { background: var(--panel); padding-top: 1.75rem; border-right-color: var(--keyline) }
+  nav.main a[aria-current] { color: var(--strong); background: color-mix(in srgb, var(--signal) 10%, var(--panel)); box-shadow: inset 3px 0 var(--signal); font-weight: 600 }
+  body[data-gravity] nav.main a { min-height: 44px; font-size: .9375rem }
+  .needs li:focus-within, .needs li:hover { background: color-mix(in srgb, var(--signal) 4%, var(--canvas)) }
+}
+@media (min-width: 1101px) {
+  .needs li { grid-template-columns: 1.5rem minmax(0, 1fr) minmax(0, .92fr) 8rem }
+}
+@media (max-width: 1000px) {
+  .tiles { grid-template-columns: 1fr; gap: .625rem }
+  .tiles a { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .125rem .75rem; align-items: start; padding: .875rem }
+  .tiles .answer { grid-column: 2; grid-row: 1; padding: 0; margin: 0; border: 0; font-size: 1.0625rem }
+  .tiles .label svg:last-child { display: none }
+  .tileQuestion, .tiles .under { grid-row: 2 }
+  .tiles .under { grid-column: 2 }
+  .needs li { padding: .875rem; gap: .5rem .75rem }
+}
+@media (max-width: 460px) {
+  .tiles a { grid-template-columns: minmax(0, 1fr) }
+  .tiles .label svg:last-child { display: block }
+  .tiles .under, .tiles .answer { grid-column: 1; grid-row: auto }
+  .tileQuestion { display: none }
+  .tiles .answer { margin-top: .375rem }
+  .reportHeading { align-items: start }
+  .reportSource p:first-child { gap: .25rem }
+}
+.otherReports { border: 1px solid var(--keyline); background: var(--canvas); border-radius: var(--curve); padding: 1rem 1.125rem; margin-block: .75rem }
+.otherReports ul { list-style: none; margin: 0; padding: 0 }
+.otherReports li { display: grid; grid-template-columns: minmax(0,1fr) 9rem auto; gap: .5rem; padding: .625rem; border-top: 1px solid var(--keyline); overflow-wrap: anywhere }
+.otherReports li:has([aria-current]) { background: var(--panel); box-shadow: inset 3px 0 var(--signal) }
+.otherReports time { color: var(--secondary); font-size: .875rem }
+@media (max-width: 970px) { .otherReports li { grid-template-columns: 1fr; gap: .125rem } }

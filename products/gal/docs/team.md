@@ -48,12 +48,12 @@ Such a program can ask who somebody is: `GET /auth/me` with their cookie says th
 
 ## Connect your repositories
 
-Then nobody has to send anything. On the Projects page, an owner of the organization installs your GitHub App and chooses the repositories. Each one with files for agents becomes a project, and is read again a few minutes after a push.
+Then nobody has to send anything. On the Configurations page, an owner of the organization installs your GitHub App and chooses the repositories. Each one with files for agents becomes a project, and is read again a few minutes after a push.
 
 It lists the names of the files in a repository, and opens only those that `gal scan` opens: the instructions, skills and settings of your agents. [`gal scan --needs`](scan.md#which-files-it-opens) prints that list for a folder. What it says about them is the same as if you had run `gal send` there.
 
 1. Give your GitHub App two more permissions, for repositories: *Contents: read-only* and *Metadata: read-only*. Let it be installed on other accounts if they aren't all yours.
-   If the app asks for an authorization during the installation, that is fine: whoever has installed it comes back to the Projects page.
+   If the app asks for an authorization during the installation, that is fine: whoever has installed it comes back to the Configurations page.
 2. On the page of the app, generate a private key. Put the file where only this service can read it.
 3. Start the repositories API beside the others. `make run` does it when it has the name of that file.
 
@@ -70,10 +70,10 @@ make run
 | `GAL_REPOSITORIES_URL` | where the accounts API finds this service | port 8415 of this computer |
 
 - **What holds isn't known from here,** because no agent runs in this service. [`gal try`](try.md) says that on a computer.
-- **The newest report counts.** If somebody sends a project of the same name from a computer, it takes the place of the one from GitHub until the next push.
-- **What you take away at GitHub goes here too:** a repository, or the whole app. Only the record of who decided stays, and says that the rules are gone: nobody can make it go with a push. A project that a computer has sent since then stays too. A renamed repository counts as a new one, so its record starts again.
+- **Configuration reports are kept separately.** Open a project in Configurations to compare the latest GitHub report with the latest report for each computer label. Removing the repository leaves the computer reports in place.
+- **What you take away at GitHub goes here too:** a repository, or the whole app. Only the record of who decided stays, and says that the rules are gone: nobody can make it go with a push. A renamed repository counts as a new one, so its record starts again.
 - **Very large repositories:** this service looks at the first 5,000 files of a project, in the order of their names, and at most 8 folders deep. `gal scan` on a computer looks at up to 50,000, and 16 folders deep. If GitHub doesn't list a repository at once, it goes folder by folder until it has them.
-- **Some aren't read:** archived repositories, those with too many folders or links on the way to those 5,000, and those with more than 500 files for agents. A name that another repository already has here, such as `_github` beside `.github`, waits until that one is gone. One that takes longer than two minutes is tried again after an hour. The Projects page names all but the archived ones.
+- **Some aren't read:** archived repositories, those with too many folders or links on the way to those 5,000, and those with more than 500 files for agents. A name that another repository already has here, such as `_github` beside `.github`, waits until that one is gone. One that takes longer than two minutes is tried again after an hour. The Configurations page names all but the archived ones.
 
 ## Send for a team
 

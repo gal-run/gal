@@ -1,6 +1,6 @@
 import { Said } from '@/components/Answers'
 import { Command } from '@/components/Command'
-import { day, time, type Guard } from '@/lib/api'
+import { ago, day, type Guard } from '@/lib/api'
 
 const ORDER = ['no', 'not known', 'yes']
 
@@ -11,16 +11,15 @@ export function Asks({ guards, days }: { guards: Guard[]; days: number }) {
   return <section>
     <h2>Do your agents ask gal?</h2>
     <div className="table" role="region" aria-label="Do your agents ask gal?" tabIndex={0}>
-      <table className="asks">
-        <thead><tr><th scope="col">Agent</th><th scope="col">Asks</th><th scope="col">Last asked</th><th scope="col">Refused in {days} days</th><th scope="col">Computer</th><th scope="col">Sent</th></tr></thead>
+      <table className="asks cards">
+        <thead><tr><th scope="col">Agent</th><th scope="col">Asks</th><th scope="col">Last asked</th><th scope="col">Refused in {days} days</th><th scope="col">Computer</th></tr></thead>
         <tbody>
           {rows.map((one, n) => <tr key={n}>
             <th scope="row">{one.agent}</th>
-            <td><Said answer={one.asks} why={one.why} /></td>
-            <td>{one.asked_at ? time(one.asked_at) : '—'}</td>
-            <td>{one.refusals}{one.refused_at && <small>last on {day(one.refused_at)}</small>}</td>
-            <td>{one.computer}</td>
-            <td>{time(one.sent_at)}</td>
+            <td data-label="Asks"><Said answer={one.asks} why={one.why} /></td>
+            <td data-label="Last asked">{one.asked_at ? ago(one.asked_at) : '—'}</td>
+            <td data-label={`Refused in ${days} days`}>{one.refusals}{one.refused_at && <small>last on {day(one.refused_at)}</small>}</td>
+            <td data-label="Computer">{one.computer}<small>sent {ago(one.sent_at)}</small></td>
           </tr>)}
         </tbody>
       </table>
@@ -29,6 +28,6 @@ export function Asks({ guards, days }: { guards: Guard[]; days: number }) {
       <p>An agent that doesn&apos;t ask follows only what its own settings hold. On that computer, give it the rules again:</p>
       <Command>gal apply</Command>
     </>}
-    <p className="note">Times are in UTC. To keep this up to date while your agents work: <code>gal send --keep</code></p>
+    <p className="note">To keep this up to date while your agents work: <code>gal send --keep</code></p>
   </section>
 }

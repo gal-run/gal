@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 export default async function Login({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   if (!accounts()) notFound()
   const [{ redirect: to, force_select: choose }, status] = await Promise.all([searchParams, getStatus()])
-  if (status?.user && choose !== 'true') redirect('/projects')
+  if (status?.user && choose !== 'true') redirect('/overview')
   // The accounts API looks at `redirect` again, and lets it lead only to a page of this app. The button has the address that GitHub
   // sends people back to: under another name of this computer, the browser would keep its cookie from that one.
   const asked = new URLSearchParams({ ...(typeof to === 'string' && { redirect: to }), ...(choose === 'true' && { force_select: 'true' }) })

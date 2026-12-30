@@ -1,4 +1,4 @@
-// Command configurations-api is the service behind the web app. It keeps the reports that `gal send` brings, one for each project, and answers what the
+// Command configurations-api is the service behind the web app. It keeps the reports that `gal send` brings, one per source in each project, and answers what the
 // studies know about 27 coding agents. It has no database and makes no requests of its own: the reports are files in one folder.
 package main
 
@@ -87,7 +87,12 @@ func newHandler(store Store, computers Computers, token string) (http.Handler, e
 	mux.Handle("DELETE /v1/projects/{id}", api.Allowed(token, store, Store.remove))
 	mux.Handle("GET /v1/computers", api.Allowed(token, computers, Computers.list))
 	mux.Handle("PUT /v1/computers/{id}", api.Allowed(token, computers, Computers.put))
-	api.Everything(mux, token, api.Shelves{"projects": store.folder, "computers": computers.folder}, api.AtOnce)
+	api.Everything(mux, token, api.Shelves{"projects": store.folder, "computers": computers.folder}, func(r *http.Request, clear func() error) error {
+		lane := store.lanes.Of(string(store.For(r.Header.Get(api.Team)).folder))
+		lane.Lock()
+		defer lane.Unlock()
+		return clear()
+	})
 	// A page of another site can't use somebody's browser to write here.
 	return mux, nil
 }

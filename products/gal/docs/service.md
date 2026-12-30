@@ -36,8 +36,8 @@ The services speak plain HTTP. For a team, put them behind something that adds H
 | Request | What you get |
 |---|---|
 | `GET /v1/projects` | every project, those with most to fix first |
-| `GET /v1/projects/{name}` | one report |
-| `PUT /v1/projects/{name}` | stores a report, as `gal scan --json` prints it |
+| `GET /v1/projects/{name}` | the latest report and, when present, reports from other sources in `others` |
+| `PUT /v1/projects/{name}` | stores a `gal scan --json` report with an optional `computer` label |
 | `GET /v1/computers` | every computer with [your company's rules](company.md): which number it has, and whether the newest ones count there |
 | `PUT /v1/computers/{computer}` | stores what a computer says about them |
 | `GET /v1/agents` | what the documentation of 27 agents says |
@@ -78,6 +78,8 @@ Each change is one line in a record. The web app marks those that make something
 It keeps no copy of what the others know. It can also bring this [to CISO Assistant](register.md#ciso-assistant).
 
 ## What they keep
+
+Configurations keeps [one report per source](send.md) for each project. Older files without source labels remain readable. Back up the data directory before upgrading. Older writers replace the entire project file and can discard reports from other sources. Avoid mixing service versions that write to the same directory.
 
 `GET /healthz` says whether a service runs, and at the web app [whether all of them do](server.md#keep-it-safe-and-new). Each refuses a report with anything in it that doesn't belong there. What they keep are files in one folder, so a copy of the folder is a backup, and deleting a file removes what it holds.
 

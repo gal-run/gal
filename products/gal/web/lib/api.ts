@@ -16,8 +16,10 @@ export interface Loads { version: string; files: string[]; pick: string; folders
 export type Answer = 'yes' | 'partly' | 'no' | 'not known'
 export interface Row { name: string; files: number; agents: Record<string, { answer: Answer; why?: string }> }
 export interface Fix { what: string; do: string; is_command: boolean }
-export interface Report { project: string; agents: { id: string; name: string }[]; agents_found: boolean; arrives: Row[]; fixes: Fix[]; documentation_read: string }
-export interface Project { id: string; sent_at: string; report: Report }
+export interface Report { project: string; agents: { id: string; name: string }[]; agents_found: boolean; arrives: Row[]; fixes: Fix[]; documentation_read: string; computer?: string }
+export interface Snapshot { sent_at: string; from?: string; source?: string; report: Report }
+export interface Project extends Snapshot { id: string; others?: Snapshot[] }
+export const originName = (p: Snapshot) => p.from === 'github' ? 'GitHub repository' : p.report.computer || 'Unnamed computer'
 export interface Summary { id: string; name: string; sent_at: string; agents: string[]; to_fix: number }
 
 /** Does the newest set of a company's rules count on this computer? */
@@ -29,7 +31,7 @@ export interface Held { computer: string; agent: string; state: State; why?: str
 /** Does an agent on one computer ask gal before it does something? A service that is older than this app doesn't say. */
 export interface Guard { computer: string; agent: string; asks: 'yes' | 'no' | 'not known'; why?: string; asked_at?: string; refused_at?: string; refusals: number; sent_at: string }
 export interface Refused { at: string; computer: string; agent: string; rules: string[] }
-export interface Proofs { days: number; rules: { name: string; states: Held[] }[]; guards?: Guard[]; refused?: Refused[] }
+export interface Proofs { name: string; days: number; rules: { name: string; states: Held[] }[]; guards?: Guard[]; refused?: Refused[] }
 export interface ProofLine { id: string; holds: number; open: number; unknown: number; quiet?: number }
 
 /** What the governance API says: who decided, until when, and what changed. */
@@ -89,5 +91,15 @@ export const getDecisionLines = async () => list(await read<DecisionLine[]>('/v1
 /** What was found at GitHub. Only a team can have connected something, so without a sign-in there is nothing to ask for. */
 export const getRepositories = async () => (accounts() ? list(await signedIn<Repositories>('/v1/repositories')) : null)
 
+/** How long ago, in the words that a reader says: a report is as old as this. */
+export function ago(iso: string) {
+  const minutes = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60_000))
+  if (minutes < 1) return 'just now'
+  if (minutes < 60) return `${minutes} ${minutes === 1 ? 'minute' : 'minutes'} ago`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `${hours} ${hours === 1 ? 'hour' : 'hours'} ago`
+  const days = Math.round(hours / 24)
+  return days === 1 ? 'yesterday' : `${days} days ago`
+}
 export const time = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
 export const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

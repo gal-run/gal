@@ -12,14 +12,14 @@ gal send --stop               stop that
 
 It sends:
 
-- **What arrives:** the names of your files and the answers, as `gal scan --json` prints them.
+- **What arrives:** the names of your files and the answers, as `gal scan --json` prints them, and the name of this computer. Where only part of `.agents/rules.gal` arrives, the items that don't are named by what they do, such as `deny read secrets/*`, without their words. An older service takes the report without the computer's name.
 - **Who decided:** each rule that refuses, asks or allows, with its [owner and its date](format.md#who-decided-and-until-when).
 - **What holds:** what the last [`gal try`](try.md) saw on this computer, for each rule and agent. If nobody has tried the rules here, it says so and sends nothing about them.
 - **Who asks:** when each agent here last asked `gal`, how often it was refused something in the last 7 days, and when it worked without asking.
 - **What was refused:** for the last 20 refusals of each agent, when it was and which rules refused, up to ten of them. Never the command, the file or what you asked for. The project's page lists them for all computers. Only what `gal` refused is in it, not what an agent's own settings refuse without it. An older service takes the report without them.
 - **Whose rules:** if this computer follows [the rules of a company](company.md), their number, their last day, and what is wrong with them.
 
-What holds, who decided and who asks go only if your project has a `.agents/rules.gal`. What holds is named as `gal try` shows it, so a `say` that was tried is in it. All three hold what your computer calls itself. Set `GAL_COMPUTER` to give it another name. No other text of a file is sent. Names can say something too, so look at `gal send --show` first if that matters to you.
+What holds, who decided and who asks go only if your project has a `.agents/rules.gal`. What holds is named as `gal try` shows it, so a `say` that was tried is in it. Every report holds what your computer calls itself. Set `GAL_COMPUTER` to give it another name. No other text of a file is sent. Names can say something too, so look at `gal send --show` first if that matters to you.
 
 ## Keep it up to date
 
@@ -49,4 +49,6 @@ Of the agents' lists, `gal` takes the names of tools and the times. It looks bac
 | `GAL_GOVERNANCE_URL` | who decided | `GAL_URL`, or `http://127.0.0.1:8413` |
 | `GAL_TOKEN` | the word that a service asks for, or [the key of your team](team.md#send-for-a-team) | none is sent |
 
-Send it again after a change, or let your pipeline do it: the newest report takes the place of the one before. What one service doesn't take doesn't hold back the others, and `gal send` ends with exit code 1.
+Send again after a change or let your pipeline do it. Configurations keeps the latest report for each computer label and one for GitHub. Choose a distinct, non-sensitive `GAL_COMPUTER` label for each source. Two machines that use the same label replace each other's report. Older reports without a label share one entry. The labels describe the source and do not verify its identity.
+
+Open a project in Configurations to switch between reports. Its tests and decisions apply to the whole project. The service accepts up to 32 sources and 8 MiB of stored reports per project. If the next report exceeds either limit, the service returns `413` and keeps the previous reports. The other services still receive their requests and `gal send` exits with code 1.

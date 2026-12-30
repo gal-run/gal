@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
 import { Said } from '@/components/Answers'
 import { Unavailable } from '@/components/Unavailable'
 import { day, getAgents, type Agent, type Answer } from '@/lib/api'
@@ -19,7 +20,10 @@ function File({ agent, item }: { agent: Agent; item: string }) {
   return <Said answer={own && taken?.code === 'own-format' ? 'yes' : READS[taken?.code ?? 'not-documented'] ?? 'no'} />
 }
 
-export default async function Agents() {
+export default async function Agents({ searchParams }: { searchParams: Promise<{ agent?: string }> }) {
+  // The choice on the Configurations page leads here.
+  const { agent } = await searchParams
+  if (agent && /^[a-z0-9-]+$/.test(agent)) redirect(`/agents/${agent}`)
   const registry = await getAgents()
   return <>
     <h1>Agents</h1>

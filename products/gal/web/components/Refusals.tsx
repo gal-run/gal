@@ -6,14 +6,14 @@ export function Refusals({ all, days }: { all: Refused[]; days: number }) {
   return <section>
     <h2>Refused in the last {days} days</h2>
     <div className="table" role="region" aria-label="What was refused" tabIndex={0}>
-      <table className="refused">
+      <table className="refused cards">
         <thead><tr><th scope="col">Rule</th><th scope="col">When</th><th scope="col">Agent</th><th scope="col">Computer</th></tr></thead>
         <tbody>
           {all.map((one, n) => <tr key={n}>
             <th scope="row">{one.rules.map((rule) => <code key={rule}>{rule}</code>)}</th>
-            <td>{time(one.at)}</td>
-            <td>{one.agent}</td>
-            <td>{one.computer}</td>
+            <td data-label="When">{time(one.at)}</td>
+            <td data-label="Agent">{one.agent}</td>
+            <td data-label="Computer">{one.computer}</td>
           </tr>)}
         </tbody>
       </table>

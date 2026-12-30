@@ -154,10 +154,24 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
     // `.github` is a project like any other, but a name with a dot in front is a hidden file.
     let id = id.strip_prefix('.').map_or(id.clone(), |rest| format!("_{rest}"));
     let configurations = address(to, "GAL_URL", 8411);
-    put(&configurations, &format!("/v1/projects/{id}"), &json!(scan))?;
-    told(&format!("Sent {name}: {} to fix.\nThe names of files and the answers went to {configurations}, and no text of a file.", scan.fixes.len()))?;
+    let this = computer();
+    let (path, mut report) = (format!("/v1/projects/{id}"), json!(scan));
+    if let Ok((_, called)) = &this {
+        report["computer"] = json!(called);
+    }
+    // A service that is older than this gal refuses a field that it doesn't know, so it gets the report without it.
+    let sent = put(&configurations, &path, &report);
+    let older = this.is_ok() && sent.as_ref().is_err_and(|why|
+        why.starts_with(&format!("{configurations} answered 400: ")) && why.contains("unknown field \"computer\""));
+    if older {
+        put(&configurations, &path, &json!(scan))?;
+    } else {
+        sent?;
+    }
+    let names = if older || this.is_err() { "The names of files and the answers" } else { "The names of files, the answers and this computer's name" };
+    told(&format!("Sent {name}: {} to fix.\n{names} went to {configurations}, and no text of a file.", scan.fixes.len()))?;
 
-    let (computer, called) = computer()?;
+    let (computer, called) = this?;
     if let Some(set) = company::told(&called) {
         match put(&configurations, &format!("/v1/computers/{computer}"), &set) {
             Ok(()) if set["problem"] == "" => told(&format!("Sent whose rules {called} follows: {}, number {}.", set["name"].as_str().unwrap_or_default(), set["number"]))?,

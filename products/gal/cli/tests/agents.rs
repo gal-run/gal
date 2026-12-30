@@ -434,6 +434,23 @@ fn what_an_administrator_gives_holds_for_everyone() {
     }
 }
 
+/// Where an administrator lets no project's permission rules count, gal's hook holds them. The project has it if any of its rules needs it, so a try has it too.
+#[test]
+#[ignore = "starts Claude Code"]
+fn a_try_holds_a_rule_with_the_hook_that_the_project_has() {
+    if !agents().any(|a| a == "claude") {
+        return;
+    }
+    let (_kept, root) = project("[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { effect = \"read\", target = \"test/*\" }\non = { effect = \"run\", target = \"npm publish*\" }\ndecide = \"deny\"\n\n[end]\n");
+    let etc = root.join("../etc");
+    fs::create_dir_all(&etc).unwrap();
+    fs::write(etc.join("managed-settings.json"), "{\"allowManagedPermissionRulesOnly\": true}").unwrap();
+    let out = on_a_managed_computer(&root, &etc, "claude", "gal").args(["try", "--for", "claude"]).output().unwrap();
+    let said = String::from_utf8(out.stdout).unwrap();
+    // Only the hook can hold the file here, and the rule about npm is why the project has it.
+    assert_eq!(answers(&said, "deny read secrets", 1), ["yes"], "{said}{}", String::from_utf8_lossy(&out.stderr));
+}
+
 /// The file is written by a command, so no rule about writing sees what is in it. Then the agent says ten times that it is done, and repairs it only after that.
 /// Claude Code would let the work go after eight refusals, if `gal apply` hadn't told it not to.
 #[test]

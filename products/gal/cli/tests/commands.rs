@@ -2,7 +2,7 @@
 
 mod common;
 
-use common::{says, takes};
+use common::{answers, says, takes};
 use serde_json::Value;
 use std::fs;
 use std::path::Path;
@@ -634,6 +634,33 @@ fn sending_fails_plainly_and_keeps_a_token_off_open_lines() {
     for local in ["http://127.0.0.1:9", "http://localhost:9", "http://[::1]:9"] {
         let o = Command::new(BIN).env_clear().env("GAL_TOKEN", "made-up").current_dir(dir.path()).args(["send", "--to", local]).output().unwrap();
         assert!(err(&o).contains("no service answers at"), "{local}: {}", err(&o));
+    }
+}
+
+#[test]
+fn an_older_service_takes_the_report_without_the_computer() {
+    let dir = tree(SMALL);
+    // What a service of 0.9.3 answers to a field that it doesn't know.
+    let body = r#"{"error":"this isn't a report of gal scan: json: unknown field \"computer\""}"#;
+    let refusal = format!("HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+    let (to, got) = answers(vec![refusal, "HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n".into()]);
+    let o = gal(dir.path(), programs(&[]).path(), &["send", "--to", &to]);
+    assert!(o.status.success(), "{}", err(&o));
+    let sent: Vec<Value> = got.join().unwrap().iter().map(|r| serde_json::from_str(r.split_once("\r\n\r\n").unwrap().1).unwrap()).collect();
+    assert!(sent[0]["computer"].is_string() && sent[1].get("computer").is_none(), "{sent:?}");
+}
+
+#[test]
+fn unrelated_rejections_are_not_retried_without_the_label() {
+    for (status, field) in [(400, "schema"), (503, "computer")] {
+        let dir = tree(SMALL);
+        let body = format!(r#"{{"error":"json: unknown field \"{field}\""}}"#);
+        let refusal = format!("HTTP/1.1 {status} Error\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+        let (to, got) = answers(vec![refusal]);
+        let o = gal(dir.path(), programs(&[]).path(), &["send", "--to", &to]);
+        assert!(!o.status.success());
+        assert!(err(&o).contains(&format!("answered {status}")), "{}", err(&o));
+        assert_eq!(got.join().unwrap().len(), 1);
     }
 }
 

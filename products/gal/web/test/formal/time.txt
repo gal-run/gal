@@ -1,0 +1,39 @@
+group 300000 1200000 960000 3600000 6060000
+group 1800000 3600000 4920000 36600000 46920000
+group 2100000 4800000 5880000 40200000 52980000
+bound 0 4194303 false false
+bound 0 4194303 true false
+bound 0 4194304 false false
+bound 0 4194304 true false
+bound 0 4194305 false false
+bound 0 4194305 true false
+bound 1 4194303 false false
+bound 1 4194303 true true
+bound 1 4194304 false false
+bound 1 4194304 true true
+bound 1 4194305 false false
+bound 1 4194305 true false
+bound 7 4194303 false false
+bound 7 4194303 true true
+bound 7 4194304 false false
+bound 7 4194304 true true
+bound 7 4194305 false false
+bound 7 4194305 true false
+bound 365 4194303 false false
+bound 365 4194303 true true
+bound 365 4194304 false false
+bound 365 4194304 true true
+bound 365 4194305 false false
+bound 365 4194305 true false
+bound 366 4194303 false false
+bound 366 4194303 true false
+bound 366 4194304 false false
+bound 366 4194304 true false
+bound 366 4194305 false false
+bound 366 4194305 true false
+apply 1 1 1
+apply 1 2 0
+apply 1 3 0
+apply 2 2 1
+apply 2 3 0
+apply 3 3 1

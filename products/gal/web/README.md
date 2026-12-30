@@ -1,14 +1,18 @@
 # Web app
 
-The pages:
+The web app groups work by [service](../services/).
 
-- **Projects**: what each project's report says, those with most to fix first. A project shows the same two tables and the same commands as `gal scan`, and can show one more agent beside yours.
-- **Computers**: which number of your company's rules each computer has.
-- **Agents**: 27 agents in one table, and for each one everything that our studies found.
-- **Docs**: the files in [`../docs`](../docs/).
-- **Team**: the keys that computers send with. Only with a sign-in.
+- **Overview** puts the most urgent findings first under *Needs you*. A service is marked healthy only when it answers and the reported results are complete and need no action.
+- **Configurations** shows which files reach each agent. Select a project to compare reports by computer label or repository.
+- **Enforcements** shows the results of rule tests and whether agents ask `gal` before they act.
+- **Governance** shows who made each decision, when it expires and what changed. Download the evidence for your risk register.
+- **Docs** brings together the [guides](../docs/) and the table of 27 agents.
+- **Agent time** opens a local summary from `gal time --json`.
+- **Team** lets signed-in users manage the keys that computers use to send reports.
 
-Next.js. The pages are made on the server from the three [services](../services/), so a browser talks only to this app and never sees the token. [Run it for your team](../docs/service.md) has the settings.
+On a phone, the tables become cards and the menu moves to the bottom.
+
+Next.js. The pages are made on the server from the [services](../services/), so a browser talks only to this app and never sees the token. [Run it for your team](../docs/service.md) has the settings.
 
 People can [sign in with GitHub](../docs/team.md), and then each team sees only its own, and can connect its repositories. Without that, let only your team reach the app. It answers as `localhost`, and as the name in `GAL_WEB_HOST` if you set one.
 

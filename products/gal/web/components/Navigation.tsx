@@ -3,10 +3,14 @@
 import { BookOpen, Bot, Folder, Laptop, Users } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Clock3, Scale, ShieldCheck } from 'lucide-react'
 
 const PAGES = [
-  { href: '/projects', label: 'Projects', Icon: Folder },
-  { href: '/computers', label: 'Computers', Icon: Laptop },
+  { href: '/overview', label: 'Overview', Icon: Laptop },
+  { href: '/configurations', label: 'Configurations', Icon: Folder },
+  { href: '/enforcements', label: 'Enforcements', Icon: ShieldCheck },
+  { href: '/governance', label: 'Governance', Icon: Scale },
+  { href: '/time', label: 'Agent time', Icon: Clock3 },
   { href: '/agents', label: 'Agents', Icon: Bot },
   { href: '/docs', label: 'Docs', Icon: BookOpen },
 ]
