@@ -55,7 +55,7 @@ internally: one tree, one history, every project a folder.
 | | Project | What it is | Status |
 |---|---|---|---|
 | <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Physical Properties of Agentic Configurations](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | questions 001 to 031 answered or measured, except 013, 10 to 24 Dec 2026 |
-| <img src="logo/logo.svg" alt="" width="56"> | [Evaluations Research](research/evaluations/) | What evidence a judgement needs, what a review shows and what changes after it | study 001, draft 0.1.0, 30 Dec 2026 |
+| <img src="logo/logo.svg" alt="" width="56"> | [Evaluations Research](research/evaluations/) | How to check rules about responsibility, tell when evidence is missing and measure the effect of review | studies 001–002, draft 0.2.0, 30 Dec 2026 |
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 005 and 007 answered, 19 to 22 Dec 2026 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | Does any known theory say how much energy empty space has? A paper with 48 ideas put to the question, 108 studies, machine-checked proofs and a film | published here 19 Dec 2026; the paper is at version 0.2.0 |
 

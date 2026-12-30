@@ -12,13 +12,13 @@ paper = (here/"paper.md").read_text()
 title, subtitle, text = paper.split("\n\n",2)
 assert title=="# Evaluations Research"
 print(layout.HEAD.replace(r"\footnotesize\RaggedRight", r"\fontsize{9.6}{12}\selectfont\RaggedRight"))
-print(r"""\hypersetup{pdftitle={Evaluations Research},pdfauthor={Shay Panuilov},pdfsubject={What can we learn from a verdict?}}
+print(r"""\hypersetup{pdftitle={Evaluations Research},pdfauthor={Shay Panuilov},pdfsubject={Who decided to save the appointment?}}
 \begingroup\oldpage\thispagestyle{empty}
 \fancyhead{}\fancyhead[C]{\itshape Evaluations Research}
 \fancyhead[R]{\thepage}
 {\centering{\Large\addfontfeature{LetterSpace=14}GAL RUNTIME\par}\vspace{.7em}""")
 print(layout.mark())
-print(r"""\par\vspace{.55em}{\small\addfontfeature{LetterSpace=5}RESEARCH · 30 DECEMBER 2026 · VERSION 0.1.0 · DRAFT\par}}
+print(r"""\par\vspace{.55em}{\small\addfontfeature{LetterSpace=5}RESEARCH · 30 DECEMBER 2026 · VERSION 0.2.0 · DRAFT\par}}
 \vspace{.7em}\noindent\rule{\linewidth}{1.1pt}\par\vspace{-9.5pt}\noindent\rule{\linewidth}{.3pt}\par\vspace{1.3em}
 {\centering{\fontsize{21}{24}\selectfont\bfseries Evaluations Research\par}
 \vspace{.3em}{\fontsize{15}{18}\selectfont\itshape """+subtitle.strip("*")+r"""\par}
@@ -39,7 +39,7 @@ print(r"""\par\vspace{1em}{\centering\rule{5em}{.4pt}\par}\clearpage\endgroup
 \studypage
 \fontsize{11.5}{14.3}\selectfont
 \setlength{\parskip}{.78em}
-\fancyhead{}\fancyhead[L]{\small\textsf{GAL \quad / \quad EVALUATIONS RESEARCH}}\fancyhead[R]{\small\textsf{0.1.0 \quad / \quad \thepage}}
+\fancyhead{}\fancyhead[L]{\small\textsf{GAL \quad / \quad EVALUATIONS RESEARCH}}\fancyhead[R]{\small\textsf{0.2.0 \quad / \quad \thepage}}
 \renewcommand{\headrulewidth}{.3pt}
 \renewcommand{\arraystretch}{1.18}""")
 def supplement(heading,body):

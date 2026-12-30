@@ -2,11 +2,21 @@
 
 # Evaluations Research
 
-What can an observer learn about the work from an evaluation, and what happens when a review carries that evaluation to an author?
+How do we enforce a rule whose violation depends on what the code means? Two booking services save the same row. They have identical model and application files. One starts the write in the wrong layer. What would let a reviewer tell them apart?
 
-[Whitepaper, version 0.1.0](evaluations.pdf) · [Text](paper.md) · [Supplement](supplement.md) · [Study 001 protocol](PROTOCOL.md) · [Reproduce](REPRODUCE.md) · [Sources](references.bib)
+[Whitepaper, version 0.2.0](evaluations.pdf) · [Text](paper.md) · [Supplement](supplement.md) · [Reproduce](REPRODUCE.md) · [Sources](references.bib)
 
-This is an unpublished draft. Start on page 8 for the connection to earlier domains, page 9 for the measurements and pages 10–11 for the comparison of existing tools and the proposed test of a common record. The physical property studied first is whether the available evidence distinguishes cases that require different answers.
+This is an unpublished draft. Start with pages 4–5 for the experiment, 10–12 for the measurements, 13 for links to the earlier domains and 17 for the proposed trial on real changes.
+
+## Study 002. Who decided to save the appointment?
+
+[Local protocol](PLACEMENT.md) · [Case results](data/placement-20261230.json) · [GAL observations](data/gal-views-20261230.json) · [Lean specification](formal/Placement.lean)
+
+Two proposed responsibilities belong to the application. It starts the write and turns a stale result into a conflict. We varied the location of each decision and the way functions are connected. Across twelve constructed TypeScript implementations, each of four scenarios produced the same external outcome. Nine implementations violated the joint rule.
+
+With just the model file, any reviewer forced to answer would make at least two errors. With the application as well, one error remained unavoidable. We checked this in the actual questions delivered by GAL 0.9.3 to a local stand-in. Following the assignments in these known forms settled the twelve cases. A trace of a successful write alone left six unresolved. Causing a conflict supplied the missing observation.
+
+These are controlled examples. The criteria are proposals for a project owner. The tests measure no live model accuracy. The next comparison should give a typed check and an existing model reviewer the same unseen changes and evidence, then vary the evidence. Keep a missing fact visible to whoever can supply it.
 
 ## What the other domains supply
 
@@ -18,6 +28,8 @@ This is an unpublished draft. Start on page 8 for the connection to earlier doma
 | [Model comparison 029](../agent-configuration/029-is-one-model-better-than-another/) and [agent design 031](../agent-configuration/031-an-agent-made-of-queries/) | The model works inside a changing context | Reliability across trials, cases and conditions, subject to cost and time |
 
 ## Study 001. The same work under different observations
+
+[Local protocol](PROTOCOL.md) · [Observed effects and review filters](data/observations-20261230.json)
 
 [010](../agent-configuration/010-configuration-effectiveness/) and [H002](../agent-configuration/H002-learning-to-revise/) provide separate panels. The new recount keeps gains and losses visible. The controlled experiment changes evidence and then delivery. With the patch fixed the answer about a write changed. With the findings fixed the visible review changed. The current work measures no live model accuracy.
 
