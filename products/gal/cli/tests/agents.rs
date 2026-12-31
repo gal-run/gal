@@ -437,6 +437,7 @@ fn what_an_administrator_gives_holds_for_everyone() {
 /// Where an administrator lets no project's permission rules count, gal's hook holds them. The project has it if any of its rules needs it, so a try has it too.
 #[test]
 #[ignore = "starts Claude Code"]
+#[cfg(target_os = "linux")]
 fn a_try_holds_a_rule_with_the_hook_that_the_project_has() {
     if !agents().any(|a| a == "claude") {
         return;
