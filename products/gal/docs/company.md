@@ -84,7 +84,7 @@ In Codex, type `/hooks` once and trust it.
 
 ```yaml
 - uses: actions/checkout@v4   # if the rules are a file in your repository
-- uses: gal-run/gal/products/gal/action@v0.9.3
+- uses: gal-run/gal/products/gal/action@v0.10.0
   with:
     rules: company.gal   # or its https address
     key: KEY
