@@ -10,7 +10,8 @@
 # itself; if main's copy, or the list of commits, cannot be read, the push is refused.
 # gitleaks (version MIN_GITLEAKS or newer; an older one is refused with a message) runs twice with its own default
 # rules only: a .gitleaks.toml, a .gitleaksignore or a "gitleaks:allow" comment in the commits being pushed, or a
-# GITLEAKS_CONFIG in the environment, cannot switch a rule off.
+# GITLEAKS_CONFIG in the environment, cannot switch a rule off. Only the findings listed further down, which were read
+# and are no secrets, pass.
 #   1. "gitleaks git" over every ref of this repository (--all, so a leftover local branch or a refs/pr/ ref counts)
 #      and over every commit or tag being pushed, by the name it is pushed under (git push origin SHA:refs/heads/x
 #      can push one that no ref reaches), with merges shown (-m), so that a secret that only a merge's conflict
@@ -83,11 +84,36 @@ printf '%s\n' "$refs" | while read -r local_ref local_sha remote_ref remote_sha;
         printf '%s\n' "$check" | python3 -I - --rev "$commit"
     done
 done
+# Findings in the history that a maintainer read and found to be no secrets (31 December 2026): the rule, the SHA-256
+# of the value, and the file it is in. Only a value with that hash passes. The list is part of this hook, which is
+# installed from main, so a push cannot add to it.
+cat > "$scratch/reviewed" <<'REVIEWED'
+aws-access-token 457643f44d19aed85fd756aa50cc0cd6b57376d4e8f5a72f9f85972a522002a3 scripts/test_check_patch.py
+generic-api-key 2195d51bd8e2c3fd945374f9007b995a2f58174b98518dcce7a5eee61e8eea52 products/gal/cli/tests/company.rs
+generic-api-key 451e6083fc373132b1fe8030ad53f264baea8dcb9da2c3af78fdc26a9462e661 research/agent-configuration/E001-what-kinds-of-enforcement/data/enforce-usage-20261214.json
+generic-api-key 4af5572259da418098f08ca7de7364028ef266ce844085aaa3a0ece4bff4ad7d research/agent-configuration/E001-what-kinds-of-enforcement/data/enforce-usage-20261214.json
+generic-api-key 53d33a46d5424c043323784b1dea7fbeb21d5ee93d91bea2c98bd43d81709408 research/agent-configuration/E001-what-kinds-of-enforcement/data/enforce-usage-20261214.json
+generic-api-key b29beef3bd686e9d7e74f7d8594b29d2c331afbac22fcd8dcc991159dd010948 research/agent-configuration/E001-what-kinds-of-enforcement/data/enforce-usage-20261214.json
+generic-api-key f45be7bfca9dc58bccc8aa9d9cd26abee87c4d993b78ac5b0baa9c59cd33492b research/agent-configuration/E001-what-kinds-of-enforcement/data/enforce-usage-20261214.json
+REVIEWED
 # The file name must end in .toml: gitleaks 8.21 and older refuse a configuration without an extension.
 printf '[extend]\nuseDefault = true\n' > "$scratch/rules.toml"
+# gitleaks only reports (--exit-code 0; any other failure refuses the push) and the list decides. The report holds the
+# values, so it stays in the scratch folder, which is removed, and only places are printed.
 scan() {
-    "$gitleaks" "$@" --no-banner --redact --config "$scratch/rules.toml" --ignore-gitleaks-allow \
-        --gitleaks-ignore-path /dev/null/none
+    rm -f "$scratch/report.json"
+    "$gitleaks" "$@" --no-banner --log-level error --config "$scratch/rules.toml" --ignore-gitleaks-allow \
+        --gitleaks-ignore-path /dev/null/none --report-format json --report-path "$scratch/report.json" --exit-code 0 \
+        || { echo "pre-push: refused, gitleaks did not finish its scan" >&2; exit 1; }
+    python3 -I -c '
+import hashlib, json, sys
+reviewed = {tuple(line.split()[:2]) for line in open(sys.argv[2])}
+left = ["  %s %s line %s %s" % (f["RuleID"], f["File"] or "(git log)", f["StartLine"], f["Commit"][:12])
+        for f in json.load(open(sys.argv[1]))
+        if (f["RuleID"], hashlib.sha256(f["Secret"].encode()).hexdigest()) not in reviewed]
+if left:
+    sys.exit("\n".join(["pre-push: refused, leaks found: %d" % len(left)] + left[:20]))
+' "$scratch/report.json" "$scratch/reviewed"
 }
 # The commits and tags being pushed, by their names: no ref may reach them. They are hexadecimal (checked above), so
 # they can stand in the options of git log and gitleaks, which splits --log-opts at every single space: none may be
@@ -110,7 +136,11 @@ tag_messages() {
 }
 # The git directory is scanned, not the checkout: gitleaks reads a .gitleaksignore from the folder it scans.
 scan git "$(git rev-parse --absolute-git-dir)" --log-opts="--all -m $as_text${revs:+ $revs}"
-# Written to a file first, so that a failure of git stops the push instead of scanning less.
-{ git log --all -m -p -U0 $as_text --format='commit %H%n%B' $revs \
-    && git for-each-ref --format='%(contents)' refs/tags && tag_messages $revs; } > "$scratch/history.txt"
+# Written to a file first, so that a failure of git stops the push instead of scanning less. Each command stands alone:
+# in an && chain, set -e would let a failure of any but the last one pass.
+{
+    git log --all -m -p -U0 $as_text --format='commit %H%n%B' $revs
+    git for-each-ref --format='%(contents)' refs/tags
+    tag_messages $revs
+} > "$scratch/history.txt"
 scan stdin < "$scratch/history.txt"

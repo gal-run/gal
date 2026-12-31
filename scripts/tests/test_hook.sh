@@ -306,6 +306,38 @@ dang=$(git rev-parse HEAD); $G checkout -q -b keep origin/main; git branch -q -D
 push origin "$dang:refs/heads/dang"
 res "B15: a dangling commit with a secret in node_modules/, which only the second pass reads" $? 1 "$H/log" \
     "leaks found"
+# R: the hook's list of findings that were read and are no secrets. A remote whose hook also lists the values of
+# key.src: a value with a listed hash passes, another secret is still refused and is not printed, and a scanner that
+# does not finish, or writes no report, refuses the push.
+"$GITLEAKS" stdin --no-banner --log-level error --exit-code 0 --report-format json --report-path "$H/key.json" \
+    < "$H/key.src"
+python3 -I -c 'import hashlib, json, sys
+for f in json.load(open(sys.argv[1])):
+    print(f["RuleID"], hashlib.sha256(f["Secret"].encode()).hexdigest(), "key.txt")' "$H/key.json" > "$H/listed.txt"
+[ -s "$H/listed.txt" ] || fail "R: set-up, gitleaks finds nothing in key.src"
+mkdir "$H/listed" && cd "$H/listed" && $G init -q && mkdir scripts .githooks && cp "$W/scripts/check_hidden_text.py" scripts/
+awk -v add="$H/listed.txt" '$0 == "REVIEWED" { while ((getline line < add) > 0) print line } { print }' \
+    "$W/.githooks/pre-push" > .githooks/pre-push
+commit main && $G init -q --bare "$H/listed.git" && git push -q "$H/listed.git" main:main
+cd "$H" || exit 2
+fresh listed.git; $G checkout -q -b listed origin/main; cp "$H/key.src" key.txt; commit k
+push origin listed; res "R1: a value that the hook lists passes" $? 0
+cp "$H/allow-comment.src" other.txt; commit other
+push origin listed; res "R2: another secret beside a listed one is refused" $? 1 "$H/log" "leaks found"
+grep -aq "$K2" "$H/log" && fail "R2: THE SECRET WAS PRINTED"
+printf '#!/bin/sh\n[ "$1" = version ] && { echo 8.30.1; exit 0; }\nexit 2\n' > "$H/broken"
+printf '#!/bin/sh\n[ "$1" = version ] && echo 8.30.1\nexit 0\n' > "$H/noreport" && chmod +x "$H/broken" "$H/noreport"
+fresh listed.git; $G checkout -q -b clean origin/main; echo ok > c.md; commit c
+GITLEAKS="$H/broken" push origin clean; res "R3: a scanner that fails refuses the push" $? 1 "$H/log" "did not finish"
+GITLEAKS="$H/noreport" push origin clean; res "R4: a scanner that writes no report refuses the push" $? 1 "$H/log"
+push origin clean; res "R5: the control, the same push with the real scanner" $? 0
+# R6: a git that fails when the hook reads the history (handed to the hook directly: git puts its own folder first on
+# the PATH of a hook that it runs itself). B14 is the control.
+mkdir "$H/shim" && printf '#!/bin/sh\ncase "$*" in *--format=commit*) echo "shim: git log failed" >&2; exit 1 ;; esac\nexec %s "$@"\n' \
+    "$(command -v git)" > "$H/shim/git" && chmod +x "$H/shim/git"
+fresh new.git; HOOK=$(hook_of "$C")
+PATH="$H/shim:$PATH" hand "$(git rev-parse origin/main)"
+res "R6: a failure of git while the history is read refuses the push" $? 1 "$H/log" "shim: git log failed"
 
 echo
 if [ "$failures" = 0 ]; then echo "PASS: $cases cases"; exit 0; fi

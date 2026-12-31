@@ -106,6 +106,10 @@ refuses every push, and a maintainer runs the same commands by hand.
   `gitleaks git` does not. A finding of the second pass names no file; look it up with `git log --all -p -S`. The
   hidden-text check also reads commit and tag messages, for characters.
 
+  Some findings in the history were read and are no secrets. The hook lists each by rule and SHA-256 of the value,
+  with the file it is in, and lets exactly those values pass, wherever they are. A new entry is a change to the hook,
+  reviewed like any other; because the hook is installed from `main`, a branch cannot add an entry for itself.
+
   Both scans ask git for every file as text, as it is (`--text --no-textconv --no-ext-diff`, which gitleaks passes to
   `git log` unchanged), and git reads no attributes while they run (`GIT_ATTR_SOURCE` set to the empty tree, git 2.42
   and newer). Without that, a `.gitattributes` in the branch you have checked out (`* -diff`, `* binary`,
