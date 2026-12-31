@@ -156,8 +156,10 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
     let configurations = address(to, "GAL_URL", 8411);
     let this = computer();
     let (path, mut report) = (format!("/v1/projects/{id}"), json!(scan));
+    // A pipeline's runner has a new hostname each time, and every new name is one more report that the project keeps.
+    let pipeline = std::env::var_os("GAL_COMPUTER").is_none() && std::env::var("CI").is_ok_and(|ci| !matches!(ci.as_str(), "" | "false"));
     if let Ok((_, called)) = &this {
-        report["computer"] = json!(called);
+        report["computer"] = json!(if pipeline { "pipeline" } else { called.as_str() });
     }
     // A service that is older than this gal refuses a field that it doesn't know, so it gets the report without it.
     let sent = put(&configurations, &path, &report);

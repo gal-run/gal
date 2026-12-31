@@ -555,6 +555,20 @@ fn names_and_what_is_needed_give_the_same_report() {
     assert_eq!(needs, [".agents/skills/b/SKILL.md", ".claude/skills/a/SKILL.md", "AGENTS.md", "CLAUDE.md", "docs/a.md"]);
 }
 
+/// A pipeline's runner is new each time: its reports replace each other under one label, unless it is given a name.
+#[test]
+fn a_pipeline_sends_under_one_label() {
+    let dir = tree(&[("AGENTS.md", "x\n")]);
+    let home = programs(&[("hostname", "echo runner-4711")]);
+    for (set, label) in [(&[("CI", "true")][..], "pipeline"), (&[("CI", "true"), ("GAL_COMPUTER", "builder")][..], "builder"), (&[("CI", "false")][..], "runner-4711")] {
+        let mut command = Command::new(BIN);
+        command.env_clear().env("PATH", home.path()).env("HOME", home.path()).envs(set.iter().copied()).current_dir(dir.path());
+        let shown = command.args(["send", "--show", "--to", "http://127.0.0.1:9"]).output().unwrap();
+        let first: Value = serde_json::from_str(out(&shown).lines().next().unwrap()).unwrap();
+        assert_eq!(first["body"]["computer"], label, "{set:?}");
+    }
+}
+
 /// With --show a person sees what would go out, and nothing does.
 #[test]
 fn what_would_be_sent_can_be_seen_first() {

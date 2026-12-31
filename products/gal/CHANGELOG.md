@@ -12,7 +12,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Changed
 
-- `gal send` includes the computer label in a configuration report. Use `GAL_COMPUTER` to choose a label. An older service that rejects this field receives the report without it.
+- `gal send` includes the computer label in a configuration report. Use `GAL_COMPUTER` to choose a label; in a pipeline it is `pipeline` unless you do. An older service that rejects this field receives the report without it.
 - Partial rule reports name the affected actions and targets without sending the rule text. Projects and Computers now appear in Configurations. Existing Team links still work.
 
 ### Fixed

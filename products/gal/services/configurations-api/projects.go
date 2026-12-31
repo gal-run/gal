@@ -91,7 +91,10 @@ func (s Store) replace(p Project) error {
 			if prior.Source != sourceOf(prior.From, prior.Report) {
 				return errors.New("invalid report source")
 			}
-			if prior.Source != p.Source {
+			// A computer's report without a name is from a gal before names. A named one takes its place: nothing else ever
+			// would, and what it found would stay counted.
+			unnamed := prior.From == "" && prior.Report.Computer == "" && p.From == "" && p.Report.Computer != ""
+			if prior.Source != p.Source && !unnamed {
 				p.Others = append(p.Others, prior)
 			}
 		}

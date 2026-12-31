@@ -167,3 +167,23 @@ func TestOldProjectAndLimit(t *testing.T) {
 		t.Fatal("wrong sources at limit")
 	}
 }
+
+// A record of gal 0.9.3 has no computer's name. The next report that names its computer takes its place: nothing else
+// could ever replace it, and its findings would stay counted. One that GitHub sent stays.
+func TestUnnamedReportIsReplaced(t *testing.T) {
+	for from, kept := range map[string]int{"": 0, api.AtGitHub: 1} {
+		folder := t.TempDir()
+		call := originAPI(t, folder)
+		old := api.Folder(folder).For("o1")
+		record := fmt.Sprintf(`{"id":"shop","from":%q,"sent_at":"2026-12-26T12:00:00Z","report":{"schema":2,"project":"old"}}`, from)
+		if err := old.Write(old.Path("shop.json"), []byte("{}\n"+record+"\n")); err != nil {
+			t.Fatal(err)
+		}
+		if w := call("PUT", "o1", "", sampleSource("desk", "new")); w.Code != 204 {
+			t.Fatal(w.Code)
+		}
+		if p := projectOf(t, call("GET", "o1", "", "")); p.Report.Computer != "desk" || len(p.Others) != kept {
+			t.Fatalf("from %q: %d other reports, want %d", from, len(p.Others), kept)
+		}
+	}
+}
