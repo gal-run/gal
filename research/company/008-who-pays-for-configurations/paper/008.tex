@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\input{numbers.tex}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{Who Has the Configuration Problem, Who Solves It Already, and What Should It Cost?\\ A Preregistered Count and Market Study}
+\author{GAL Research (company study 008)}
+\date{23 December 2026, H1 and H3 corrected 30 December 2026\\Public edition}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+Coding agents read configuration files that a team keeps in its project. Our earlier studies describe what is lost when the agent changes. Here we ask how often public projects have that problem, which products solve it, and what
+a hosted product should cost. We registered seven hypotheses and the decision rules first. In \All{} public projects, agent files are common and often readable by several agents. Among popular projects with both instruction files,
+\PopHTwo\% keep two distinct texts without a link or cross-reference. In all \Denies{} projects whose settings deny reading a file, the same settings do not switch the sandbox on, but only \Denies{} of \WithFiles{} projects with
+agent files have such a rule. Of twelve products, none says which files reach each agent in a given project, or whether a deny holds on every route. Sixteen open products that are also hosted ask a median of \$\One{} a month for
+one person and \$\Five{} for five. We found no evidence that anyone will pay for the part that is missing.
+\end{abstract}
+
+\section{Question}
+Studies 001 to 012 of agent configuration compare 27 coding agents and test how files, rules and controls behave when the agent changes. A finding can be correct and still matter to few people. We ask how common the problem is, who
+already solves which part, what comparable products charge, and, for our own company, which code to maintain and what to keep closed.
+
+\section{Method}
+The hypotheses, controls and decision rules were committed before any project was counted and before any price in the price set was read. Two samples come from GitHub's public search on 23 December 2026, without forks or archived projects,
+and with a change since 1 December. The popular sample is the 1,000 projects with the most stars. The ordinary sample takes 100 random creation days between 2015 and 2026 and up to ten projects with 100 to 999 stars for each day.
+We read file names and the text of five kinds of agent files at one commit per project. A counter was first tested on ten made-up projects and six deliberate breaks. After the count, twenty projects were read again from GitHub's file
+server, and all twenty agreed. One rule changed after the first sample was seen and before the second was read: the folder \texttt{.agents}, which many agents share, had been counted as an
+agent of its own. That had given 63.9\% for H1 in the popular sample.
+
+For the product table we read each maker's public pages and recorded ``not stated'' where a page is silent. For prices we listed eighteen open products by a rule and dropped two that did not fit it: one has no plan price, and one has no
+hosted version of its open edition.
+
+\section{Results}
+\textbf{The problem.} \PopFiles\% of popular and \OrdFiles\% of ordinary projects have agent files. Table~\ref{tab:h} gives the corrected counts. H2 and H3 fall below their thresholds in both samples.
+The study lists 25 default readers of \texttt{AGENTS.md} among the 27 agents. The most supported request in the trackers we searched asked that Claude Code read
+\texttt{AGENTS.md}. It had \Votes{} supporters and was completed on 17 August 2026.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}Xlll@{}}
+\toprule
+Hypothesis & Popular & Ordinary & Verdict\\
+\midrule
+H1, at least 40\% reach multiple agents & \PopHOne\% (\PopHOneN) & \OrdHOne\% (\OrdHOneN) & supported by proxy\\
+H2, at least 25\% keep two different texts & \PopHTwo\% (\PopHTwoN) & \OrdHTwo\% (\OrdHTwoN) & not supported\\
+H3, in half, five or more agents get no instructions & \PopHThree\% (\PopHThreeN) & \OrdHThree\% (\OrdHThreeN) & not supported\\
+H4, 80\% of read denies come without the sandbox & 10 of 10 & 3 of 3 & supported, few cases\\
+\bottomrule
+\end{tabularx}
+\caption{H1 and H3 use confirmed projects and observed paths. Bounds follow.}\label{tab:h}
+\end{table}
+
+\textbf{H1 correction.} Counting categories gave 343 of 587 and 106 of 258. We now count the union of documented readers. Intent and actual use remain unknown. Study 004 names two readers for the project path \texttt{.claude/CLAUDE.md}, Muse Code and Oh My Pi. We count those two here and 14 for the root file. This distinction changes neither threshold result. Skills and settings alone qualify a project but supply zero readers.
+
+\textbf{H3 and missing observations.} The original 71 of 542 and 51 of 241 omitted 42 and 17 confirmed projects with no recognized instructions. Adding them to both terms gives Table~\ref{tab:h}. We did not inspect the contents of \texttt{.github/instructions}. Membership is unknown for \UnknownPop{} popular and \UnknownOrd{} ordinary projects. Allowing those folders to add any number of readers could also move one confirmed popular project into H1 and three out of H3. Across all possible memberships the popular bounds are \HOneLow\% to \HOneHigh\% for H1 and \HThreeLow\% to \HThreeHigh\% for H3. The ordinary rates cannot change. Both verdicts hold throughout.
+
+What is left lies beyond instructions. In a count that was not registered, \MorePop\% of popular and \MoreOrd\% of ordinary projects with agent files also carry skills, commands, hooks or tool servers. Most of that travels: nearly every agent reads skills, and most read or import tool servers. Hooks, commands and permission rules mostly stay behind; \StayPop\% and \StayOrd\% have at least one of these.
+
+\textbf{The products.} Makers manage their own agent. Free tools write files for many agents, and one was downloaded 1.8 million times in 30 days. Governance companies watch what agents do. None of the twelve says which files reach each agent in
+a given project, and none says for a project whether a deny holds on every route (H5, supported). One free tool, ai-rulez, lists what loads for a file. In our run it gave the same list for every agent, and agreed with our earlier observations of
+four agents in \Agree{} of \Cases{} cases. Its documentation does not claim otherwise. One company, Prismor, publishes by agent which routes its policy can see.
+
+\newpage
+\textbf{The prices.} The median asking price was \$\One{} a month for one person. This exceeds the \$15 threshold in H6. Among the fifteen products with a team plan, the median for five people was \$\Five{} a month. Eight charged a flat or mostly flat fee. Only two of the sixteen products explicitly advertised the same features for hosted and self-hosted users (H7, supported).
+
+\section{Decisions on 23 December}
+The registered rules led us to recommend one open product, free to run oneself with every feature. Hosting would cost \$\One{} a month for one person and \$\Five{} for a team. We chose to show which instructions reach each agent and how rules behave across agents.
+
+We chose to maintain the public product and our own configuration, to keep three older programs until a replacement was ready and to archive four unused projects. These decisions describe our plans at the time of the study. They do not establish the current release status of any particular feature.
+
+\section{Limits}
+Public projects are not companies, whose private projects may hold more rules and have more to lose. Two files count as linked when one names the other, and may still differ. A user may enable a sandbox outside the project. Asking prices show
+what sellers ask. The product table reflects public pages on one day. The study finds a gap in what is offered. It does not find that anyone wants the gap filled: requests close to it in public trackers have almost no supporters. A real price on
+a real page is the next test.
+
+\section{Data}
+The study directory contains aggregate counts, prices and source references in \texttt{data/}. The scripts in \texttt{study/} check the calculations and the corrected table against those records. The original project identifiers, commit list, project texts and internal inventory remain private. Readers can check the calculations and draw a new sample. Repeating the exact December observations requires the private list. The public study plan summarizes the internal request and retains the original hypotheses and decision rules.
+
+\section*{How to check this paper}
+See \href{https://github.com/gal-run/gal/tree/main/research/company/008-who-pays-for-configurations}{GAL Company Research, study 008} for the dated evidence, decision rules and code. Run \texttt{bash check.sh} in the study directory to check the results offline. The comparison records the pages as read on 23 December 2026. We include our classifications and references. The vendors retain the rights to their text.
+\end{document}

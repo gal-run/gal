@@ -1,0 +1,30 @@
+{
+ "products": 16,
+ "one_person_median": 19.0,
+ "one_person_range": [
+  1.25,
+  75
+ ],
+ "H6_at_most_15": false,
+ "five_people_median": 50,
+ "five_people_range": [
+  19,
+  375
+ ],
+ "flat_or_mostly": [
+  8,
+  15
+ ],
+ "flat_median_for_five": 27.0,
+ "same_features": {
+  "yes": 2,
+  "no": 10,
+  "not stated": 4
+ },
+ "H7_fewer_than_half_the_same": true,
+ "rule": {
+  "personal": 19,
+  "team": 50,
+  "team_form": "flat"
+ }
+}

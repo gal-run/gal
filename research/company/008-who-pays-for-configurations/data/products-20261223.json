@@ -1,0 +1,160 @@
+{
+  "read": "2026-12-23",
+  "note": "What each maker's own public page says. yes, partly, no (the page says so) or not stated. Written by hand; page hashes in sources.json. agents: covers agents of three or more makers. reach: tells you, for one project, which files reach which agent. holds: says whether a deny holds on every route. writes: writes the files. team: delivers them to a team. open: open-source licence. selfhost: can be self-hosted. price: shows a price.",
+  "columns": [
+    "agents",
+    "reach",
+    "holds",
+    "writes",
+    "team",
+    "open",
+    "selfhost",
+    "price"
+  ],
+  "products": [
+    {
+      "name": "Anthropic, server-managed settings",
+      "group": "maker",
+      "agents": "no",
+      "reach": "not stated",
+      "holds": "partly",
+      "writes": "yes",
+      "team": "yes",
+      "open": "no",
+      "selfhost": "no",
+      "price": "yes"
+    },
+    {
+      "name": "Cursor (Grok Build), team rules and hooks",
+      "group": "maker",
+      "agents": "no",
+      "reach": "not stated",
+      "holds": "partly",
+      "writes": "yes",
+      "team": "yes",
+      "open": "no",
+      "selfhost": "no",
+      "price": "yes"
+    },
+    {
+      "name": "GitHub Copilot, organization instructions",
+      "group": "maker",
+      "agents": "no",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "yes",
+      "team": "yes",
+      "open": "no",
+      "selfhost": "no",
+      "price": "yes"
+    },
+    {
+      "name": "OpenAI Codex, managed configuration",
+      "group": "maker",
+      "agents": "no",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "yes",
+      "team": "yes",
+      "open": "no",
+      "selfhost": "no",
+      "price": "yes"
+    },
+    {
+      "name": "rulesync",
+      "group": "free tool",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "yes",
+      "team": "not stated",
+      "open": "yes",
+      "selfhost": "yes",
+      "price": "yes"
+    },
+    {
+      "name": "ruler",
+      "group": "free tool",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "yes",
+      "team": "not stated",
+      "open": "yes",
+      "selfhost": "yes",
+      "price": "yes"
+    },
+    {
+      "name": "ai-rulez",
+      "group": "free tool",
+      "agents": "yes",
+      "reach": "partly",
+      "holds": "not stated",
+      "writes": "yes",
+      "team": "partly",
+      "open": "yes",
+      "selfhost": "yes",
+      "price": "yes"
+    },
+    {
+      "name": "cc-switch",
+      "group": "free tool",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "yes",
+      "team": "not stated",
+      "open": "yes",
+      "selfhost": "yes",
+      "price": "yes"
+    },
+    {
+      "name": "Prismor",
+      "group": "company",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "partly",
+      "writes": "not stated",
+      "team": "yes",
+      "open": "partly",
+      "selfhost": "yes",
+      "price": "yes"
+    },
+    {
+      "name": "Endor Labs",
+      "group": "company",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "not stated",
+      "team": "yes",
+      "open": "not stated",
+      "selfhost": "not stated",
+      "price": "no"
+    },
+    {
+      "name": "Mintive (was MintMCP)",
+      "group": "company",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "not stated",
+      "team": "yes",
+      "open": "not stated",
+      "selfhost": "yes",
+      "price": "no"
+    },
+    {
+      "name": "Island",
+      "group": "company",
+      "agents": "yes",
+      "reach": "not stated",
+      "holds": "not stated",
+      "writes": "not stated",
+      "team": "yes",
+      "open": "not stated",
+      "selfhost": "not stated",
+      "price": "no"
+    }
+  ]
+}

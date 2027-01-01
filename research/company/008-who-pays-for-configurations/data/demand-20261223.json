@@ -1,0 +1,94 @@
+{
+  "read": "2026-12-23",
+  "issues": [
+    {
+      "tracker": "anthropics/claude-code",
+      "number": 6235,
+      "thumbs_up": 5196,
+      "comments": 410,
+      "state": "closed as completed",
+      "closed": "2026-08-17"
+    },
+    {
+      "tracker": "anthropics/claude-code",
+      "number": 31005,
+      "thumbs_up": 545,
+      "comments": 47,
+      "state": "open"
+    },
+    {
+      "tracker": "anthropics/claude-code",
+      "number": 2544,
+      "thumbs_up": 41,
+      "comments": 40,
+      "state": "open"
+    },
+    {
+      "tracker": "cline/cline",
+      "number": 5033,
+      "thumbs_up": 16,
+      "comments": 18,
+      "state": "closed"
+    },
+    {
+      "tracker": "google-gemini/gemini-cli",
+      "number": 12345,
+      "thumbs_up": 14,
+      "comments": 10,
+      "state": "closed"
+    },
+    {
+      "tracker": "anthropics/claude-code",
+      "number": 91690,
+      "thumbs_up": 2,
+      "comments": 1,
+      "state": "closed"
+    },
+    {
+      "tracker": "anthropics/claude-code",
+      "number": 103241,
+      "thumbs_up": 0,
+      "comments": 6,
+      "state": "open"
+    },
+    {
+      "tracker": "anthropics/claude-code",
+      "number": 79093,
+      "thumbs_up": 0,
+      "comments": 2,
+      "state": "closed"
+    }
+  ],
+  "free_tools": [
+    {
+      "name": "cc-switch",
+      "stars": 163447,
+      "licence": "MIT"
+    },
+    {
+      "name": "ruler",
+      "stars": 3028,
+      "downloads_30_days": 871245,
+      "licence": "MIT"
+    },
+    {
+      "name": "rulesync",
+      "stars": 1760,
+      "downloads_30_days": 1797035,
+      "licence": "MIT"
+    },
+    {
+      "name": "ai-rulez",
+      "stars": 187,
+      "downloads_30_days": 46899,
+      "licence": "MIT"
+    }
+  ],
+  "survey": {
+    "by": "The Pragmatic Engineer, early 2026",
+    "engineers": 906,
+    "use_two_to_four_tools_percent": 70,
+    "use_five_or_more_percent": 15
+  },
+  "note": "Downloads count every install, so automatic builds count each time. The last three issues were found by searches written after the first count (exploratory)."
+}

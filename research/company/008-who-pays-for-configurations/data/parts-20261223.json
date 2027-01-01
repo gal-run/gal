@@ -1,0 +1,38 @@
+{
+ "popular": {
+  "with_agent_files": 587,
+  "more_than_instructions": 304,
+  "parts_that_stay_behind": 99,
+  "parts": {
+   ".agents folder": 212,
+   "skills in .claude": 163,
+   "commands or agents in .claude": 61,
+   "hooks": 47,
+   "tool servers in .mcp.json": 36,
+   "rules in .claude": 25,
+   "a deny of any kind": 13
+  },
+  "names": {
+   "pointer_only": 99,
+   "both_have_text": 47
+  }
+ },
+ "ordinary": {
+  "with_agent_files": 258,
+  "more_than_instructions": 80,
+  "parts_that_stay_behind": 22,
+  "parts": {
+   "skills in .claude": 44,
+   ".agents folder": 42,
+   "tool servers in .mcp.json": 14,
+   "commands or agents in .claude": 11,
+   "hooks": 10,
+   "rules in .claude": 6,
+   "a deny of any kind": 6
+  },
+  "names": {
+   "pointer_only": 33,
+   "both_have_text": 19
+  }
+ }
+}

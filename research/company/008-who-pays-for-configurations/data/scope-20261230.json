@@ -1,0 +1,30 @@
+{
+  "popular": {
+    "projects": 1000,
+    "markers": 27,
+    "without_file": 14,
+    "membership_unknown": 3,
+    "unknown_with_mcp": 0,
+    "nested": 11,
+    "nested_without_root": 9,
+    "observed": 584,
+    "h1": 542,
+    "h3": 113,
+    "possible_h1_gains": 1,
+    "possible_h3_losses": 3
+  },
+  "ordinary": {
+    "projects": 907,
+    "markers": 7,
+    "without_file": 2,
+    "membership_unknown": 0,
+    "unknown_with_mcp": 0,
+    "nested": 8,
+    "nested_without_root": 8,
+    "observed": 258,
+    "h1": 241,
+    "h3": 68,
+    "possible_h1_gains": 0,
+    "possible_h3_losses": 0
+  }
+}
