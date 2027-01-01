@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"syscall"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
@@ -34,6 +35,30 @@ func (a accounts) inbox(change func(*hub.Board) (bool, error)) error {
 	if err = syscall.Flock(int(dir.Fd()), syscall.LOCK_EX); err != nil {
 		return err
 	}
+	// Folder.Write may have been interrupted before the atomic rename. Hub
+	// is the sole writer at this level. Never sweep active sessions or keys.
+	entries, err := dir.ReadDir(-1)
+	if err != nil {
+		return err
+	}
+	cleaned := false
+	for _, entry := range entries {
+		if !strings.HasPrefix(entry.Name(), ".new-") {
+			continue
+		}
+		if !entry.Type().IsRegular() {
+			return errors.New("unexpected unfinished inbox entry")
+		}
+		if err := os.Remove(root.Path(entry.Name())); err != nil {
+			return err
+		}
+		cleaned = true
+	}
+	if cleaned {
+		if err := dir.Sync(); err != nil {
+			return err
+		}
+	}
 	board, err := read[hub.Board](root.Path("hub.json"))
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return err
@@ -52,9 +77,8 @@ func (a accounts) teamProposals(team string, erase bool) ([]hub.Proposal, error)
 	var result []hub.Proposal
 	err := a.inbox(func(b *hub.Board) (bool, error) {
 		if erase {
-			before := len(b.Items)
-			b.Items = slices.DeleteFunc(b.Items, func(p hub.Proposal) bool { return p.Team == team })
-			return len(b.Items) != before, nil
+			b.Erase(team)
+			return true, nil
 		}
 		for _, p := range b.Items {
 			if p.Team == team {
@@ -68,23 +92,29 @@ func (a accounts) teamProposals(team string, erase bool) ([]hub.Proposal, error)
 }
 
 type hubChange struct {
-	Team     string     `json:"team"`
-	Person   string     `json:"person"`
-	Action   string     `json:"action"`
-	Draft    *hub.Draft `json:"draft"`
-	ID       string     `json:"id"`
-	Reason   string     `json:"reason"`
-	Relevant bool       `json:"relevant"`
-	Conduct  bool       `json:"conduct"`
+	Generation string     `json:"generation"`
+	Revision   string     `json:"revision"`
+	Source     string     `json:"source"`
+	Team       string     `json:"team"`
+	Person     string     `json:"person"`
+	Action     string     `json:"action"`
+	Draft      *hub.Draft `json:"draft"`
+	ID         string     `json:"id"`
+	Reason     string     `json:"reason"`
+	Relevant   bool       `json:"relevant"`
+	Conduct    bool       `json:"conduct"`
 }
 
 type hubItem struct {
-	ID     string    `json:"id"`
-	Draft  hub.Draft `json:"draft"`
-	State  string    `json:"state"`
-	Reason string    `json:"reason,omitempty"`
-	Mine   bool      `json:"mine"`
-	Plan   string    `json:"plan,omitempty"`
+	Evidence   hub.Task  `json:"evidence"`
+	Revision   string    `json:"revision"`
+	Superseded bool      `json:"superseded"`
+	ID         string    `json:"id"`
+	Draft      hub.Draft `json:"draft"`
+	State      string    `json:"state"`
+	Reason     string    `json:"reason,omitempty"`
+	Mine       bool      `json:"mine"`
+	Plan       string    `json:"plan,omitempty"`
 }
 
 func (a accounts) proposals(w http.ResponseWriter, r *http.Request, _ string, s Session) {
@@ -104,6 +134,7 @@ func (a accounts) proposals(w http.ResponseWriter, r *http.Request, _ string, s 
 	defer lane.RUnlock()
 	who := hub.Actor{Person: s.ID, Team: s.Team, Maintainer: reviewer(s.team())}
 	var receipt hub.Proposal
+	var generation string
 	items := []hubItem{}
 	err := a.inbox(func(b *hub.Board) (bool, error) {
 		// Recheck after waiting. Browser state is only a precondition.
@@ -111,15 +142,16 @@ func (a accounts) proposals(w http.ResponseWriter, r *http.Request, _ string, s 
 		if !ok || now.ID != s.ID || now.team() != s.team() || !a.invited.Uses(now.Team, now.team().Name) {
 			return false, hub.ErrDenied
 		}
+		generation = b.Generation(s.Team)
 		if post {
-			if c.Team != s.Team || c.Person != s.ID {
+			if c.Team != s.Team || c.Person != s.ID || c.Generation != generation || c.Revision != hub.Revision {
 				return false, hub.ErrConflict
 			}
 			var err error
 			switch {
 			case c.Action == "submit" && c.Draft != nil && c.ID == "" && c.Reason == "" && !c.Conduct && !c.Relevant:
 				before := len(b.Items)
-				receipt, err = b.Submit(who, *c.Draft)
+				receipt, err = b.SubmitAt(who, *c.Draft, c.Generation, c.Revision, c.Source)
 				return len(b.Items) != before, err
 			case (c.Action == hub.Accepted || c.Action == hub.Returned) && c.Draft == nil:
 				receipt, err = b.Decide(who, c.ID, c.Action, c.Reason, c.Relevant, c.Conduct)
@@ -133,12 +165,11 @@ func (a accounts) proposals(w http.ResponseWriter, r *http.Request, _ string, s 
 			if !mine && (!who.Maintainer || p.Author == s.ID) {
 				continue
 			}
-			item := hubItem{ID: p.ID, Draft: p.Draft, State: p.State, Reason: p.Reason, Mine: mine}
-			if p.State == hub.Accepted {
+			item := hubItem{ID: p.ID, Draft: p.Draft, State: p.State, Reason: p.Reason, Mine: mine,
+				Evidence: p.Evidence, Revision: p.Revision, Superseded: !p.Current()}
+			if p.State == hub.Accepted && !item.Superseded {
 				plan, err := hub.Plan(p)
-				if err != nil {
-					return false, hub.ErrConflict
-				}
+				item.Superseded = err != nil
 				item.Plan = plan
 			}
 			items = append(items, item)
@@ -150,7 +181,7 @@ func (a accounts) proposals(w http.ResponseWriter, r *http.Request, _ string, s 
 		if post {
 			api.Send(w, 200, map[string]string{"id": receipt.ID, "state": receipt.State})
 		} else {
-			api.Send(w, 200, map[string]any{"team": s.Team, "teamName": s.team().Name, "person": s.ID, "maintainer": who.Maintainer, "project": hub.Project, "revision": hub.Revision, "tasks": hub.Tasks(), "items": items})
+			api.Send(w, 200, map[string]any{"team": s.Team, "teamName": s.team().Name, "person": s.ID, "maintainer": who.Maintainer, "project": hub.Project, "revision": hub.Revision, "generation": generation, "tasks": hub.Tasks(), "items": items})
 		}
 	case hub.ErrInvalid:
 		api.Send(w, 400, api.Problem{Error: "Check the task and the length and characters of each field."})
