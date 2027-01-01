@@ -113,6 +113,16 @@ On the Team page, an owner can download all that the team has here, as one file,
 
 Both also work for a team that can't use this any more. Copies that you make of the folder yourself keep what was in them.
 
+## Contribute to GAL in the Hub
+
+Open the Hub while signed in with an eligible team. Choose a GAL documentation task, read the linked file and propose an instruction, an example and an expected answer. You can try an example before submitting. Text you have yet to submit stays on the page. Reloading loses that text. Use only examples you can share publicly.
+
+Only `gal-run/gal` is eligible. A separate owner of the gal-run GitHub organization reviews your version for relevance and the [code of conduct](https://github.com/gal-run/gal/blob/main/CODE_OF_CONDUCT.md). Open a returned proposal to read the feedback and submit one revised version. Refresh to check for decisions. An accepted proposal has a downloadable [GAL Eval plan](eval.md). Acceptance leaves publication, provider choice and spending to separate decisions. No hosted compute is included.
+
+The author sees submissions under the original team. GAL reviewers can read submitted text and prior decisions. The service keeps the author, team, source, versions, feedback, reviewer and checks until team deletion. Owners can export the team's proposals without reviewer IDs. The inbox holds up to 32 versions per author and team and 512 in total. When full it refuses new versions. A matching retry returns the existing proposal. Deleting the team's data removes its proposals across the inbox. Copies already downloaded remain with their recipients.
+
+For operators, the accounts service stores the inbox in `hub.json` beside the sign-in folders. Use one local volume supporting directory locks, atomic renames and sync. Retain an accounts service with Hub export and deletion support as long as any proposals exist.
+
 ## What it asks, and what it keeps
 
 GitHub says who you are and which organizations you are in. The sign-in doesn't ask for your code. It gives GitHub's token back as soon as it has the answer, and keeps no copy.

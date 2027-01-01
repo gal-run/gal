@@ -3,7 +3,7 @@
 import { BookOpen, Bot, Folder, Laptop, Users } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ClipboardCheck, Clock3, Scale, ShieldCheck } from 'lucide-react'
+import { ClipboardCheck, Clock3, GitPullRequest, Scale, ShieldCheck } from 'lucide-react'
 
 const PAGES = [
   { href: '/overview', label: 'Overview', Icon: Laptop },
@@ -11,6 +11,7 @@ const PAGES = [
   { href: '/enforcements', label: 'Enforcements', Icon: ShieldCheck },
   { href: '/governance', label: 'Governance', Icon: Scale },
   { href: '/evals', label: 'Evals', Icon: ClipboardCheck },
+  { href: '/hub', label: 'Hub', Icon: GitPullRequest },
   { href: '/time', label: 'Agent time', Icon: Clock3 },
   { href: '/agents', label: 'Agents', Icon: Bot },
   { href: '/docs', label: 'Docs', Icon: BookOpen },

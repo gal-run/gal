@@ -397,6 +397,8 @@ func newHandler(a accounts) (http.Handler, error) {
 	mux.HandleFunc("GET /auth/me", a.me)
 	mux.HandleFunc("POST /auth/logout", a.logout)
 	mux.HandleFunc("POST /auth/team", a.person(a.look))
+	mux.HandleFunc("GET /auth/hub", a.person(a.proposals))
+	mux.HandleFunc("POST /auth/hub", a.person(a.proposals))
 	mux.HandleFunc("GET /auth/keys", a.person(a.keys))
 	mux.HandleFunc("POST /auth/keys", a.person(a.newKey))
 	mux.HandleFunc("DELETE /auth/keys/{id}", a.person(a.forget))

@@ -1,0 +1,37 @@
+.hub { max-width: 68rem; overflow-wrap: anywhere }
+.hub-path { font-size: .875rem; margin-bottom: .7rem; color: var(--secondary); font-weight: 500 }
+.hub-path span { margin: 0 .35rem }
+.hub .columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; margin-top: 1.6rem }
+.hub form, .hub .preview { padding: 1.25rem; border: 1px solid var(--keyline); border-radius: var(--curve); min-width: 0 }
+.hub .preview { background: var(--panel); border-top: 3px solid var(--accent) }
+.hub .preview p, .hub ol { margin: .6rem 0 0 }
+.hub ol { padding-left: 1.3rem; color: var(--secondary); font-size: .9375rem }
+.hub li { padding: .18rem 0 .3rem .25rem }
+.hub dt, .hub label, .hub legend { font-size: .9375rem; font-weight: 600 }
+.hub dt { color: var(--secondary) }
+.hub dd { margin: .25rem 0 1rem; white-space: pre-wrap }
+.hub dl { margin-bottom: 1.5rem }
+.hub fieldset { margin: .75rem 0 0; padding: 0; border: 0; min-width: 0 }
+.hub label { display: block; margin: .65rem 0 .2rem }
+.hub input[type=text], .hub textarea, .hub select { display: block; resize: vertical; width: 100%; min-height: 44px; margin-top: .3rem; border-radius: .5rem; border: 1px solid var(--secondary); padding: .625rem; color: var(--strong); background: var(--canvas); font: 1rem/1.4 system-ui, sans-serif }
+.hub input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); vertical-align: middle }
+.hub small { display: block; text-align: right; font-variant-numeric: tabular-nums }
+.hub .source { display: flex; align-items: center; gap: .3rem; margin: .6rem 0 .3rem; font-size: .875rem; width: fit-content }
+.hub .source svg { flex: none }
+.hub .row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin: .9rem 0 }
+.hub .primary, .hub button:not(.quiet, .command button) { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; border-radius: .5rem; padding: .5rem .9rem; font: 500 .9375rem/1.4 system-ui, sans-serif; cursor: pointer; text-decoration: none; background: var(--panel); color: var(--strong); border: 1px solid var(--keyline) }
+.hub a.primary, .hub button.primary:not(.quiet, .command button) { color: var(--on-accent); background: var(--accent); border-color: var(--accent) }
+.hub button:disabled { opacity: .55; cursor: default }
+.hub button:hover:enabled { text-decoration: underline }
+.hub [role=alert], .hub [aria-invalid=true] { color: var(--no) }
+.hub [role=status], .hub [data-state=accepted] { color: var(--yes) }
+.hub [data-state=returned] { color: var(--partly) }
+.hub [data-state=pending] { color: var(--accent) }
+.hub details { padding: .9rem .25rem; border-top: 1px solid var(--keyline) }
+.hub summary { cursor: pointer }
+.hub del { display: block; color: var(--secondary); margin-bottom: .25rem }
+.hub pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.hub p.muted, .hub details p { margin-top: 1rem; font-size: .9rem }
+.hub [role=status]:empty { margin: 0 }
+@media(max-width: 65rem) { .hub .columns { grid-template-columns: minmax(0, 1fr) } }
+@media(max-width: 32rem) { .hub form, .hub .preview { padding: .875rem } }

@@ -4,6 +4,10 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ## Unreleased
 
+### Added
+
+- The [Software 3.0 Hub](docs/team.md#contribute-to-gal-in-the-hub) accepts instructions and examples for two GAL documentation tasks. A separate reviewer can request changes or approve a manual GAL Eval plan. Team export and deletion cover proposals.
+
 ## [0.11.0](https://github.com/gal-run/gal/releases/tag/v0.11.0) - 2027-01-01
 
 ### Added

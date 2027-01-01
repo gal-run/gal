@@ -80,7 +80,16 @@ func (a accounts) everything(w http.ResponseWriter, r *http.Request, _ string, s
 			parts[one.name] = body
 		}
 	}
-	head, err := json.Marshal(map[string]any{"team": map[string]string{"id": session.Team, "name": session.team().Name}, "at": a.people.now().UTC().Truncate(time.Second), "keys": keys})
+	proposals, err := a.teamProposals(session.Team, false)
+	if err != nil {
+		api.Fail(w, err)
+		return
+	}
+	data := map[string]any{"team": map[string]string{"id": session.Team, "name": session.team().Name}, "at": a.people.now().UTC().Truncate(time.Second), "keys": keys}
+	if len(proposals) != 0 {
+		data["hub"] = proposals
+	}
+	head, err := json.Marshal(data)
 	if err != nil {
 		api.Fail(w, err)
 		return
@@ -126,6 +135,9 @@ func (a accounts) remove(w http.ResponseWriter, r *http.Request, _ string, sessi
 	lane.Lock()
 	defer lane.Unlock()
 	err := a.people.ForgetAll(session.Team)
+	if err == nil {
+		_, err = a.teamProposals(session.Team, true)
+	}
 	for _, one := range a.keepers() {
 		if err != nil {
 			break
