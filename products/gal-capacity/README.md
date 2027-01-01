@@ -4,7 +4,7 @@
 
 Find a largest group of requests that can start with the same named placements in every state the caller supplies.
 
-**Local development build 0.1.0-dev.3.** This Go package and executable provide a nonbinding comparison. The system that owns a resource must still validate, reserve and eventually release it. There is no network or cloud dependency.
+**Local development build 0.1.0-dev.4.** This Go package and executable provide a nonbinding comparison. The system that owns a resource must still validate, reserve and eventually release it. There is no network or cloud dependency.
 
 ## Run the example
 

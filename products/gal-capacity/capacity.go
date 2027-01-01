@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	Version    = "0.1.0-dev.3"
+	Version    = "0.1.0-dev.4"
 	Schema     = "gal-capacity/1"
 	workLimit  = 250000
 	widthLimit = 16384

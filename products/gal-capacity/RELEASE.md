@@ -1,6 +1,6 @@
 # Qualifying the first release
 
-**0.1.0-dev.3 is an unpublished development build.** The first proposed stable version is 0.1.0. Research versions and product versions are independent. The development module path reserves no public name. Linux x86-64 is the first proposed target. Linux Arm64 is an unqualified cross-build until tested natively.
+**0.1.0-dev.4 is an unpublished development build.** The first proposed stable version is 0.1.0. Research versions and product versions are independent. The development module path reserves no public name. Linux x86-64 is the first proposed target. Linux Arm64 is an unqualified cross-build until tested natively.
 
 ## Local reproduction
 
@@ -12,9 +12,18 @@ sh check.sh
 sh build.sh out
 (cd out && sha256sum -c SHA256SUMS)
 tmp=$(mktemp -d)
-tar -xzf out/gal-capacity-0.1.0-dev.3-source.tar.gz -C "$tmp"
-(cd "$tmp/gal-capacity-0.1.0-dev.3" && sh build.sh "$tmp/rebuilt")
+tar -xzf out/gal-capacity-0.1.0-dev.4-source.tar.gz -C "$tmp"
+(cd "$tmp/gal-capacity-0.1.0-dev.4" && sh build.sh "$tmp/rebuilt")
 diff -r out "$tmp/rebuilt"
+```
+
+Also run the full check from a read-only copy as an ordinary user. Set both paths in [CHECKS.md](CHECKS.md) to the absolute locations of the study tables before running these commands. This exercises the deliberate failures in the same conditions as a Go module download. Use only the disposable source tree extracted above.
+
+```sh
+src="$tmp/gal-capacity-0.1.0-dev.4"
+chmod -R a-w "$src"
+(cd "$src" && sh check.sh "$CAPACITY_ORACLE" "$CAPACITY_GRID")
+chmod -R u+w "$src"
 ```
 
 Check each executable after extraction on its intended architecture. Retain the license files, Go runtime notices, documentation and example with the executable. A full check also needs the independent research tables linked in [CHECKS.md](CHECKS.md).

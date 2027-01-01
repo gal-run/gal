@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.1.0-dev.4 · 1 January 2027
+
+- Run the ten deliberate failures against writable scratch files even when Go supplied read-only module sources. The planner, schema and search limits are unchanged.
+
 ### 0.1.0-dev.3 · 1 January 2027
 
 - Compare plans using the remaining demand bound from study 007. Group requests only when the search limits permit it. Keep complete costs and the same version 1 document format.

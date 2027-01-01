@@ -12,7 +12,7 @@ root=$(go env GOROOT)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 version=$(awk -F '"' '/^[[:space:]]*Version[[:space:]]*=/{print $2}' capacity.go)
-test "$version" = 0.1.0-dev.3
+test "$version" = 0.1.0-dev.4
 prefix=gal-capacity-$version
 mkdir "$dest"
 archive(){

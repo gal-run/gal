@@ -20,9 +20,12 @@ go build -buildvcs=false -trimpath -o "$CAPACITY_TEST_EXE" ./cmd/gal-capacity
 go test -count=1 -v ./...
 "$CAPACITY_TEST_EXE" --version
 "$CAPACITY_TEST_EXE" --epoch demo --revision 7 --at 10 < examples/shared.json
-mkdir "$scratch/changed"
-cp ./*.go go.mod "$scratch/changed/"
-cp -r examples "$scratch/changed/"
+# Go's module cache is read-only. Create writable test files in our own
+# scratch directory without inheriting modes or changing the original.
+mkdir -p "$scratch/changed/examples"
+for file in ./*.go go.mod examples/shared.json; do
+    cat "$file" > "$scratch/changed/$file"
+done
 mutate(){
     file=$1 testname=$2 pattern=$3 message=$4
     sed "$pattern" "$file" > "$scratch/changed/$file"
@@ -30,7 +33,7 @@ mutate(){
     if (cd "$scratch/changed" && go test -count=1 -run "^$testname\$" .) > "$scratch/failure" 2>&1; then exit 1; fi
     grep -F -- "--- FAIL: $testname" "$scratch/failure"
     grep -F "$message" "$scratch/failure"
-    cp "$file" "$scratch/changed/$file"
+    cat "$file" > "$scratch/changed/$file"
 }
 mutate capacity.go TestOppositeSites 's/min(least\[i\], room\[i\])/max(least[i], room[i])/' 'expected counts 0/1/1'
 mutate capacity.go TestRetainLarger 's/exists \&\& layer\[slot\].count >= prev.count+1/exists/' 'expected counts 2/2/2'
