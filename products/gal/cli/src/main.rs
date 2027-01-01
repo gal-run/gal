@@ -9,6 +9,8 @@ const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
   gal apply         write once, and every agent gets it
   gal try           break each rule on purpose, and see which ones hold
   gal check         check a change against your rules, before it is merged
+  gal eval          ask a model about a change when you choose
+  gal review        show a saved evaluation for an exact change
   gal numbers       check the numbers in your texts against their sources
   gal time          see where the time of your agents went
   gal export        give a session to another agent, in one file
@@ -31,6 +33,8 @@ fn main() {
         Some("apply") => gal_cli::apply::run(rest),
         Some("try") => gal_cli::trial::run(rest),
         Some("check") => gal_cli::check::run(rest),
+        Some("eval") => gal_cli::evaluation::run(rest),
+        Some("review") => gal_cli::evaluation::review(rest),
         Some("numbers") => gal_cli::numbers::run(rest),
         Some("time") => gal_cli::time::run(rest),
         Some("export") => gal_cli::export::run(rest),

@@ -2,6 +2,8 @@
 
 Checks a change against your rules, before it is merged.
 
+For optional advice on a question that requires judgement, see [gal eval and gal review](eval.md). The two commands leave this check independent.
+
 ```
 gal check                          # what you changed since your last commit
 gal check --since origin/main      # everything on your branch

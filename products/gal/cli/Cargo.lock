@@ -3,6 +3,17 @@
 version = 4
 
 [[package]]
+name = "advisory-eval"
+version = "0.1.0"
+dependencies = [
+ "ring",
+ "serde",
+ "serde_json",
+ "ureq",
+ "url",
+]
+
+[[package]]
 name = "aho-corasick"
 version = "1.1.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -135,6 +146,7 @@ dependencies = [
 name = "gal-cli"
 version = "0.10.0"
 dependencies = [
+ "advisory-eval",
  "base64",
  "regex",
  "regex-syntax",

@@ -19,6 +19,8 @@ name = "gal"
 path = "src/main.rs"
 
 [dependencies]
+# Study 003. Pinned source with its own tests, for offline builds.
+advisory-eval = { path = "advisory-eval", version = "=0.1.0" }
 # Both came with ureq already. They check who signed the rules of a company.
 base64 = "0.22"
 ring = "0.17"

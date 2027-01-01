@@ -1,0 +1,40 @@
+route own false false false false skipped
+route own false false false true skipped
+route own false false true false skipped
+route own false false true true skipped
+route own false true false false skipped
+route own false true false true skipped
+route own false true true false skipped
+route own false true true true skipped
+route own true false false false insufficient
+route own true false false true insufficient
+route own true false true false insufficient
+route own true false true true insufficient
+route own true true false false preview
+route own true true false true preview
+route own true true true false unavailable
+route own true true true true own
+route hosted false false false false skipped
+route hosted false false false true skipped
+route hosted false false true false skipped
+route hosted false false true true skipped
+route hosted false true false false skipped
+route hosted false true false true skipped
+route hosted false true true false skipped
+route hosted false true true true skipped
+route hosted true false false false insufficient
+route hosted true false false true insufficient
+route hosted true false true false insufficient
+route hosted true false true true insufficient
+route hosted true true false false preview
+route hosted true true false true preview
+route hosted true true true false unavailable
+route hosted true true true true hosted
+size 0 false
+size 65536 true
+size 65537 false
+view false false false
+view false true false
+view true false false
+view true true true
+admit true false
