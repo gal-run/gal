@@ -3,6 +3,7 @@ package capacity
 import (
 	"encoding/csv"
 	"fmt"
+	"math/rand/v2"
 	"os"
 	"strconv"
 	"testing"
@@ -159,6 +160,58 @@ func TestShapes(t *testing.T) {
 		witness(t, menu, r.Fixed, s.room)
 	}
 }
+func TestGenerated(t *testing.T) {
+	r := rand.New(rand.NewPCG(3, 91))
+	for trial := 0; trial < 160; trial++ {
+		menu := make([][]triple, 5)
+		for j := range menu {
+			for k := r.IntN(4); k > 0; k-- {
+				cost := triple{r.IntN(3), r.IntN(3), r.IntN(3)}
+				if cost != (triple{}) {
+					menu[j] = append(menu[j], cost)
+				}
+			}
+		}
+		rooms := map[string]triple{}
+		best := map[string]int{}
+		for _, name := range []string{"a", "b", "c"} {
+			rooms[name] = triple{r.IntN(7), r.IntN(7), r.IntN(7)}
+		}
+		common := 0
+		var enumerate func(int, int, triple)
+		enumerate = func(j, count int, used triple) {
+			if j < len(menu) {
+				enumerate(j+1, count, used)
+				for _, cost := range menu[j] {
+					enumerate(j+1, count+1, triple{used[0] + cost[0], used[1] + cost[1], used[2] + cost[2]})
+				}
+				return
+			}
+			all := true
+			for name, room := range rooms {
+				if used[0] <= room[0] && used[1] <= room[1] && used[2] <= room[2] {
+					best[name] = max(best[name], count)
+				} else {
+					all = false
+				}
+			}
+			if all {
+				common = max(common, count)
+			}
+		}
+		enumerate(0, 0, triple{})
+		got := run(t, document(t, menu, rooms))
+		exact(t, got, common, min(best["a"], best["b"], best["c"]), max(best["a"], best["b"], best["c"]))
+		for k, room := range rooms {
+			if got.States[k].Count != best[k] {
+				t.Fatal("wrong optimal state")
+			}
+			witness(t, menu, got.Fixed, room)
+			witness(t, menu, got.States[k], room)
+		}
+	}
+}
+
 func BenchmarkPlanner(b *testing.B) {
 	for _, s := range shapes {
 		b.Run(s.name, func(b *testing.B) {
