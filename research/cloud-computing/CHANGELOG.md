@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.2.0 draft · 1 January 2027
+
+- Add *When can a cloud lend capacity safely?* with a local protocol, exact loan limit, attainable worst case and separate tests of useful work.
+- Compare four policies on all 121 peak cases. Check the joint concurrency and utilization condition on 648 placements and prove when it holds in the two-machine example.
+- Include the source of the figures, a reproducible study check, two negative controls, prior research and a field measurement design.
+
 ### 0.1.0 draft · 1 January 2027
 
 - Introduce the domain with *When can work begin?* and a field protocol for the whole cloud.
