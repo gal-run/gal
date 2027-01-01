@@ -69,6 +69,13 @@ P:	research/agent-configuration/README.md
 W:	https://github.com/gal-run/gal/tree/main/research/agent-configuration
 F:	research/agent-configuration/
 
+CLOUD COMPUTING RESEARCH
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
+S:	Maintained
+P:	research/cloud-computing/README.md
+F:	research/cloud-computing/
+
 COMPANY RESEARCH
 M:	Shay <patches@lists.gal.run>
 L:	patches@lists.gal.run

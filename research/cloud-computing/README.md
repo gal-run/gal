@@ -1,0 +1,41 @@
+<img src="../../logo/logo.svg" alt="GAL" width="56">
+
+# Cloud Computing Research
+
+We study when work can start, what limits its progress and how much waiting a different allocation could remove across an entire cloud.
+
+[Whitepaper 0.1.0](cloud-computing.pdf) · [Text](paper.md) · [Supplement](supplement.md) · [Reproduce](REPRODUCE.md) · [Sources](references.bib) · [Changelog](CHANGELOG.md)
+
+## Study 001. When can work begin?
+
+A request needs two processors and two GiB of memory together. Two machines have enough in total. Does either have room? When both machines are eligible, 484 of the 625 constructed states pass the sum test. Only 369 admit the request. When eligibility changes, the answer can change even if no resource moves.
+
+The same distinction appears over time. A bound on when a batch could finish needs a schedule that attains it. For a service with no last request we measure the commitments it can meet over a stated interval.
+
+Read [the protocol](PROTOCOL.md), inspect [every placement](data/cases-20270101.csv) and the [schedules](data/results-20270101.json), or check [the proofs](formal/Capacity.lean). The results describe synthetic examples. They make no estimate of utilization or savings on a live cloud.
+
+## Scope
+
+Every operation that occupies a resource or has a claim on it belongs here. That includes running the infrastructure, continuing to serve existing requests and retaining the ability to recover. The test for a new workload starts with what it promises and which physical resources it can use. A catalog of names can never complete the definition.
+
+The [field protocol](supplement.md#measuring-an-operating-cloud) separates the study from the proposed measurements. The [comparison with existing systems](supplement.md#what-existing-systems-can-supply) identifies where to test a maintained project first.
+
+## Reproduce the study
+
+From this directory with Python 3.12 and Lean 4.36.0 on the path, run the following. The model uses the standard libraries. No cloud account or network access is required.
+
+```sh
+set -eu
+log=$(mktemp)
+lean -DwarningAsError=true formal/Capacity.lean > "$log"
+python3 -IB reproduce.py "$log"
+python3 -IB test_study.py
+```
+
+## Status
+
+Draft for author review, 1 January 2027. An AI assistant helped with research, drafting, models, tests and typesetting. This domain has no runtime component.
+
+## License
+
+GAL Runtime. Code is under [Apache-2.0](LICENSE). Text, figures and data are under [CC BY 4.0](LICENSE-TEXT).

@@ -56,6 +56,7 @@ internally: one tree, one history, every project a folder.
 |---|---|---|---|
 | <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Physical Properties of Agentic Configurations](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | questions 001 to 031 answered or measured, except 013, 10 to 24 Dec 2026 |
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 005 and 007 answered, 19 to 22 Dec 2026 |
+| <img src="logo/logo.svg" alt="" width="56"> | [Cloud Computing Research](research/cloud-computing/) | When can work begin, and how much waiting can a better allocation remove? | study 001, draft 0.1.0, 1 Jan 2027 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | Does any known theory say how much energy empty space has? A paper with 48 ideas put to the question, 108 studies, machine-checked proofs and a film | published here 19 Dec 2026; the paper is at version 0.2.0 |
 
 ### Product
@@ -108,7 +109,9 @@ project's README says how to rerun it.
 
 ## License
 
-Each project folder states its own license. [`research/agent-configuration/`](research/agent-configuration/): text,
+Each project folder states its own license. [Cloud Computing Research](research/cloud-computing/) uses [CC BY 4.0](research/cloud-computing/LICENSE-TEXT) for text, figures and data and [Apache-2.0](research/cloud-computing/LICENSE) for code.
+
+[`research/agent-configuration/`](research/agent-configuration/): text,
 figures and data under [CC BY 4.0](research/agent-configuration/LICENSE-TEXT), code under
 [Apache-2.0](research/agent-configuration/LICENSE). [`research/company/`](research/company/): text, figures and data under [CC BY 4.0](research/company/LICENSE-TEXT), code under [Apache-2.0](research/company/LICENSE). [`research/imagined-cosmos/`](research/imagined-cosmos/): text, figures and data
 under [CC BY 4.0](research/imagined-cosmos/LICENSE-TEXT), code under [Apache-2.0](research/imagined-cosmos/LICENSE). Everything else, the product in [`products/gal/`](products/gal/) included:
