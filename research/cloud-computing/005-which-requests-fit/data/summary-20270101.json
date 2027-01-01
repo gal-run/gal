@@ -1,0 +1,26 @@
+{
+  "flexible": {
+    "cases": 378,
+    "information_helps": 20,
+    "equal_counts_disjoint": 14,
+    "shared_omission": 186,
+    "greedy_loss": 0,
+    "max_gap": 2
+  },
+  "pinned": {
+    "cases": 378,
+    "information_helps": 16,
+    "equal_counts_disjoint": 16,
+    "shared_omission": 170,
+    "greedy_loss": 0,
+    "max_gap": 1
+  },
+  "mixed": {
+    "cases": 378,
+    "information_helps": 48,
+    "equal_counts_disjoint": 40,
+    "shared_omission": 113,
+    "greedy_loss": 19,
+    "max_gap": 1
+  }
+}
