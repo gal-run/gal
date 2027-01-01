@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### 0.7.0 draft · 1 January 2027
+
+- Derive a bound on what future requests can use. Check the effect of request order on the number of retained plans and preserve the cases that still exhaust the calculation.
+
 ### 0.6.0 draft · 1 January 2027
 
 - Inspect decision functions at named releases of 15 components, compare three languages under identical input constraints, and link to the independently versioned GAL Capacity development build.

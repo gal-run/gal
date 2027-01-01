@@ -6,7 +6,11 @@ We study when work can start, what limits its progress and how much waiting a di
 
 Our distributed systems work asks which decisions each scheduler can safely make alone. We separate the location of work from the authority to commit resources.
 
-[Whitepaper 0.6.0](006-what-runs-the-scheduler/scheduler.pdf) · [Source register](006-what-runs-the-scheduler/data/sources-20270101.md) · [Changelog](CHANGELOG.md)
+[Whitepaper 0.7.0](007-what-must-a-planner-remember/retention.pdf) · [Source register for 006](006-what-runs-the-scheduler/data/sources-20270101.md) · [Changelog](CHANGELOG.md)
+
+## Study 007. What must a planner remember?
+
+Twenty machines have one place each and a common service can accept nineteen requests. Why should an exact planner ever have to stop on this batch? The [paper](007-what-must-a-planner-remember/paper.md) shows which resource totals can be compared as equal and how to bound the effect of calculation order. The [study](007-what-must-a-planner-remember/README.md) preserves the original failures, follow-up, proofs and 13,824 directly enumerated cases. The [Go implementation](../../products/gal-capacity/CHECKS.md) separately checks the named placements and refusals.
 
 ## Study 006. What runs the scheduler?
 
@@ -52,7 +56,7 @@ Every operation that occupies a resource or has a claim on it belongs here. That
 
 The [field protocol](supplement.md#measuring-an-operating-cloud) separates the study from the proposed measurements. The [comparison with existing systems](supplement.md#what-existing-systems-can-supply) identifies where to test a maintained project first.
 
-## Reproduce the six studies
+## Reproduce the seven studies
 
 From this directory use Python 3.12, Lean 4.36.0, Go 1.26.12 and GNU C++ 13.3.0. No cloud account or network access is required. The separately versioned Go project has its own checks.
 
@@ -70,6 +74,7 @@ sh 004-when-can-a-scheduler-act-alone/check.sh
 sh local-decisions/check.sh
 sh 005-which-requests-fit/check.sh
 sh 006-what-runs-the-scheduler/check.sh
+sh 007-what-must-a-planner-remember/check.sh
 ```
 
 ## Status
