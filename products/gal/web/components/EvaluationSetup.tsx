@@ -68,7 +68,8 @@ stages = ["${stage}"]`}</Command>
     <section className="card">
       <h2>3. Ask {provider === 'own' ? 'your provider' : 'GAL hosted services'}</h2>
       <p>{provider === 'own' ? 'You can use your own account or a local model without a GAL account.' : 'Use the address, model and key from your GAL hosted account.'}
-        {' '}Set <code>{settings}_URL</code>, <code>{settings}_MODEL</code> and <code>{settings}_KEY</code> in your trusted environment. A local loopback model can omit the key.</p>
+        {' '}Set <code>{settings}_URL</code>, <code>{settings}_MODEL</code> and <code>{settings}_KEY</code> in your trusted environment.
+        {provider === 'own' && ' A local loopback model can omit the key.'}</p>
       <p>Run only if you approve sending the question, paths and full before and after text of every listed file to this provider. Charges may apply.</p>
       <Command>{committed ? `result=$(mktemp) && ${submit} > "$result"` : submit}</Command>
     </section>
