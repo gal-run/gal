@@ -1,0 +1,152 @@
+[
+  {
+    "group": "Infrastructure",
+    "component": "Nova",
+    "family": "OpenStack",
+    "language": "Python",
+    "symbol": "select_destinations",
+    "role": "Choose destinations for a compute request",
+    "release": "33.0.0",
+    "source": "https://github.com/openstack/nova/blob/33.0.0/nova/scheduler/manager.py"
+  },
+  {
+    "group": "Infrastructure",
+    "component": "Placement",
+    "family": "OpenStack",
+    "language": "Python",
+    "symbol": "_set_allocations_for_consumer",
+    "role": "Handle replacement of allocations for a consumer",
+    "release": "15.0.0",
+    "source": "https://github.com/openstack/placement/blob/15.0.0/placement/handlers/allocation.py"
+  },
+  {
+    "group": "Infrastructure",
+    "component": "CloudStack",
+    "family": "Apache CloudStack",
+    "language": "Java",
+    "symbol": "orderClusters",
+    "role": "Rank eligible compute clusters in the first-fit planner",
+    "release": "4.20.0.0",
+    "source": "https://github.com/apache/cloudstack/blob/4.20.0.0/server/src/main/java/com/cloud/deploy/FirstFitPlanner.java"
+  },
+  {
+    "group": "Infrastructure",
+    "component": "OpenNebula",
+    "family": "OpenNebula",
+    "language": "C++",
+    "symbol": "Scheduler::match_schedule",
+    "role": "Match pending virtual machines against host resources",
+    "release": "release-6.10.0",
+    "source": "https://github.com/OpenNebula/one/blob/release-6.10.0/src/scheduler/src/sched/Scheduler.cc"
+  },
+  {
+    "group": "Cluster",
+    "component": "Kubernetes",
+    "family": "Kubernetes",
+    "language": "Go",
+    "symbol": "ScheduleOne",
+    "role": "Run a pod scheduling cycle",
+    "release": "v1.34.0",
+    "source": "https://github.com/kubernetes/kubernetes/blob/v1.34.0/pkg/scheduler/schedule_one.go"
+  },
+  {
+    "group": "Cluster",
+    "component": "Kueue",
+    "family": "Kubernetes",
+    "language": "Go",
+    "symbol": "schedule",
+    "role": "Choose and admit queued workloads against a snapshot",
+    "release": "v0.14.0",
+    "source": "https://github.com/kubernetes-sigs/kueue/blob/v0.14.0/pkg/scheduler/scheduler.go"
+  },
+  {
+    "group": "Cluster",
+    "component": "Karpenter",
+    "family": "Kubernetes",
+    "language": "Go",
+    "symbol": "Solve",
+    "role": "Simulate placements while planning nodes",
+    "release": "v1.8.0",
+    "source": "https://github.com/kubernetes-sigs/karpenter/blob/v1.8.0/pkg/controllers/provisioning/scheduling/scheduler.go"
+  },
+  {
+    "group": "Cluster",
+    "component": "Volcano",
+    "family": "Kubernetes",
+    "language": "Go",
+    "symbol": "Execute",
+    "role": "Run the batch allocation action",
+    "release": "v1.13.0",
+    "source": "https://github.com/volcano-sh/volcano/blob/v1.13.0/pkg/scheduler/actions/allocate/allocate.go"
+  },
+  {
+    "group": "Cluster",
+    "component": "Nomad",
+    "family": "Nomad",
+    "language": "Go",
+    "symbol": "GenericScheduler.Process",
+    "role": "Process a scheduler evaluation",
+    "release": "v1.10.0",
+    "source": "https://github.com/hashicorp/nomad/blob/v1.10.0/scheduler/generic_sched.go"
+  },
+  {
+    "group": "Cluster",
+    "component": "Slurm",
+    "family": "Slurm",
+    "language": "C",
+    "symbol": "_schedule",
+    "role": "Run a job scheduling pass",
+    "release": "slurm-25-05-0-1",
+    "source": "https://github.com/SchedMD/slurm/blob/slurm-25-05-0-1/src/slurmctld/job_scheduler.c"
+  },
+  {
+    "group": "Cluster",
+    "component": "YARN",
+    "family": "Apache Hadoop",
+    "language": "Java",
+    "symbol": "allocateContainersOnMultiNodes",
+    "role": "Assign containers across candidate nodes",
+    "release": "rel/release-3.4.2",
+    "source": "https://github.com/apache/hadoop/blob/rel/release-3.4.2/hadoop-yarn-project/hadoop-yarn/hadoop-yarn-server/hadoop-yarn-server-resourcemanager/src/main/java/org/apache/hadoop/yarn/server/resourcemanager/scheduler/capacity/CapacityScheduler.java"
+  },
+  {
+    "group": "Execution",
+    "component": "Ray",
+    "family": "Ray",
+    "language": "C++",
+    "symbol": "ClusterTaskManager::TryScheduleInfeasibleTask",
+    "role": "Reconsider previously infeasible tasks",
+    "release": "ray-2.40.0",
+    "source": "https://github.com/ray-project/ray/blob/ray-2.40.0/src/ray/raylet/scheduling/cluster_task_manager.cc"
+  },
+  {
+    "group": "Execution",
+    "component": "Dask",
+    "family": "Dask",
+    "language": "Python",
+    "symbol": "decide_worker",
+    "role": "Select a worker for a task",
+    "release": "2025.10.0",
+    "source": "https://github.com/dask/distributed/blob/2025.10.0/distributed/scheduler.py"
+  },
+  {
+    "group": "Decentralized",
+    "component": "Akash",
+    "family": "Akash",
+    "language": "Go",
+    "symbol": "shouldBid",
+    "role": "Decide whether the provider should bid for a group",
+    "release": "v0.10.0",
+    "source": "https://github.com/akash-network/provider/blob/v0.10.0/bidengine/order.go"
+  },
+  {
+    "group": "Decentralized",
+    "component": "Golem",
+    "family": "Golem",
+    "language": "Rust",
+    "symbol": "process_agreement",
+    "role": "Handle a proposed provider agreement before starting work",
+    "release": "v0.17.6",
+    "source": "https://github.com/golemfactory/yagna/blob/v0.17.6/agent/provider/src/market/provider_market.rs"
+  }
+]
