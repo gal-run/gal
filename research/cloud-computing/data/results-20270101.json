@@ -1,0 +1,145 @@
+{
+  "placements": [
+    {
+      "allowed": "A",
+      "states": 625,
+      "cloud": 484,
+      "pool": 225,
+      "one": 225,
+      "eligibility_loss": 259,
+      "fragmentation_loss": 0
+    },
+    {
+      "allowed": "B",
+      "states": 625,
+      "cloud": 484,
+      "pool": 225,
+      "one": 225,
+      "eligibility_loss": 259,
+      "fragmentation_loss": 0
+    },
+    {
+      "allowed": "AB",
+      "states": 625,
+      "cloud": 484,
+      "pool": 484,
+      "one": 369,
+      "eligibility_loss": 0,
+      "fragmentation_loss": 115
+    }
+  ],
+  "batches": [
+    {
+      "durations": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "workers": 2,
+      "gap": 0,
+      "work": 12,
+      "paid": 12,
+      "assignments": 32,
+      "floor": 6,
+      "optimum": 6,
+      "witness": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "fifo": 7,
+      "fifo_order": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "durations": [
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "workers": 2,
+      "gap": 1,
+      "work": 12,
+      "paid": 15,
+      "assignments": 32,
+      "floor": 8,
+      "optimum": 8,
+      "witness": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "fifo": 9,
+      "fifo_order": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "durations": [
+        2,
+        2,
+        2
+      ],
+      "workers": 2,
+      "gap": 0,
+      "work": 6,
+      "paid": 6,
+      "assignments": 8,
+      "floor": 3,
+      "optimum": 4,
+      "witness": [
+        0,
+        0,
+        1
+      ],
+      "fifo": 4,
+      "fifo_order": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "release": {
+    "before": 1,
+    "returned": 1,
+    "request": 2,
+    "observations": [
+      1,
+      2,
+      null
+    ]
+  },
+  "comparisons": 1875,
+  "size": [
+    2,
+    2
+  ],
+  "levels": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "min_cpu_percent": 95,
+  "min_efficiency_percent": 90,
+  "protocol_sha256": "1023bb3046d05331e68000445dd7117f29988b1c7bccd81a209667ce0c61cb34"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "gal-capacity/1",
+  "epoch": "demo",
+  "revision": 7,
+  "observed": 10,
+  "expires": 12,
+  "return_by": 18,
+  "covered_until": 18,
+  "complete": true,
+  "capacity": {"A.cpu": 3, "B.cpu": 2, "shared.io": 2},
+  "protected": {
+    "first":  {"A.cpu": 1, "B.cpu": 1, "shared.io": 1},
+    "second": {"A.cpu": 0, "B.cpu": 1, "shared.io": 1}
+  },
+  "claims": {"prior": {"A.cpu": 1}},
+  "requests": {
+    "flex": {"A": {"A.cpu": 1, "shared.io": 1}, "B": {"B.cpu": 2, "shared.io": 1}},
+    "local": {"A": {"A.cpu": 1}},
+    "other": {"B": {"B.cpu": 1, "shared.io": 1}}
+  }
+}
