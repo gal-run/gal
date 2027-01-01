@@ -4,13 +4,19 @@
 
 We study when work can start, what limits its progress and how much waiting a different allocation could remove across an entire cloud.
 
-[Whitepaper 0.3.0](003-when-can-work-start/windows.pdf) · [Evidence and reproduction](003-when-can-work-start/README.md) · [Changelog](CHANGELOG.md)
+Our distributed systems work asks which decisions each scheduler can safely make alone. We separate the location of work from the authority to commit resources.
+
+[Whitepaper 0.4.0](004-when-can-a-scheduler-act-alone/rights.pdf) · [Evidence and reproduction](004-when-can-a-scheduler-act-alone/README.md) · [Changelog](CHANGELOG.md)
+
+## Study 004. When can a scheduler act alone?
+
+Two schedulers can each see a place free. Only one can promise it to a caller. The [paper](004-when-can-a-scheduler-act-alone/paper.md) bounds how much work can start without communicating. With forty places and two schedulers, even the best fixed split guarantees only twenty immediate starts if all forty requests can arrive together on either side. The [worked example](local-decisions/README.md) tests that boundary with explicit place identities on two different machines.
 
 ## Study 003. When could waiting work have started?
 
 Each of two machines can supply one worker on two of four ticks. A job needs both workers at once. The same totals can describe two opportunities or none. The [paper](003-when-can-work-start/paper.md) determines the least and greatest number of selected ticks reaching a threshold under the stated counter model. It includes a construction for each endpoint. The [data](003-when-can-work-start/data/) cover every small case in the [design](003-when-can-work-start/PROTOCOL.md).
 
-The [window audit](window-audit/README.md) combines all three studies. It distinguishes waiting, missing evidence and an observed opportunity across two architectures. Its examples are synthetic.
+The [window audit](window-audit/README.md) combines the first three studies. It distinguishes waiting, missing evidence and an observed opportunity across two architectures. Its examples are synthetic. [Whitepaper 0.3.0](003-when-can-work-start/windows.pdf) · [Reproduce](003-when-can-work-start/README.md)
 
 ## Study 002. When can a cloud lend capacity safely?
 
@@ -38,7 +44,7 @@ Every operation that occupies a resource or has a claim on it belongs here. That
 
 The [field protocol](supplement.md#measuring-an-operating-cloud) separates the study from the proposed measurements. The [comparison with existing systems](supplement.md#what-existing-systems-can-supply) identifies where to test a maintained project first.
 
-## Reproduce the three studies
+## Reproduce the four studies
 
 From this directory with Python 3.12 and Lean 4.36.0 on the path, run the following. The model uses the standard libraries. No cloud account or network access is required.
 
@@ -52,6 +58,8 @@ sh 002-when-can-a-cloud-lend/check.sh
 sh loan-placement/check.sh
 sh 003-when-can-work-start/check.sh
 sh window-audit/check.sh
+sh 004-when-can-a-scheduler-act-alone/check.sh
+sh local-decisions/check.sh
 ```
 
 ## Status

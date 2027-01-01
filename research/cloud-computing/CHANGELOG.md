@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.4.0 draft · 1 January 2027
+
+- Study decentralized admission under simultaneous demand. Prove the two-scheduler limit, construct worst cases and test disjoint quotas against ideal coordination.
+- Exercise concrete resource and request identities across the placement, lending, measurement and scheduling models in a separate example.
+
 ### 0.3.0 draft · 1 January 2027
 
 - Derive sharp bounds on the number of selected ticks reaching a threshold. Include a proof, endpoint histories and exhaustive checks against 11,111 cases.
