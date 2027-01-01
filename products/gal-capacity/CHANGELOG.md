@@ -1,6 +1,12 @@
 # Changes
 
-## Unreleased
+## 0.1.0
+
+- Compare a batch of ready requests against several possible resource budgets. Return a largest common plan and separate plans for each state, with original assignments and charges.
+- Subtract all outstanding charges. The caller must include each charge through confirmed return. Withhold the entire result on stale or incomplete evidence or when the bounded search stops.
+- Provide a Go package and a Linux x86-64 command. Version 1 of the document format uses `gal-capacity/1`. The planner cannot reserve resources or issue a command to an owner.
+
+## Development history
 
 ### 0.1.0-dev.4 · 1 January 2027
 
@@ -18,4 +24,4 @@
 - Return named witnesses and their resource charges. Keep incomplete and stale inputs distinct from known zero capacity.
 - Bound the search and verify the results against the independent Cloud Computing cases.
 
-There is no previous stable release.
+The initial release has no earlier public version to upgrade from.

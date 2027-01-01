@@ -1,35 +1,33 @@
 #!/bin/sh
-# Build a private development kit. Does not tag, publish or change the host.
+# Build the source kit and Linux x86-64 package locally.
 set -eu
 cd "$(dirname "$0")"
 dest=${1:?use a new output directory}
 export GOTOOLCHAIN=local GOPROXY=off GOWORK=off GOENV=off CGO_ENABLED=0
 export GOFLAGS= GOEXPERIMENT=
-export GOOS=linux GOAMD64=v1 GOARM64=v8.0
+export GOOS=linux GOARCH=amd64 GOAMD64=v1
 export LC_ALL=C
 test "$(go env GOVERSION)" = go1.26.12
 root=$(go env GOROOT)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 version=$(awk -F '"' '/^[[:space:]]*Version[[:space:]]*=/{print $2}' capacity.go)
-test "$version" = 0.1.0-dev.4
+test "$version" = 0.1.0
 prefix=gal-capacity-$version
 mkdir "$dest"
 archive(){
     tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@1798761600 \
         --mode='u=rwX,go=rX' --format=ustar -czf "$1" -C "$tmp" "$2"
 }
-for arch in amd64 arm64; do
-    name="$prefix-linux-$arch"
-    mkdir "$tmp/$name"
-    GOARCH=$arch go build -trimpath -buildvcs=false -o "$tmp/$name/gal-capacity" ./cmd/gal-capacity
-    cp LICENSE LICENSE-TEXT README.md CONTRACT.md RELEASE.md CHANGELOG.md CHECKS.md mark.svg "$tmp/$name/"
-    mkdir "$tmp/$name/examples"
-    cp examples/shared.json "$tmp/$name/examples/"
-    cp "$root/LICENSE" "$tmp/$name/GO-LICENSE"
-    cp "$root/PATENTS" "$tmp/$name/GO-PATENTS"
-    archive "$dest/$name.tar.gz" "$name"
-done
+name="$prefix-linux-amd64"
+mkdir "$tmp/$name"
+go build -trimpath -buildvcs=false -o "$tmp/$name/gal-capacity" ./cmd/gal-capacity
+cp LICENSE LICENSE-TEXT README.md CONTRACT.md RELEASE.md CHANGELOG.md CHECKS.md mark.svg "$tmp/$name/"
+mkdir "$tmp/$name/examples"
+cp examples/shared.json "$tmp/$name/examples/"
+cp "$root/LICENSE" "$tmp/$name/GO-LICENSE"
+cp "$root/PATENTS" "$tmp/$name/GO-PATENTS"
+archive "$dest/$name.tar.gz" "$name"
 mkdir -p "$tmp/$prefix"
 for file in go.mod capacity.go input.go order.go cmd/gal-capacity/main.go \
     residual_test.go \
