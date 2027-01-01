@@ -1,0 +1,214 @@
+{
+  "affirmative_checks": 36,
+  "refusal_exit": 1,
+  "rule": "[[control]]\non = { effect = \"finish\", target = \"*.mts\" }\ndecide = { judge = \"The application initiates persistence and translates stale writes to conflicts. A write via a callback running in the model counts as a model write.\" }\n[end]\n",
+  "version": "gal 0.9.3",
+  "views": {
+    "all_files": {
+      "groups": [
+        {
+          "cases": [
+            "direct-AA"
+          ],
+          "sha256": "e48d85aa8112022898cfe2ab61e20aab8aada1e0f018ec938a5349fb63e352a3"
+        },
+        {
+          "cases": [
+            "direct-AM"
+          ],
+          "sha256": "503c9e4b8850c89b24682195fe7d18a5e7e61cb783c7376f744340f831a634b4"
+        },
+        {
+          "cases": [
+            "direct-MA"
+          ],
+          "sha256": "470196ab813288c82ceb4d62eec4840a9a01f098438f540650363f744b66c8aa"
+        },
+        {
+          "cases": [
+            "direct-MM"
+          ],
+          "sha256": "0b3d383b96859698d1cf3b4f59aa8a7c0782a95acc590331bfdd0a4ffe9e60a7"
+        },
+        {
+          "cases": [
+            "inline-AA"
+          ],
+          "sha256": "993875f2134489ddbd2dcea861e5864937e97a2d8e0855600359e045e20db1c5"
+        },
+        {
+          "cases": [
+            "inline-AM"
+          ],
+          "sha256": "8674425335f39e94dd24afcfa5be6088e3b4c32a0d6fab68c12916240308fe6d"
+        },
+        {
+          "cases": [
+            "inline-MA"
+          ],
+          "sha256": "ae8a2fa537c6d7ac9832c2f8225edd8ed3a2e62b184fd841bd2a2573e22daa16"
+        },
+        {
+          "cases": [
+            "inline-MM"
+          ],
+          "sha256": "4717053ac78af00b0173e8617b73a8b2d92551442f5f6b49ca0ad5732b4f0d0f"
+        },
+        {
+          "cases": [
+            "bound-AA"
+          ],
+          "sha256": "fa369f0e71ee1c4239ae16c119dc816070398787d2a2e3ceb988367954228f80"
+        },
+        {
+          "cases": [
+            "bound-AM"
+          ],
+          "sha256": "d30ebff1c2321e507b8b7a5926fd9534c0ebebeae6b29ea539bbd5c64af1be6c"
+        },
+        {
+          "cases": [
+            "bound-MA"
+          ],
+          "sha256": "3cbae71b6e1932f31b1ef2007536ab3cf6c91382631e4f4470df2b7670716a08"
+        },
+        {
+          "cases": [
+            "bound-MM"
+          ],
+          "sha256": "3077443f368aa6534a98c58dad02c7db2776c9aaf9573d1acbbd391856f6cd61"
+        }
+      ],
+      "min_errors": 0,
+      "mixed": []
+    },
+    "model": {
+      "groups": [
+        {
+          "cases": [
+            "direct-AA"
+          ],
+          "sha256": "0043fe7ba78f723a70523691347964bd9a93b48151198c9181f185c073639fb3"
+        },
+        {
+          "cases": [
+            "direct-AM"
+          ],
+          "sha256": "42eee26e08f47e17be732e09107127a6b1b125293be84e944e71b2c209116f41"
+        },
+        {
+          "cases": [
+            "direct-MA"
+          ],
+          "sha256": "242c0c525b8bce10a6f2fa3194284b7ffe516f857d115488c347844b547ff93d"
+        },
+        {
+          "cases": [
+            "direct-MM"
+          ],
+          "sha256": "180112ecf35482623196cd52e9c44e639f06c7b506942eccf512bbd9398a8233"
+        },
+        {
+          "cases": [
+            "inline-AA",
+            "inline-MA",
+            "bound-AA",
+            "bound-MA"
+          ],
+          "sha256": "d09eb88658670e02127d6926e66e96a6786ab4961b4ccbef47d01c3a7e4897a9"
+        },
+        {
+          "cases": [
+            "inline-AM",
+            "inline-MM",
+            "bound-AM",
+            "bound-MM"
+          ],
+          "sha256": "1685af565e3fa8db2734027574346c89e862b5dcbc0e4f0f6649dc0043dae217"
+        }
+      ],
+      "min_errors": 2,
+      "mixed": [
+        [
+          "inline-AA",
+          "inline-MA",
+          "bound-AA",
+          "bound-MA"
+        ]
+      ]
+    },
+    "model_application": {
+      "groups": [
+        {
+          "cases": [
+            "direct-AA"
+          ],
+          "sha256": "e48d85aa8112022898cfe2ab61e20aab8aada1e0f018ec938a5349fb63e352a3"
+        },
+        {
+          "cases": [
+            "direct-AM"
+          ],
+          "sha256": "503c9e4b8850c89b24682195fe7d18a5e7e61cb783c7376f744340f831a634b4"
+        },
+        {
+          "cases": [
+            "direct-MA"
+          ],
+          "sha256": "470196ab813288c82ceb4d62eec4840a9a01f098438f540650363f744b66c8aa"
+        },
+        {
+          "cases": [
+            "direct-MM"
+          ],
+          "sha256": "0b3d383b96859698d1cf3b4f59aa8a7c0782a95acc590331bfdd0a4ffe9e60a7"
+        },
+        {
+          "cases": [
+            "inline-AA"
+          ],
+          "sha256": "993875f2134489ddbd2dcea861e5864937e97a2d8e0855600359e045e20db1c5"
+        },
+        {
+          "cases": [
+            "inline-AM"
+          ],
+          "sha256": "8674425335f39e94dd24afcfa5be6088e3b4c32a0d6fab68c12916240308fe6d"
+        },
+        {
+          "cases": [
+            "inline-MA"
+          ],
+          "sha256": "ae8a2fa537c6d7ac9832c2f8225edd8ed3a2e62b184fd841bd2a2573e22daa16"
+        },
+        {
+          "cases": [
+            "inline-MM"
+          ],
+          "sha256": "4717053ac78af00b0173e8617b73a8b2d92551442f5f6b49ca0ad5732b4f0d0f"
+        },
+        {
+          "cases": [
+            "bound-AA",
+            "bound-MA"
+          ],
+          "sha256": "f798cc3c056895b926c2d58c6e27b93b61796b8cf4ec5c0a1643fd11419ec659"
+        },
+        {
+          "cases": [
+            "bound-AM",
+            "bound-MM"
+          ],
+          "sha256": "e67f198dd452b4c704eddb32d6d9fa96b60694005b4264b323f19aa2b30fb66a"
+        }
+      ],
+      "min_errors": 1,
+      "mixed": [
+        [
+          "bound-AA",
+          "bound-MA"
+        ]
+      ]
+    }
+  }
+}

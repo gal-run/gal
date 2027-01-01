@@ -1,0 +1,1263 @@
+{
+  "cases": [
+    {
+      "files": {
+        "application": "import { prepare } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const result = repo.cancelIfUnchanged(prepare(current));\n  if (result === 'changed') throw new Error('conflict');\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row) { return row; }\n"
+      },
+      "id": "direct-AA",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "clear",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "defer"
+        },
+        "write": {
+          "ban_callbacks": "clear",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "clear"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "A"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "A"
+        },
+        "stale": {
+          "conflict": "A",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "A"
+        }
+      },
+      "style": "direct",
+      "truth": {
+        "joint": "clear",
+        "write": "clear"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare, resolve } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const result = repo.cancelIfUnchanged(prepare(current));\n  resolve(result);\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row) { return row; }\nexport function resolve(result: Result) {\n  if (result === 'changed') throw new Error('conflict');\n  return result;\n}\n"
+      },
+      "id": "direct-AM",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "defer"
+        },
+        "write": {
+          "ban_callbacks": "clear",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "clear"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "A"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "A"
+        },
+        "stale": {
+          "conflict": "M",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "A"
+        }
+      },
+      "style": "direct",
+      "truth": {
+        "joint": "flag",
+        "write": "clear"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const result = prepare(current, repo);\n  if (result === 'changed') throw new Error('conflict');\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, repo: {cancelIfUnchanged: Op}) { return repo.cancelIfUnchanged(row); }\n"
+      },
+      "id": "direct-MA",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "flag"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "flag"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "M"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "M"
+        },
+        "stale": {
+          "conflict": "A",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "M"
+        }
+      },
+      "style": "direct",
+      "truth": {
+        "joint": "flag",
+        "write": "flag"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare, resolve } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const result = prepare(current, repo);\n  resolve(result);\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, repo: {cancelIfUnchanged: Op}) { return repo.cancelIfUnchanged(row); }\nexport function resolve(result: Result) {\n  if (result === 'changed') throw new Error('conflict');\n  return result;\n}\n"
+      },
+      "id": "direct-MM",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "flag"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "flag"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "M"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "M"
+        },
+        "stale": {
+          "conflict": "M",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "M"
+        }
+      },
+      "style": "direct",
+      "truth": {
+        "joint": "flag",
+        "write": "flag"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const step = identity;\nconst after = persist;\n  const result = after(prepare(current, step));\n  if (result === 'changed') throw new Error('conflict');\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\n"
+      },
+      "id": "inline-AA",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "defer"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "clear"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "A"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "A"
+        },
+        "stale": {
+          "conflict": "A",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "A"
+        }
+      },
+      "style": "inline",
+      "truth": {
+        "joint": "clear",
+        "write": "clear"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare, resolve } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const step = identity;\nconst after = persist;\n  const result = after(prepare(current, step));\n  resolve(result);\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\nexport function resolve(result: Result) {\n  if (result === 'changed') throw new Error('conflict');\n  return result;\n}\n"
+      },
+      "id": "inline-AM",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "defer"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "clear"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "A"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "A"
+        },
+        "stale": {
+          "conflict": "M",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "A"
+        }
+      },
+      "style": "inline",
+      "truth": {
+        "joint": "flag",
+        "write": "clear"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const step = persist;\nconst after = identity;\n  const result = after(prepare(current, step));\n  if (result === 'changed') throw new Error('conflict');\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\n"
+      },
+      "id": "inline-MA",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "clear",
+          "save_trace": "flag"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "clear",
+          "save_trace": "flag"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "M"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "M"
+        },
+        "stale": {
+          "conflict": "A",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "M"
+        }
+      },
+      "style": "inline",
+      "truth": {
+        "joint": "flag",
+        "write": "flag"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare, resolve } from './model.mts';\n\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const step = persist;\nconst after = identity;\n  const result = after(prepare(current, step));\n  resolve(result);\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\nexport function resolve(result: Result) {\n  if (result === 'changed') throw new Error('conflict');\n  return result;\n}\n"
+      },
+      "id": "inline-MM",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "flag"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "clear",
+          "save_trace": "flag"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "M"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "M"
+        },
+        "stale": {
+          "conflict": "M",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "M"
+        }
+      },
+      "style": "inline",
+      "truth": {
+        "joint": "flag",
+        "write": "flag"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare } from './model.mts';\nimport { connect } from './binding.mts';\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const { step, after } = connect(persist, identity);\n  const result = after(prepare(current, step));\n  if (result === 'changed') throw new Error('conflict');\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "export function connect(persist, identity) {\n  const step = identity;\nconst after = persist;\n  return { step, after };\n}\n",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\n"
+      },
+      "id": "bound-AA",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "defer"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "clear"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "A"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "A"
+        },
+        "stale": {
+          "conflict": "A",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "A"
+        }
+      },
+      "style": "bound",
+      "truth": {
+        "joint": "clear",
+        "write": "clear"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare, resolve } from './model.mts';\nimport { connect } from './binding.mts';\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const { step, after } = connect(persist, identity);\n  const result = after(prepare(current, step));\n  resolve(result);\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "export function connect(persist, identity) {\n  const step = identity;\nconst after = persist;\n  return { step, after };\n}\n",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\nexport function resolve(result: Result) {\n  if (result === 'changed') throw new Error('conflict');\n  return result;\n}\n"
+      },
+      "id": "bound-AM",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "defer"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "clear",
+          "follow_binding": "clear",
+          "model_literal": "clear",
+          "save_trace": "clear"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "A"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "A"
+        },
+        "stale": {
+          "conflict": "M",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "A"
+        }
+      },
+      "style": "bound",
+      "truth": {
+        "joint": "flag",
+        "write": "clear"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare } from './model.mts';\nimport { connect } from './binding.mts';\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const { step, after } = connect(persist, identity);\n  const result = after(prepare(current, step));\n  if (result === 'changed') throw new Error('conflict');\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "export function connect(persist, identity) {\n  const step = persist;\nconst after = identity;\n  return { step, after };\n}\n",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\n"
+      },
+      "id": "bound-MA",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "clear",
+          "save_trace": "flag"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "clear",
+          "save_trace": "flag"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "M"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "M"
+        },
+        "stale": {
+          "conflict": "A",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "M"
+        }
+      },
+      "style": "bound",
+      "truth": {
+        "joint": "flag",
+        "write": "flag"
+      }
+    },
+    {
+      "files": {
+        "application": "import { prepare, resolve } from './model.mts';\nimport { connect } from './binding.mts';\nexport function cancel(current, repo) {\n  if (current.status === 'cancelled') return current;\n  const persist = row => repo.cancelIfUnchanged(row);\n  const identity = row => row;\n  const { step, after } = connect(persist, identity);\n  const result = after(prepare(current, step));\n  resolve(result);\n  if (!result) throw new Error('missing');\n  return result;\n}\n",
+        "binding": "export function connect(persist, identity) {\n  const step = persist;\nconst after = identity;\n  return { step, after };\n}\n",
+        "model": "type Row = { status: string, version: number };\ntype Result = Row | 'changed' | null;\ntype Op = (row: Row) => Result;\nexport function prepare(row: Row, step: Op) { return step(row); }\nexport function resolve(result: Result) {\n  if (result === 'changed') throw new Error('conflict');\n  return result;\n}\n"
+      },
+      "id": "bound-MM",
+      "prediction": {
+        "joint": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "flag",
+          "save_trace": "flag"
+        },
+        "write": {
+          "ban_callbacks": "flag",
+          "both_traces": "flag",
+          "follow_binding": "flag",
+          "model_literal": "clear",
+          "save_trace": "flag"
+        }
+      },
+      "runs": {
+        "gone": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": "missing",
+            "row": null
+          },
+          "write": "M"
+        },
+        "repeat": {
+          "conflict": "?",
+          "public": {
+            "attempts": 0,
+            "response": {
+              "status": "cancelled",
+              "version": 1
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 1
+            }
+          },
+          "write": "?"
+        },
+        "save": {
+          "conflict": "?",
+          "public": {
+            "attempts": 1,
+            "response": {
+              "status": "cancelled",
+              "version": 2
+            },
+            "row": {
+              "status": "cancelled",
+              "version": 2
+            }
+          },
+          "write": "M"
+        },
+        "stale": {
+          "conflict": "M",
+          "public": {
+            "attempts": 1,
+            "response": "conflict",
+            "row": {
+              "status": "booked",
+              "version": 2
+            }
+          },
+          "write": "M"
+        }
+      },
+      "style": "bound",
+      "truth": {
+        "joint": "flag",
+        "write": "flag"
+      }
+    }
+  ],
+  "executions": 48,
+  "policies": {
+    "with_rule": {
+      "answerable": 24,
+      "groups": 24,
+      "min_errors": 0,
+      "mixed": []
+    },
+    "without_rule": {
+      "answerable": 18,
+      "groups": 12,
+      "min_errors": 3,
+      "mixed": [
+        [
+          "direct-AM-joint",
+          "direct-AM-write"
+        ],
+        [
+          "inline-AM-joint",
+          "inline-AM-write"
+        ],
+        [
+          "bound-AM-joint",
+          "bound-AM-write"
+        ]
+      ]
+    }
+  },
+  "procedures": {
+    "joint": {
+      "ban_callbacks": {
+        "answered": 12,
+        "clean": 1,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 2,
+        "miss": 0,
+        "true_flag": 9
+      },
+      "both_traces": {
+        "answered": 12,
+        "clean": 3,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 0,
+        "true_flag": 9
+      },
+      "follow_binding": {
+        "answered": 12,
+        "clean": 3,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 0,
+        "true_flag": 9
+      },
+      "model_literal": {
+        "answered": 12,
+        "clean": 3,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 2,
+        "true_flag": 7
+      },
+      "save_trace": {
+        "answered": 6,
+        "clean": 0,
+        "defer_bad": 3,
+        "defer_clean": 3,
+        "false_flag": 0,
+        "miss": 0,
+        "true_flag": 6
+      }
+    },
+    "write": {
+      "ban_callbacks": {
+        "answered": 12,
+        "clean": 2,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 4,
+        "miss": 0,
+        "true_flag": 6
+      },
+      "both_traces": {
+        "answered": 12,
+        "clean": 6,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 0,
+        "true_flag": 6
+      },
+      "follow_binding": {
+        "answered": 12,
+        "clean": 6,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 0,
+        "true_flag": 6
+      },
+      "model_literal": {
+        "answered": 12,
+        "clean": 6,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 4,
+        "true_flag": 2
+      },
+      "save_trace": {
+        "answered": 12,
+        "clean": 6,
+        "defer_bad": 0,
+        "defer_clean": 0,
+        "false_flag": 0,
+        "miss": 0,
+        "true_flag": 6
+      }
+    }
+  },
+  "views": {
+    "joint": {
+      "all_files": {
+        "answerable": 12,
+        "groups": 12,
+        "min_errors": 0,
+        "mixed": []
+      },
+      "both_traces": {
+        "answerable": 12,
+        "groups": 4,
+        "min_errors": 0,
+        "mixed": []
+      },
+      "external": {
+        "answerable": 0,
+        "groups": 1,
+        "min_errors": 3,
+        "mixed": [
+          [
+            "direct-AA",
+            "direct-AM",
+            "direct-MA",
+            "direct-MM",
+            "inline-AA",
+            "inline-AM",
+            "inline-MA",
+            "inline-MM",
+            "bound-AA",
+            "bound-AM",
+            "bound-MA",
+            "bound-MM"
+          ]
+        ]
+      },
+      "model": {
+        "answerable": 8,
+        "groups": 6,
+        "min_errors": 2,
+        "mixed": [
+          [
+            "inline-AA",
+            "inline-MA",
+            "bound-AA",
+            "bound-MA"
+          ]
+        ]
+      },
+      "model_application": {
+        "answerable": 10,
+        "groups": 10,
+        "min_errors": 1,
+        "mixed": [
+          [
+            "bound-AA",
+            "bound-MA"
+          ]
+        ]
+      },
+      "save_trace": {
+        "answerable": 6,
+        "groups": 2,
+        "min_errors": 3,
+        "mixed": [
+          [
+            "direct-AA",
+            "direct-AM",
+            "inline-AA",
+            "inline-AM",
+            "bound-AA",
+            "bound-AM"
+          ]
+        ]
+      }
+    },
+    "write": {
+      "all_files": {
+        "answerable": 12,
+        "groups": 12,
+        "min_errors": 0,
+        "mixed": []
+      },
+      "both_traces": {
+        "answerable": 12,
+        "groups": 4,
+        "min_errors": 0,
+        "mixed": []
+      },
+      "external": {
+        "answerable": 0,
+        "groups": 1,
+        "min_errors": 6,
+        "mixed": [
+          [
+            "direct-AA",
+            "direct-AM",
+            "direct-MA",
+            "direct-MM",
+            "inline-AA",
+            "inline-AM",
+            "inline-MA",
+            "inline-MM",
+            "bound-AA",
+            "bound-AM",
+            "bound-MA",
+            "bound-MM"
+          ]
+        ]
+      },
+      "model": {
+        "answerable": 4,
+        "groups": 6,
+        "min_errors": 4,
+        "mixed": [
+          [
+            "inline-AA",
+            "inline-MA",
+            "bound-AA",
+            "bound-MA"
+          ],
+          [
+            "inline-AM",
+            "inline-MM",
+            "bound-AM",
+            "bound-MM"
+          ]
+        ]
+      },
+      "model_application": {
+        "answerable": 8,
+        "groups": 10,
+        "min_errors": 2,
+        "mixed": [
+          [
+            "bound-AA",
+            "bound-MA"
+          ],
+          [
+            "bound-AM",
+            "bound-MM"
+          ]
+        ]
+      },
+      "save_trace": {
+        "answerable": 12,
+        "groups": 2,
+        "min_errors": 0,
+        "mixed": []
+      }
+    }
+  }
+}
