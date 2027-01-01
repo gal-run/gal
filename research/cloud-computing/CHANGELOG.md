@@ -7,6 +7,7 @@
 - Add *When can a cloud lend capacity safely?* with a local protocol, exact loan limit, attainable worst case and separate tests of useful work.
 - Compare four policies on all 121 peak cases. Check the joint concurrency and utilization condition on 648 placements and prove when it holds in the two-machine example.
 - Include the source of the figures, a reproducible study check, two negative controls, prior research and a field measurement design.
+- Connect both studies in a separate worked example. Prove the simultaneous job limit for two independent machines with different resource requirements and check all twelve example decisions.
 
 ### 0.1.0 draft · 1 January 2027
 

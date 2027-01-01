@@ -22,6 +22,10 @@ The same distinction appears over time. A bound on when a batch could finish nee
 
 Read [the protocol](PROTOCOL.md), inspect [every placement](data/cases-20270101.csv) and the [schedules](data/results-20270101.json), or check [the proofs](formal/Capacity.lean). The results describe synthetic examples. They make no estimate of utilization or savings on a live cloud.
 
+## A worked example combining the studies
+
+[How many jobs can start on two different machines?](loan-placement/README.md) connects the two models. The same calculation can require different amounts of CPU and memory on different architectures. Apply each resource's return time, then count complete jobs that fit at an eligible place. The example includes a proof for one class of jobs and a check using both studies' code.
+
 ## Scope
 
 Every operation that occupies a resource or has a claim on it belongs here. That includes running the infrastructure, continuing to serve existing requests and retaining the ability to recover. The test for a new workload starts with what it promises and which physical resources it can use. A catalog of names can never complete the definition.
@@ -39,6 +43,7 @@ lean -DwarningAsError=true formal/Capacity.lean > "$log"
 python3 -IB reproduce.py "$log"
 python3 -IB test_study.py
 sh 002-when-can-a-cloud-lend/check.sh
+sh loan-placement/check.sh
 ```
 
 ## Status
