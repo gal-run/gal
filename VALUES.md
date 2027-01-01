@@ -47,6 +47,8 @@ serves that, and none of it names a product, a vendor, a law or a date, so that 
 
 ## What is open, and what is not
 
+[How GAL decides what to keep secret](TRADE-SECRETS.md) applies these values to research, software and services.
+
 14. **Open by default.** An item stays closed only if it has one of these properties itself:
     - it is a credential (a key, token or password);
     - it is personal data that its subject has not chosen to publish;
