@@ -2,6 +2,15 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## Unreleased
+
+## [0.11.0](https://github.com/gal-run/gal/releases/tag/v0.11.0) - 2027-01-01
+
+### Added
+
+- [GAL Evals](docs/eval.md) lets you choose your own AI provider or GAL hosted inference. Set up a rule in the web app and run `gal eval` manually, at agent completion, before a commit or push, in CI, on a pull request or on a schedule.
+- GAL Review reads a saved result with `gal review` and checks both revisions before showing advice. It makes no model call. Existing checks keep their exit codes.
+
 ## [0.10.0](https://github.com/gal-run/gal/releases/tag/v0.10.0) - 2026-12-31
 
 ### Added

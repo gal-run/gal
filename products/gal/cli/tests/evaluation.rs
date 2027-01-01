@@ -105,6 +105,33 @@ fn reply() -> String {
     format!("HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",body.len())
 }
 #[test]
+fn never_store_answers_in_the_work_being_judged() {
+    let p = Project::new(POLICY);
+    p.write("guide.md", "new");
+    let mut paths = vec![p.repo.path().join("state"), p.repo.path().join("../state")];
+    #[cfg(unix)]
+    {
+        let alias = p.state.path().join("linked");
+        std::os::unix::fs::symlink(p.repo.path(), &alias).unwrap();
+        paths.push(alias.join("new/state"));
+    }
+    for path in paths {
+        let o = p
+            .cli()
+            .env("GAL_EVAL_STATE", path)
+            .env("GAL_EVAL_OWN_URL", "http://127.0.0.1:1/v1/chat/completions")
+            .env("GAL_EVAL_OWN_MODEL", "fixture")
+            .args(["eval", "--plan", "plan.toml", "--provider", "own", "--send"])
+            .output()
+            .unwrap();
+        assert_eq!(o.status.code(), Some(2));
+        assert!(String::from_utf8_lossy(&o.stderr).contains("outside the repository"));
+        assert!(o.stdout.is_empty());
+    }
+    assert!(!p.repo.path().join("state").exists());
+    assert!(!p.repo.path().join("new").exists());
+}
+#[test]
 fn a_review_is_only_a_reader() {
     let p = Project::new(POLICY);
     let base = p.git(&["rev-parse", "HEAD"]);

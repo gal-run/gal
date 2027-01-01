@@ -1,6 +1,6 @@
 # One evaluation, several places to run it
 
-Use `gal eval` for advice when a rule depends on what a change means. The repository owner chooses the question, context and allowed events. The person or runner making the request chooses the service. Review can read the result later. This pilot does not install hooks, replace `gal check`, or change the result of a native check.
+Use `gal eval` for advice when a rule depends on what a change means. The repository owner chooses the question, context and allowed events. The person or runner making the request chooses the service. GAL Review can read the result later. Your existing checks and hooks stay in place.
 
 ## Try a question without an account
 
@@ -17,7 +17,7 @@ stages = ["manual", "pre-commit", "ci", "pull-request"]
 
 Use `gal eval --plan .agents/evals/setup.toml` from the project root. A preview identifies the rule, owner, paths, policy hash, revision and evidence hash. A skipped result means the event was disabled or no selected file changed. No network request occurs without `--send` and a provider choice.
 
-This uses the [judge sentence](format.md#when-no-pattern-can-say-it) separately from active controls. The example is one advisory evaluation plan. The experimental file is read only when explicitly named. Edit the allowed list to fit your project. An empty list disables the plan. The plan in the trusted base governs the candidate, so a change cannot assign itself a different rule.
+This uses the [judge sentence](format.md) separately from active controls. GAL reads a plan only when explicitly named. Edit the allowed list to fit your project. An empty list disables the plan. The plan in the trusted base governs the candidate, so a change cannot assign itself a different rule.
 
 ## Choose one account
 
@@ -26,7 +26,7 @@ Set the selected profile in your trusted user environment or CI secret store. Ke
 | Choice | Operator settings |
 |---|---|
 | `--provider own` | `GAL_EVAL_OWN_URL`, `GAL_EVAL_OWN_MODEL`, `GAL_EVAL_OWN_KEY`. No GAL account or connection is required. A local server at `http://127.0.0.1:8080/v1/chat/completions` can work without a key. |
-| `--provider hosted` | Use the full HTTPS address, model and dedicated key from the managed service in `GAL_EVAL_HOSTED_URL`, `GAL_EVAL_HOSTED_MODEL`, `GAL_EVAL_HOSTED_KEY`. No direct-provider key is used. |
+| `--provider hosted` | Use the full HTTPS address, model and dedicated key from your GAL hosted account in `GAL_EVAL_HOSTED_URL`, `GAL_EVAL_HOSTED_MODEL`, `GAL_EVAL_HOSTED_KEY`. No direct-provider key is used. |
 
 The endpoint is controlled by your environment. Check the domain and model there before authorizing. HTTPS is required except for a direct loopback address. There is no provider fallback, redirect or automatic resubmission after an uncertain reply. Each new submission can incur charges.
 
@@ -77,4 +77,4 @@ The default trial is named `default`. An account, policy, request, revision or e
 
 Local reservations and verified answers live under `$HOME/.local/state/gal/evals`. Set `GAL_EVAL_STATE` to a private absolute directory outside the checkout to choose a different store. Preserve it across jobs to share reservations. A concurrent reader may see unavailable until the first request finishes. A lost response leaves a reservation. Check the provider's usage before making a new trial. Separate runners with independent stores cannot deduplicate each other. Use one submitter for a given job.
 
-[Evidence and limits](../../../research/evaluations/providers.md) · [Native checks](check.md)
+[Evidence and limits](https://github.com/gal-run/gal/blob/v0.11.0/research/evaluations/providers.md) · [Native checks](check.md)

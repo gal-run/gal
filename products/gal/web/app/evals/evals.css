@@ -1,0 +1,7 @@
+.evals { max-width: 54rem; overflow-wrap: anywhere }
+.evals .choices { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin: 1.5rem 0 }
+.evals label { font-weight: 600 }
+.evals select { display: block; width: 100%; min-height: 44px; margin-top: .35rem; padding: 0 .5rem; border: 1px solid var(--muted); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 400 }
+.evals .card { margin: 1rem 0 }
+.evals h2 { margin-bottom: .5rem }
+.evals .command { margin-bottom: 0 }

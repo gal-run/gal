@@ -26,6 +26,8 @@ Does it arrive?                   Claude Code    Codex
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
 | `gal try` | breaks each rule on purpose, and shows which ones hold. With `--past`, it shows what they would have stopped in your last days |
 | `gal check` | checks a change against your rules [before it is merged](docs/check.md) |
+| `gal eval` | previews a rule and its files, then [asks your chosen service when you opt in](docs/eval.md) |
+| `gal review` | [reads a saved answer](docs/eval.md#use-the-result) for the exact change, without another model call |
 | `gal numbers` | checks [the numbers in your texts against their sources](docs/numbers.md) |
 | `gal time` | shows [where the time of your agents went, and their tokens](docs/time.md) |
 | `gal export` | writes your rules and what happened in a session into [one file](docs/format.md#what-happened), for another agent or computer |

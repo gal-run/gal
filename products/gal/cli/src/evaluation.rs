@@ -89,13 +89,35 @@ fn account(provider: Service) -> Option<Account> {
         setting(provider, "MODEL")?,
     )
 }
-fn state() -> PathBuf {
-    std::env::var_os("GAL_EVAL_STATE")
+// Never let the evaluated change supply reservations or cached answers. Resolve
+// the existing prefix too, since the last directories may not yet exist.
+fn state() -> Option<PathBuf> {
+    let path = std::env::var_os("GAL_EVAL_STATE")
         .map(PathBuf::from)
         .or_else(|| {
             std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local/state/gal/evals"))
-        })
-        .unwrap_or_default()
+        })?;
+    if !path.is_absolute() || path.components().any(|p| p == std::path::Component::ParentDir) {
+        return None;
+    }
+    let root = Path::new(".").canonicalize().ok()?;
+    if path.starts_with(&root) {
+        return None;
+    }
+    for prefix in path.ancestors() {
+        match prefix.symlink_metadata() {
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(_) => return None,
+            Ok(_) => {
+                let dir = prefix.canonicalize().ok()?;
+                if !dir.is_dir() || dir.starts_with(&root) {
+                    return None;
+                }
+                return Some(dir.join(path.strip_prefix(prefix).ok()?));
+            }
+        }
+    }
+    None
 }
 
 fn policy(snap: &Snapshot, path: &str) -> Result<(Plan, String)> {
@@ -205,7 +227,11 @@ fn assess(words: Vec<String>) -> Result<Record> {
     } else {
         None
     };
-    let state = state();
+    let state = if selected.is_some() {
+        state().ok_or("Choose a trusted absolute GAL_EVAL_STATE outside the repository.")?
+    } else {
+        PathBuf::new()
+    };
     let valid = || {
         open().is_some_and(|now| {
             now == snap
