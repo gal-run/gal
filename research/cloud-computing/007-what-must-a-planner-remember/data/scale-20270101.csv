@@ -1,0 +1,17 @@
+case,optimum,full_status,full_width,full_work,clipped_status,clipped_width,clipped_work
+adjacent-0,0,exact,1,40,exact,1,40
+adjacent-1,1,exact,21,440,exact,3,98
+adjacent-10,10,width,16384,48938,exact,21,420
+adjacent-19,19,width,16384,49150,exact,22,377
+adjacent-20,20,width,16384,49150,exact,21,350
+adjacent-40,20,width,16384,49150,exact,2,60
+rounds-0,0,exact,1,40,exact,1,40
+rounds-1,1,exact,21,630,exact,21,459
+rounds-10,10,width,16384,16748,width,16384,16748
+rounds-19,19,width,16384,16384,width,16384,16384
+rounds-20,20,width,16384,16384,width,16384,16384
+rounds-40,20,width,16384,16384,width,16384,16384
+flexible,100,work,4095,250000,exact,1,200
+powers,15,width,16384,16384,exact,1,15
+width,15,width,16384,16384,width,16384,16384
+work,128,work,4845,250000,work,4845,250000
