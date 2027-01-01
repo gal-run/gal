@@ -1,6 +1,6 @@
 # Qualifying the first release
 
-**0.1.0-dev.2 is an unpublished development build.** The first proposed stable version is 0.1.0. Research versions and product versions are independent. The development module path reserves no public name.
+**0.1.0-dev.3 is an unpublished development build.** The first proposed stable version is 0.1.0. Research versions and product versions are independent. The development module path reserves no public name. Linux x86-64 is the first proposed target. Linux Arm64 is an unqualified cross-build until tested natively.
 
 ## Local reproduction
 
@@ -12,16 +12,18 @@ sh check.sh
 sh build.sh out
 (cd out && sha256sum -c SHA256SUMS)
 tmp=$(mktemp -d)
-tar -xzf out/gal-capacity-0.1.0-dev.2-source.tar.gz -C "$tmp"
-(cd "$tmp/gal-capacity-0.1.0-dev.2" && sh build.sh "$tmp/rebuilt")
+tar -xzf out/gal-capacity-0.1.0-dev.3-source.tar.gz -C "$tmp"
+(cd "$tmp/gal-capacity-0.1.0-dev.3" && sh build.sh "$tmp/rebuilt")
 diff -r out "$tmp/rebuilt"
 ```
+
+Check each executable after extraction on its intended architecture. Retain the license files, Go runtime notices, documentation and example with the executable. A full check also needs the independent research tables linked in [CHECKS.md](CHECKS.md).
 
 ## Release evidence
 
 1. Confirm the project maintainer, distribution channel, version availability, licenses and approval. Reconcile the current accepted GAL repository base, review the scoped patches, sign off through the maintainer process and record the accepted commit. No author or maintainer approval is implied by these files.
 2. Review the compatibility policy, update the version and release notes on the accepted source and repeat the [complete verification](CHECKS.md). Prove each supported build by running on that architecture. Remove unqualified targets from the release. Record all test results, source identity, toolchain, dependency list, source archive, binaries, independent rebuilds and checksums.
-3. Use the authorized publisher to associate a project-specific immutable version tag and signed provenance with those exact bytes. For nested Go modules the tag includes the module directory. Verify the current module path first. Never replace a published file or move an existing tag.
+3. Use the authorized publisher to associate release notes, a project-specific immutable version tag and signed provenance with those exact bytes. If the module remains at its declared path, the first proposed [Go module tag](https://go.dev/ref/mod#module-path) is `products/gal-capacity/v0.1.0`. Verify the accepted module path, distribution and tag availability first. Never replace a published file or move an existing tag.
 4. Independently retrieve the exact released files. Verify origin, version, checksums and provenance, rebuild from source, rerun the example and contract suite, and archive the readback. A locally computed checksum alone cannot establish the publisher.
 5. Only a verified stable release is eligible for a consumer to pin. Recheck the consumer's own compatibility and operational approvals separately. On withdrawal, preserve the current service path, identify affected consumers and publish a corrected version through the same process.
 

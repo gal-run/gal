@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.1.0-dev.3 · 1 January 2027
+
+- Compare plans using the remaining demand bound from study 007. Group requests only when the search limits permit it. Keep complete costs and the same version 1 document format.
+- Check the ordered grid, shuffled inputs, multiple budgets, maximum integers and both forms of search exhaustion. A tied optimum can give a different assignment.
+- Package the development executables in separate archives with documentation, the example and runtime notices.
+
 ### 0.1.0-dev.2 · 1 January 2027
 
 - Provide a Go library and standalone Linux executable for comparing placements with shared limits and uncertain supply.

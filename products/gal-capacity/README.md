@@ -4,7 +4,7 @@
 
 Find a largest group of requests that can start with the same named placements in every state the caller supplies.
 
-**Local development build 0.1.0-dev.2.** This Go package and executable provide a nonbinding comparison. The system that owns a resource must still validate, reserve and eventually release it. There is no network or cloud dependency.
+**Local development build 0.1.0-dev.3.** This Go package and executable provide a nonbinding comparison. The system that owns a resource must still validate, reserve and eventually release it. There is no network or cloud dependency.
 
 ## Run the example
 
@@ -23,7 +23,9 @@ Call `capacity.Evaluate(document, capacity.Reference{Epoch: "demo", Revision: 7,
 
 The [contract](CONTRACT.md) describes the caller's obligations. [Tests and proof mapping](CHECKS.md) explain the limits. [Release qualification](RELEASE.md) is separate from the [changes](CHANGELOG.md).
 
-Cloud Computing study 005 establishes the calculation. Study 006 compares 15 upstream decision sites and three implementations. The product boundary is deliberately small. Alternatives and commitments come from their owners. This program answers a counterfactual question and is suitable for offline comparisons. It has no service process, data collector, scheduler plug-in or write credentials.
+Cloud Computing study 005 establishes the calculation. Study 006 compares 15 upstream decision sites and three implementations. Study 007 bounds the information needed to compare partial placements. The planner retains the full costs of the chosen requests. Alternatives and commitments come from their owners. The program has no service process, data collector, scheduler plug-in or write credentials.
+
+The binary archives include the Go runtime notices. Extract an archive for the matching platform and run the example command above. The Go entry point and the build command require the source archive. Consult [RELEASE.md](RELEASE.md) for the verification status of each target.
 
 ## License
 
