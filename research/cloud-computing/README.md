@@ -6,7 +6,15 @@ We study when work can start, what limits its progress and how much waiting a di
 
 Our distributed systems work asks which decisions each scheduler can safely make alone. We separate the location of work from the authority to commit resources.
 
-[Whitepaper 0.4.0](004-when-can-a-scheduler-act-alone/rights.pdf) · [Evidence and reproduction](004-when-can-a-scheduler-act-alone/README.md) · [Changelog](CHANGELOG.md)
+[Whitepaper 0.6.0](006-what-runs-the-scheduler/scheduler.pdf) · [Source register](006-what-runs-the-scheduler/data/sources-20270101.md) · [Changelog](CHANGELOG.md)
+
+## Study 006. What runs the scheduler?
+
+We examined one decision function in each of 15 systems or components, including Akash and Golem. We then gave Go, C++ and Python the same assignment problem. The [paper](006-what-runs-the-scheduler/paper.md) explains what the timing measures and why we chose Go for [GAL Capacity](../../products/gal-capacity/README.md). The [experiment](006-what-runs-the-scheduler/README.md) includes four workload shapes, release-specific links and all the measured times.
+
+## Study 005. A promise before the next observation
+
+Two machines have one free place between them. What can we bind without knowing which one is free? The [paper](005-which-requests-fit/decision.pdf) derives a maximum assignment across uncertain states, including shared constraints. The [study files](005-which-requests-fit/README.md) contain the specification, proof and 1,134 test cases.
 
 ## Study 004. When can a scheduler act alone?
 
@@ -44,9 +52,9 @@ Every operation that occupies a resource or has a claim on it belongs here. That
 
 The [field protocol](supplement.md#measuring-an-operating-cloud) separates the study from the proposed measurements. The [comparison with existing systems](supplement.md#what-existing-systems-can-supply) identifies where to test a maintained project first.
 
-## Reproduce the four studies
+## Reproduce the six studies
 
-From this directory with Python 3.12 and Lean 4.36.0 on the path, run the following. The model uses the standard libraries. No cloud account or network access is required.
+From this directory use Python 3.12, Lean 4.36.0, Go 1.26.12 and GNU C++ 13.3.0. No cloud account or network access is required. The separately versioned Go project has its own checks.
 
 ```sh
 set -eu
@@ -60,6 +68,8 @@ sh 003-when-can-work-start/check.sh
 sh window-audit/check.sh
 sh 004-when-can-a-scheduler-act-alone/check.sh
 sh local-decisions/check.sh
+sh 005-which-requests-fit/check.sh
+sh 006-what-runs-the-scheduler/check.sh
 ```
 
 ## Status

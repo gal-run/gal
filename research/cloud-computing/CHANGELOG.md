@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### 0.6.0 draft · 1 January 2027
+
+- Inspect decision functions at named releases of 15 components, compare three languages under identical input constraints, and link to the independently versioned GAL Capacity development build.
+
+### 0.5.0 draft · 1 January 2027
+
+- Derive the largest common placement before observing the state and check all 1,134 instances of the mixed placement experiment.
+
 ### 0.4.0 draft · 1 January 2027
 
 - Study decentralized admission under simultaneous demand. Prove the two-scheduler limit, construct worst cases and test disjoint quotas against ideal coordination.

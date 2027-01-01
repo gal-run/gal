@@ -56,14 +56,15 @@ internally: one tree, one history, every project a folder.
 |---|---|---|---|
 | <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Physical Properties of Agentic Configurations](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | questions 001 to 031 answered or measured, except 013, 10 to 24 Dec 2026 |
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 005 and 007 answered, 19 to 22 Dec 2026 |
-| <img src="logo/logo.svg" alt="" width="56"> | [Cloud Computing Research](research/cloud-computing/) | When can work start, and which decisions can distributed schedulers make alone? | studies 001–004, draft 0.4.0, 1 Jan 2027 |
+| <img src="logo/logo.svg" alt="" width="56"> | [Cloud Computing Research](research/cloud-computing/) | Which requests can start, and how do distributed schedulers make that decision? | studies 001–006, draft 0.6.0, 1 Jan 2027 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | Does any known theory say how much energy empty space has? A paper with 48 ideas put to the question, 108 studies, machine-checked proofs and a film | published here 19 Dec 2026; the paper is at version 0.2.0 |
 
-### Product
+### Products
 
 | Project | What it is | Status |
 |---|---|---|
 | [GAL](products/gal/) | You write a rule for your coding agents once. It arrives at each of them, you see whether it holds, and your team sees who decided: the `gal` command (Rust), small services (Go) and a web app | runs on your computer or your own server |
+| [GAL Capacity](products/gal-capacity/) | A standalone Go planner for requests that compete for shared resources | unpublished development build |
 
 ## Conventions
 
