@@ -121,7 +121,9 @@ Only `gal-run/gal` is eligible. A separate owner of the gal-run GitHub organizat
 
 The author sees submissions under the original team. GAL reviewers can read submitted text and prior decisions. The service keeps the author, team, source, versions, feedback, reviewer and checks until team deletion. Owners can export the team's proposals without reviewer IDs. The inbox holds up to 32 versions per author and team and 512 in total. When full it refuses new versions. A matching retry returns the existing proposal. Deleting the team's data removes its proposals across the inbox. Copies already downloaded remain with their recipients.
 
-For operators, the accounts service stores the inbox in `hub.json` beside the sign-in folders. Use one local volume supporting directory locks, atomic renames and sync. Retain an accounts service with Hub export and deletion support as long as any proposals exist.
+Older tasks remain visible as superseded when the source or evaluation format changes. They cannot produce a new plan. Submit the current version for review. After team deletion, reload any open forms before starting again. Earlier submissions and decisions cannot be replayed.
+
+For operators, the accounts service stores the inbox in `hub.json` beside the sign-in folders. It removes incomplete saves before using the board and keeps up to 512 hashes of recently erased team IDs with random markers to reject delayed requests. When that table fills, an open form for an empty workspace may require a refresh. Use one local volume supporting directory locks, atomic renames and sync. Keep a recovery version that understands both the records and deletion markers.
 
 ## What it asks, and what it keeps
 

@@ -5,11 +5,11 @@ import { ArrowUpRight, FileText, Send } from 'lucide-react'
 import { Command } from '@/components/Command'
 import { change } from './actions'
 
-type Task = { id: string; title: string; file: string }
+type Task = { id: string; title: string; file: string; source: string }
 type Text = { instruction: string; example: string; expected: string }
 type Draft = Text & { task: string; parent?: string }
-type Item = { id: string; state: 'pending' | 'returned' | 'accepted'; draft: Draft; mine: boolean; reason?: string; plan?: string }
-export type Inbox = { team: string; person: string; teamName: string; project: string; revision: string; tasks: Task[]; maintainer: boolean; items: Item[] }
+type Item = { id: string; state: 'pending' | 'returned' | 'accepted'; draft: Draft; mine: boolean; reason?: string; plan?: string; evidence: Task; revision: string; superseded: boolean }
+export type Inbox = { team: string; person: string; teamName: string; project: string; revision: string; generation: string; tasks: Task[]; maintainer: boolean; items: Item[] }
 
 const fields = [
   ['instruction', 'Instruction', 1000],
@@ -35,9 +35,10 @@ const state = { pending: 'In review', returned: 'Changes requested', accepted: '
 const short = (id: string) => id.slice(0, 10)
 const conduct = 'https://github.com/gal-run/gal/blob/main/CODE_OF_CONDUCT.md'
 
-function Source({ inbox, task }: { inbox: Inbox; task: Task }) {
-  return <a className="source" href={`https://github.com/${inbox.project}/blob/${inbox.revision}/${task.file}`}>
-    <FileText size={15} aria-hidden /><span>{task.file} · {short(inbox.revision)}</span><ArrowUpRight size={14} aria-hidden />
+function Source({ inbox, task, revision = inbox.revision }: { inbox: Inbox; task: Task; revision?: string }) {
+  if (!task.file || !revision) return <p className="muted">Original source unavailable.</p>
+  return <a className="source" href={`https://github.com/${inbox.project}/blob/${revision}/${task.file}`}>
+    <FileText size={15} aria-hidden /><span>{task.file} · {short(revision)}</span><ArrowUpRight size={14} aria-hidden />
   </a>
 }
 
@@ -50,7 +51,7 @@ function Review({ inbox, item }: { inbox: Inbox; item: Item }) {
   const decide = (action: 'accepted' | 'returned') => start(async () => {
     fail('')
     try {
-      const result = await change({ team: inbox.team, person: inbox.person, action, id: item.id, relevant, conduct: respectful, reason: reason.trim() })
+      const result = await change({ team: inbox.team, person: inbox.person, generation: inbox.generation, revision: inbox.revision, action, id: item.id, relevant, conduct: respectful, reason: reason.trim() })
       fail(result.error ?? '')
     } catch { fail('Could not confirm this decision. Reload the inbox to check it.') }
   })
@@ -102,7 +103,7 @@ export function Workspace({ inbox }: { inbox: Inbox }) {
     fail('')
     report('')
     try {
-      const result = await change({ team: inbox.team, person: inbox.person, action: 'submit', draft: cleaned })
+      const result = await change({ team: inbox.team, person: inbox.person, generation: inbox.generation, revision: inbox.revision, source: task.source, action: 'submit', draft: cleaned })
       if (result.error || !result.id) { fail(result.error ?? 'Check your inbox.'); return }
       report(`Proposal ${short(result.id)} · ${state[result.state as Item['state']]}`)
       edit({ task: task.id, ...blank })
@@ -124,7 +125,7 @@ export function Workspace({ inbox }: { inbox: Inbox }) {
               onChange={e => edit({ ...draft, [key]: e.target.value })} /></label>
             <small>{length(draft[key].trim())} / {max} bytes{draft[key] && !fits(draft[key],max) ? ' · Write one line of plain text within the limit.' : ''}</small>
           </div>)}
-          <p className="muted">Share only public examples. GAL reviewers and the owners of {inbox.teamName} can read submissions.</p>
+          <p className="muted">Share only public examples. GAL reviewers and workspace owners can read submissions for {inbox.teamName}.</p>
           <div className="row">
             <button className="primary" disabled={!ready} type="submit"><Send size={16} aria-hidden />{busy ? 'Submitting…' : parent ? 'Submit revision' : 'Submit for review'}</button>
             <button type="button" onClick={() => { edit({ task: task.id, ...blank }); fail(''); report('') }}>{parent ? 'Cancel revision' : 'Clear'}</button>
@@ -149,22 +150,23 @@ export function Workspace({ inbox }: { inbox: Inbox }) {
       <div className="row"><h2>{inbox.maintainer ? 'Review inbox' : 'Your proposals'} · {inbox.items.length}</h2><a href="/hub">Refresh</a></div>
       {inbox.items.length === 0 && <p className="muted">Submitted proposals and feedback will appear here.</p>}
       {inbox.items.map(item => {
-        const topic = inbox.tasks.find(t => t.id === item.draft.task)!
+        const topic = item.evidence
         const before = inbox.items.find(p => p.id === item.draft.parent)
         return <details key={item.id}>
-          <summary><strong data-state={item.state}>{state[item.state]}</strong> · {topic.title} · <code>{short(item.id)}</code>{item.mine && inbox.maintainer ? ' · Yours' : ''}</summary>
-          <Source inbox={inbox} task={topic} />
+          <summary><strong data-state={item.state}>{item.superseded ? 'Superseded' : state[item.state]}</strong> · {topic.title || item.draft.task} · <code>{short(item.id)}</code>{item.mine && inbox.maintainer ? ' · Yours' : ''}</summary>
+          <Source inbox={inbox} task={topic} revision={item.revision} />
+          {item.superseded && <p className="note">Previous status · {state[item.state]}. This version is read-only. A current task requires a new submission and review.</p>}
           {before && <p>Revises {short(before.id)} · {before.reason}</p>}
           <dl>{fields.map(([key, label]) => <div key={key}>
             <dt>{label}</dt><dd>{before && before.draft[key] !== item.draft[key] && <del>{before.draft[key]}</del>}{item.draft[key]}</dd>
           </div>)}</dl>
           {item.reason && <p className="note">{item.reason}</p>}
-          {item.mine && item.state === 'returned' && !children.has(item.id) && <button disabled={busy || fields.some(([key]) => draft[key] !== '')} onClick={() => {
+          {!item.superseded && item.mine && item.state === 'returned' && !children.has(item.id) && <button disabled={busy || fields.some(([key]) => draft[key] !== '')} onClick={() => {
             edit({ ...item.draft, parent: item.id }); fail(''); report('')
             form.current?.querySelector('textarea')?.focus()
           }}>Revise proposal</button>}
-          {!item.mine && inbox.maintainer && item.state === 'pending' && <Review inbox={inbox} item={item} />}
-          {item.plan && <Plan plan={item.plan} />}
+          {!item.superseded && !item.mine && inbox.maintainer && item.state === 'pending' && <Review inbox={inbox} item={item} />}
+          {!item.superseded && item.plan && <Plan plan={item.plan} />}
         </details>
       })}
     </section>

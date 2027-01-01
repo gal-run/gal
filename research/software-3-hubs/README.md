@@ -2,6 +2,8 @@
 
 [Read the paper](paper.md) and the [contributor guide](../../products/gal/docs/team.md#contribute-to-gal-in-the-hub).
 
+The [recovery study](recovery.md) and [retention study](retention.md) cover the shared accounts volume, interrupted requests and changes to source material.
+
 ## Reproduce the checks
 
 From this directory with Lean 4.36.0, Go 1.26, Node 24, Git, a GAL CLI with Evals and a Chromium executable available, use a disposable environment with only loopback networking. Install the web dependencies from its lock file before disconnecting.
@@ -11,8 +13,11 @@ set -eu
 work=$(mktemp -d)
 lean -DwarningAsError=true --run Review.lean > "$work/proof"
 grep -E '^(false|true) ' "$work/proof" > "$work/table"
+lean -DwarningAsError=true --run Retention.lean > "$work/retention"
+grep -E '^[01] (false|true) ' "$work/retention" > "$work/writes"
 cd ../../products/gal/services
 cmp "$work/table" internal/hub/testdata/decisions.txt
+cmp "$work/writes" internal/hub/testdata/retention.txt
 go test -race ./internal/hub ./accounts-api
 go build -o bin/ ./accounts-api
 cd ../web
@@ -25,7 +30,7 @@ Check every printed axiom against Lean's built-ins. For a negative control copy 
 
 ## Where the claims meet the code
 
-The independent Go project revision `0893388832aebdc167133a62304c0517b8d57bc0` is included as [source, tests and expected decisions](../../products/gal/services/internal/hub/). It has no external dependencies. An empty module with that directory's contents suffices to rerun it.
+The independent Go project revision `051b8e7ead0579ca10d657627c7155f34fa27ab1` is included as [source, tests and expected decisions](../../products/gal/services/internal/hub/). It has no external dependencies. An empty module with that directory's contents suffices to rerun it.
 
 | Paper | Checked claim | Implementation and independent checks |
 | --- | --- | --- |
@@ -34,6 +39,9 @@ The independent Go project revision `0893388832aebdc167133a62304c0517b8d57bc0` i
 | 2 | `noSecond` requires a serialized decision, with pending cleared after success. | [Accounts](../../products/gal/services/accounts-api/hub.go) locks the directory across a complete update. `TestHubScope` runs two handlers with separate locks on one local volume. It checks one conflict, one acceptance, visibility, export and deletion. |
 | 3 | Session, eligibility and project determine authority. | `TestHubScope`, `TestHubEligibility` and `TestHubSources` check sign-in, owner identity, revocation, fixed file hashes and the absence of a plan before approval. The [Hub](../../products/gal/web/app/hub/) submits only to accounts. The browser test checks a returned version, both review boxes, an author resubmission and explicit local preview. |
 | 4 | A transport experiment distinguishes what the evaluator received from what it understood. | The browser test uses a scripted reply. It checks retry reuse and an unchanged set of evidence files. It does not measure accuracy or imply authorization for a provider call. |
+| Retention | `retry`, `changed`, `late` and `fresh` assume that erasure rotates a workspace generation. | `TestWritePreconditions`, `TestErasure` and `TestDeleteDuringSubmission` check the four write decisions, a delayed request and a fresh identity. |
+| Retention | `allCopies` requires deletion of the committed and unfinished records. | `TestRecoveryOfProposals` checks both copies on disk and the surviving team's data. |
+| Retention | `history` preserves the number of entries. `limits` bounds new writes. | `TestHistory`, `TestSupersededDoesNotHideOtherProposals` and the browser test check each version. `TestBoardCapacity` checks the full board and retries. |
 
 ## Assumptions and limits
 

@@ -4,6 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { accounts, ask } from '@/lib/account'
 
 interface Change {
+  generation: string
+  revision: string
+  source?: string
   team: string
   person: string
   action: 'submit' | 'accepted' | 'returned'

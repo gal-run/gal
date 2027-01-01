@@ -2,6 +2,8 @@ package main
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -40,8 +42,32 @@ func TestRecoveryOfProposals(t *testing.T) {
 		result.Hub[0].Team != "u7" || result.Hub[0].State != hub.Accepted || strings.Contains(before.Body.String(), "reviewer-id") || strings.Contains(before.Body.String(), "for u8") {
 		t.Fatal("incomplete or unscoped export")
 	}
+	// Simulate termination after writing a complete temporary board and
+	// before the rename. The owner must be able to erase all such copies.
+	root := filepath.Dir(string(h.a.people.keys))
+	current, err := os.ReadFile(filepath.Join(root, "hub.json"))
+	if err != nil || !strings.Contains(string(current), "for u7") {
+		t.Fatal("missing fixture")
+	}
+	for _, tmp := range []string{".new-123", ".new-987"} {
+		if err = os.WriteFile(filepath.Join(root, tmp), current, 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if h.ask("DELETE", "/auth/everything", `{"name":"Dana"}`, first).Code != 204 {
 		t.Fatal("delete")
+	}
+	if err = filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		data, err := os.ReadFile(path)
+		if strings.Contains(string(data), "Check the trust rule for u7") {
+			t.Error("retained proposal in", entry.Name())
+		}
+		return err
+	}); err != nil {
+		t.Fatal(err)
 	}
 	h.a.lanes = &api.Lanes{}
 	h.handler, err = newHandler(h.a)
@@ -59,6 +85,10 @@ func TestRecoveryOfProposals(t *testing.T) {
 	err = h.a.inbox(func(b *hub.Board) (bool, error) {
 		if len(b.Items) != 1 || b.Items[0].Team != "u8" {
 			t.Fatal("wrong stored records after reopening")
+		}
+		deleted := result.Hub[0]
+		if _, retryErr := b.SubmitAt(hub.Actor{Person: deleted.Author, Team: deleted.Team}, deleted.Draft, deleted.Generation, deleted.Revision, deleted.Evidence.Source); retryErr != hub.ErrConflict {
+			t.Fatal("delayed retry survived recovery")
 		}
 		return false, nil
 	})

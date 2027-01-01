@@ -13,7 +13,7 @@ import (
 	"github.com/gal-run/gal/products/gal/services/internal/hub"
 )
 
-const submit = `{"team":"u7","person":"github:7","action":"submit","draft":{"task":"provider-choice","instruction":"Check consent.","example":"A preview","expected":"Nothing sent"}}`
+const submit = `{"generation":"first","revision":"6fe808686255ba77d53ac401cacb8b149856c0b0","source":"64e15297ab7a1c9c60e06bfb5cae13dd114d31a568e8dd9e1f856abf4649ce59","team":"u7","person":"github:7","action":"submit","draft":{"task":"provider-choice","instruction":"Check consent.","example":"A preview","expected":"Nothing sent"}}`
 
 func TestHubScope(t *testing.T) {
 	h := start(t, open)
@@ -29,6 +29,9 @@ func TestHubScope(t *testing.T) {
 	for _, bad := range []string{
 		strings.Replace(submit, "provider-choice", "other", 1),
 		strings.Replace(submit, "u7", "u8", 1),
+		strings.Replace(submit, "first", "previous", 1),
+		strings.Replace(submit, "64e15", "ab19a", 1),
+		strings.Replace(submit, "6fe80", "11111", 1),
 		strings.Replace(submit, "github:7", "github:8", 1),
 		strings.Replace(submit, "{", `{"project":"other",`, 1),
 		strings.Replace(submit, "{", `{"maintainer":true,`, 1),
@@ -59,7 +62,7 @@ func TestHubScope(t *testing.T) {
 		t.Fatal(w.Code, w.Body)
 	}
 	decide := func(person string, conduct bool) string {
-		return fmt.Sprintf(`{"team":"o279942361","person":"github:%s","id":%q,"action":"accepted","reason":"Consent is explicit.","conduct":%t,"relevant":true}`, person, receipt.ID, conduct)
+		return fmt.Sprintf(`{"generation":"first","revision":"6fe808686255ba77d53ac401cacb8b149856c0b0","team":"o279942361","person":"github:%s","id":%q,"action":"accepted","reason":"Consent is explicit.","conduct":%t,"relevant":true}`, person, receipt.ID, conduct)
 	}
 	if h.ask("POST", "/auth/hub", decide("10", true), member).Code != 403 || h.ask("POST", "/auth/hub", decide("7", true), self).Code != 403 || h.ask("POST", "/auth/hub", decide("9", false), reviewer).Code != 403 {
 		t.Fatal("invalid approval")

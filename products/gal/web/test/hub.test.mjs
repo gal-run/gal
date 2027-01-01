@@ -87,8 +87,9 @@ test('A GAL reviewer returns an instruction, then accepts a revision whose preci
     const port = String(await freePort())
     const app = 'http://127.0.0.1:' + port
     const local = await listen(github.site)
+    const data = mkdtempSync(join(tmpdir(), 'hub-accounts-'))
     await start(join(WEB,'../services/bin/accounts-api'), [], { env: {
-      GAL_ADDR: accounts, GAL_DATA: mkdtempSync(join(tmpdir(), 'hub-accounts-')), GAL_WEB: app,
+      GAL_ADDR: accounts, GAL_DATA: data, GAL_WEB: app,
       GAL_SIGNIN_OPEN: 'true', GAL_TOKEN: 'local', GITHUB_CLIENT_ID: 'app', GITHUB_CLIENT_SECRET: 'local', GITHUB_URL: local,
     } }, 'http://' + accounts + '/healthz')
     await start(process.execPath, ['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p',port],
@@ -177,6 +178,25 @@ test('A GAL reviewer returns an instruction, then accepts a revision whose preci
       if (!i) await check(author,'accepted')
     }
     assert.equal(policies.size,3)
+    // Supply a historical snapshot in this disposable service only. The
+    // retired task has no entry in today's dropdown.
+    const file = join(data,'accounts/hub.json')
+    const board = JSON.parse(readFileSync(file,'utf8'))
+    const earlier = structuredClone(board.items.at(-1))
+    earlier.id = 'a'.repeat(64)
+    earlier.revision = 'b'.repeat(40)
+    earlier.draft.task = earlier.evidence.id = 'earlier'
+    earlier.evidence.title = 'Earlier rule'
+    earlier.evidence.file = 'products/gal/docs/earlier.md'
+    board.items.push(earlier)
+    writeFileSync(file,JSON.stringify(board))
+    await editor.reload({waitUntil:'networkidle'})
+    const old = editor.locator('details').first()
+    assert.match(await old.locator('summary').innerText(),/Superseded.*Earlier rule/)
+    await old.locator('summary').click()
+    assert.equal(await old.getByRole('link').getAttribute('href'),'https://github.com/gal-run/gal/blob/' + earlier.revision + '/' + earlier.evidence.file)
+    assert.equal(await old.getByRole('button').count(),0)
+    assert.equal(await editor.locator('summary').getByText('Accepted',{exact:true}).count(),3)
     assert.deepEqual(outside,[])
   } finally {
     await browser?.close()

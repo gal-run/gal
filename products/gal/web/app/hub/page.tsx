@@ -14,7 +14,7 @@ export default async function Hub() {
     <h1>Software 3.0 Hub</h1>
     <p>Teach GAL what to look for. Write an instruction, give an example and describe the answer you expect.
       A GAL maintainer reviews the proposal before it becomes an <Link href="/evals">evaluation plan</Link>.</p>
-    {inbox ? <Workspace key={inbox.person + '/' + inbox.team} inbox={inbox} /> : <>
+    {inbox ? <Workspace key={[inbox.person, inbox.team, inbox.generation, inbox.revision].join('/')} inbox={inbox} /> : <>
       <section className="card">
         <h2>Example contribution</h2>
         <dl>
