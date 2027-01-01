@@ -1,0 +1,22 @@
+{
+  "design": {
+    "choices": 14,
+    "reusing_record": 14,
+    "submitting_per_reader": 28
+  },
+  "minimum_errors": {
+    "all_files": 0,
+    "model": 2,
+    "model_application": 1
+  },
+  "protocol": "2d1f7739334d8bb8b17211c41ebea59c0bab773c96d481a4ce637f13b063a1a5",
+  "selection": {
+    "agent-finish": "calculate",
+    "ci": "write",
+    "manual": "calculate",
+    "pre-commit": "write",
+    "pre-push": "write",
+    "pull-request": "write",
+    "scheduled": "write"
+  }
+}

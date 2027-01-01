@@ -8,6 +8,12 @@ How do we enforce a rule whose violation depends on what the code means? Two boo
 
 This is an unpublished draft. Start with pages 4–5 for the experiment, 10–12 for the measurements, 13 for links to the earlier domains and 17 for the proposed trial on real changes.
 
+## Study 003. Who chooses when and where to ask?
+
+[Working paper](providers.md) · [Protocol](PROVIDERS.md) · [Observations](data/providers-20270101.json)
+
+The same rule can run on a saved edit, an index tree or an exact revision. The owner chooses a service independently. Review can show a result without asking the model again.
+
 ## Study 002. Who decided to save the appointment?
 
 [Local protocol](PLACEMENT.md) · [Case results](data/placement-20261230.json) · [GAL observations](data/gal-views-20261230.json) · [Lean specification](formal/Placement.lean)
