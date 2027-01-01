@@ -1,0 +1,114 @@
+\hypersetup{pdftitle={Which Commit Did We Test?},pdfauthor={GAL Runtime},pdfsubject={Software Delivery 010, draft 0.1.0}}
+\begingroup
+\oldpage
+\fontsize{12}{16}\selectfont
+\raggedbottom
+\fancyhf{}
+\fancyhead[C]{\small\itshape\ifodd\value{page}Which Commit Did We Test?\else GAL Runtime.\quad Software Delivery.\fi}
+\fancyhead[R]{\ifodd\value{page}\thepage\fi}
+\thispagestyle{empty}
+{\centering
+{\Large\addfontfeature{LetterSpace=13}GAL RUNTIME\par}
+\vspace{.6em}\galmark\par\vspace{.55em}
+{\small\addfontfeature{LetterSpace=3}SOFTWARE DELIVERY 010\enspace $\cdot$ \enspace 1 JANUARY 2027\enspace $\cdot$ \enspace DRAFT 0.1.0\par}}
+\vspace{.65em}\noindent\rule{\linewidth}{1.1pt}\par\vspace{-9.5pt}\noindent\rule{\linewidth}{.3pt}\par
+\vspace{1.45em}
+{\centering{\fontsize{18}{22}\selectfont\bfseries Which Commit Did We Test?\par}
+\vspace{.5em}{\fontsize{12.4}{16}\selectfont\itshape Preparing one public change for a human decision\par}
+\vspace{.85em}A research white paper for the Software Delivery series\par
+\vspace{.6em}\rule{4em}{.4pt}\par}
+\vspace{1em}
+
+Two changes pass on Monday. On Tuesday the maintainer accepts one.
+What does the second green check tell us about the system we would
+ship today? It covers a particular combination of code and checks.
+Even when the edits fit together, a new dependency or default can
+make yesterday's result misleading.
+
+\oldsection{1}{The change may already be there}
+
+Read the authoritative project, destination, proposal and full
+revisions from the \href{https://docs.gitea.com/development/api-usage/}{forge}.
+Compare the advertised destination on its mirror using
+\href{https://git-scm.com/docs/git-ls-remote}{Git ls-remote}.
+Let \(b\) be that common tip and \(h\) the reviewed head.
+Use \href{https://git-scm.com/docs/git-merge-base}{Git merge-base}
+to test ancestry, including identity. If \(h\) is already an
+ancestor of \(b\), report inclusion. An open review alone is poor
+evidence of missing work. An empty file diff alone is also
+insufficient. Different commits can name identical trees.
+
+\clearpage
+\oldsection{2}{Build the revision once}
+
+If \(b\) is an ancestor of \(h\), test \(h\) itself. Otherwise
+use \href{https://git-scm.com/docs/git-merge-tree}{Git merge-tree}
+on the ordered pair \((b,h)\). Stop on conflict. If the resulting
+tree equals the base tree, send the history difference for inspection.
+For a clean change, use
+\href{https://git-scm.com/docs/git-commit-tree}{Git commit-tree}
+to create one local candidate with those ordered parents. Fix the
+message, identity and time for a repeatable preparation. Record the
+commit \(c\) and tree \(t\). Keep the candidate available by object
+name. Rewriting its message or recreating it with a different clock
+would ask the maintainer to publish a different revision.
+
+Use an isolated checkout. Run the project checks and the trusted
+submission checks from the base over all introduced commits.
+Check both the checkout and the candidate identity afterwards.
+Bind the named outcomes, commands and log digests to \(b,h,c,t\).
+A passing run of an empty or incomplete plan cannot qualify.
+
+\oldsection{3}{The decision belongs to a revision}
+
+Check the review for this head and base, the current holds and
+capacity. Compare observations before and after testing. A change
+withdraws the recommendation. A decision should show what users
+gain, whether a separate release is needed, the exact revision
+and the outcomes. An existing matching record suffices on retry.
+
+Keep a single outstanding decision for the destination. A second
+worker must see the first record or wait. Make the record visible
+atomically, with recoverable evidence. Before any authorized write
+the operator must read the current state again. A local lock cannot
+exclude a remote writer. A matching pair of observations cannot
+exclude intervening movement followed by restoration.
+
+\clearpage
+\oldsection{4}{Read back both copies}
+
+A human decision can cover the proposed movement \(b\) to \(c\)
+on one branch. It grants no authority to rebuild the commit, tag it,
+start a release or deploy. The publisher must enforce the expected
+old tip at the receiving boundary. A normal
+\href{https://git-scm.com/docs/git-push}{Git fast-forward check}
+limits history loss. By itself it does not prove that the old tip
+was precisely the one approved. Reconcile an ambiguous result before
+any retry. There is no writer in this study.
+
+Compare the commit and tree on the authority and mirror independently.
+A lagging mirror remains pending. If a later revision descends from
+the approved commit, distinguish historical inclusion from current
+identity. Separate observations of moving branches cannot establish
+simultaneous visibility. A public source update by itself establishes
+no change in the serving application.
+
+\oldsection{5}{Experiments that could overturn the result}
+
+Use two real bare repositories. Exercise an open but included head,
+a fast-forward, diverged edits, conflicting edits and an equal tree
+with different history. Change the review or the destination during
+a check. Substitute a failing command or a changed log. Race two
+preparers for one decision. Advance only one copy, then both, then
+move beyond the expected revision. Break one condition in an
+isolated copy and require its test to detect that exact fault.
+
+Without verification capacity, wait. With synthetic capacity an
+isolated worker may run checks. Releasing that worker requires the
+logs and candidate to survive independently, completion of accepted
+work and fresh authorization from its owner. This study concerns
+evidence for the maintainer. It establishes no resource entitlement.
+
+\medskip\textit{GAL Runtime. Software Delivery 010. Text under CC BY 4.0.
+Code under Apache 2.0. The GAL mark is reserved.}
+\endgroup
