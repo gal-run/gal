@@ -1,0 +1,38 @@
+{
+  "areas": {
+    "Cluster": {
+      "C": 1,
+      "Go": 5,
+      "Java": 1
+    },
+    "Decentralized": {
+      "Go": 1,
+      "Rust": 1
+    },
+    "Execution": {
+      "C++": 1,
+      "Python": 1
+    },
+    "Infrastructure": {
+      "C++": 1,
+      "Java": 1,
+      "Python": 2
+    }
+  },
+  "components": {
+    "C": 1,
+    "C++": 2,
+    "Go": 6,
+    "Java": 2,
+    "Python": 3,
+    "Rust": 1
+  },
+  "families": {
+    "C": 1,
+    "C++": 2,
+    "Go": 3,
+    "Java": 2,
+    "Python": 2,
+    "Rust": 1
+  }
+}

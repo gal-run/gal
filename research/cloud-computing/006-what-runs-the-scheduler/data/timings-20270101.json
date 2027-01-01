@@ -1,0 +1,38 @@
+{
+  "full": {
+    "count": 40,
+    "median_ns": {
+      "Go": 344633,
+      "C++": 317921,
+      "Python": 2580519
+    },
+    "go_within_limit": true
+  },
+  "shared": {
+    "count": 39,
+    "median_ns": {
+      "Go": 340825,
+      "C++": 308062,
+      "Python": 2548027
+    },
+    "go_within_limit": true
+  },
+  "mixed": {
+    "count": 31,
+    "median_ns": {
+      "Go": 2827714,
+      "C++": 2148388,
+      "Python": 15970449
+    },
+    "go_within_limit": true
+  },
+  "asymmetric": {
+    "count": 26,
+    "median_ns": {
+      "Go": 2151274,
+      "C++": 1536895,
+      "Python": 10639565
+    },
+    "go_within_limit": true
+  }
+}

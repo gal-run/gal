@@ -1,0 +1,28 @@
+{
+  "exact": {
+    "empty_event": 1718,
+    "identity_helps": 2124,
+    "inputs": 7340,
+    "point": 4268,
+    "positive": 2342,
+    "unresolved": 2080,
+    "zero": 2918
+  },
+  "interval": {
+    "empty_event": 1017,
+    "identity_helps": 468,
+    "inputs": 3771,
+    "point": 1429,
+    "positive": 655,
+    "unresolved": 1893,
+    "zero": 1223
+  },
+  "matrices": 13954,
+  "oracle": 11111,
+  "split": {
+    "inputs": 675,
+    "point_after": 409,
+    "point_before": 144,
+    "time_helps": 321
+  }
+}

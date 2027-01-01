@@ -1,0 +1,305 @@
+{
+  "protocol_sha256": "fdcf56db6f95bf1162ce8467a186a11d1882cddfe3bb6b8d91c8b5ada0abd765",
+  "capacity": 24,
+  "peak": 8,
+  "rise_per_tick": 1,
+  "loan_target": 40,
+  "busy_percent": 95,
+  "useful_percent": 90,
+  "one_machine_starts": 36,
+  "peak_cases": 121,
+  "paired_rows": 648,
+  "horizons": [
+    {
+      "horizon": 1,
+      "policies": {
+        "fixed": {
+          "peaks": 17,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 64
+        },
+        "idle": {
+          "peaks": 17,
+          "risky_starts": 8,
+          "breaches": 8,
+          "excess": 8,
+          "missed": 0
+        },
+        "bounded": {
+          "peaks": 17,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 8
+        },
+        "hindsight": {
+          "peaks": 17,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 0
+        }
+      },
+      "eligibility": {
+        "A": {
+          "rows": 81,
+          "max_jobs": 23,
+          "concurrency": 0,
+          "utilization": 0,
+          "joint": 0
+        },
+        "AB": {
+          "rows": 81,
+          "max_jobs": 46,
+          "concurrency": 28,
+          "utilization": 81,
+          "joint": 28
+        }
+      }
+    },
+    {
+      "horizon": 2,
+      "policies": {
+        "fixed": {
+          "peaks": 24,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 85
+        },
+        "idle": {
+          "peaks": 24,
+          "risky_starts": 8,
+          "breaches": 15,
+          "excess": 22,
+          "missed": 0
+        },
+        "bounded": {
+          "peaks": 24,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 22
+        },
+        "hindsight": {
+          "peaks": 24,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 0
+        }
+      },
+      "eligibility": {
+        "A": {
+          "rows": 81,
+          "max_jobs": 22,
+          "concurrency": 0,
+          "utilization": 0,
+          "joint": 0
+        },
+        "AB": {
+          "rows": 81,
+          "max_jobs": 44,
+          "concurrency": 15,
+          "utilization": 18,
+          "joint": 0
+        }
+      }
+    },
+    {
+      "horizon": 4,
+      "policies": {
+        "fixed": {
+          "peaks": 35,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 110
+        },
+        "idle": {
+          "peaks": 35,
+          "risky_starts": 8,
+          "breaches": 26,
+          "excess": 60,
+          "missed": 0
+        },
+        "bounded": {
+          "peaks": 35,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 60
+        },
+        "hindsight": {
+          "peaks": 35,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 0
+        }
+      },
+      "eligibility": {
+        "A": {
+          "rows": 81,
+          "max_jobs": 20,
+          "concurrency": 0,
+          "utilization": 0,
+          "joint": 0
+        },
+        "AB": {
+          "rows": 81,
+          "max_jobs": 40,
+          "concurrency": 1,
+          "utilization": 6,
+          "joint": 0
+        }
+      }
+    },
+    {
+      "horizon": 8,
+      "policies": {
+        "fixed": {
+          "peaks": 45,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 120
+        },
+        "idle": {
+          "peaks": 45,
+          "risky_starts": 8,
+          "breaches": 36,
+          "excess": 120,
+          "missed": 0
+        },
+        "bounded": {
+          "peaks": 45,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 120
+        },
+        "hindsight": {
+          "peaks": 45,
+          "risky_starts": 0,
+          "breaches": 0,
+          "excess": 0,
+          "missed": 0
+        }
+      },
+      "eligibility": {
+        "A": {
+          "rows": 81,
+          "max_jobs": 16,
+          "concurrency": 0,
+          "utilization": 0,
+          "joint": 0
+        },
+        "AB": {
+          "rows": 81,
+          "max_jobs": 32,
+          "concurrency": 0,
+          "utilization": 6,
+          "joint": 0
+        }
+      }
+    }
+  ],
+  "example": [
+    {
+      "h": 1,
+      "x": 3,
+      "y": 3,
+      "decision": [
+        40,
+        46,
+        true
+      ]
+    },
+    {
+      "h": 2,
+      "x": 3,
+      "y": 3,
+      "decision": [
+        38,
+        44,
+        false
+      ]
+    },
+    {
+      "h": 4,
+      "x": 3,
+      "y": 3,
+      "decision": [
+        34,
+        40,
+        false
+      ]
+    },
+    {
+      "h": 8,
+      "x": 3,
+      "y": 3,
+      "decision": [
+        32,
+        38,
+        false
+      ]
+    }
+  ],
+  "reservations": [
+    {
+      "input": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          16
+        ]
+      ],
+      "result": [
+        36,
+        40,
+        true
+      ]
+    },
+    {
+      "input": [
+        [
+          20,
+          21
+        ],
+        [
+          20,
+          15
+        ]
+      ],
+      "result": [
+        35,
+        40,
+        false
+      ]
+    },
+    {
+      "input": [
+        [
+          20,
+          20
+        ],
+        [
+          20,
+          20
+        ]
+      ],
+      "result": [
+        40,
+        40,
+        true
+      ]
+    }
+  ]
+}

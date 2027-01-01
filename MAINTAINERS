@@ -69,6 +69,13 @@ P:	research/agent-configuration/README.md
 W:	https://github.com/gal-run/gal/tree/main/research/agent-configuration
 F:	research/agent-configuration/
 
+CLOUD COMPUTING RESEARCH
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
+S:	Maintained
+P:	research/cloud-computing/README.md
+F:	research/cloud-computing/
+
 COMPANY RESEARCH
 M:	Shay <patches@lists.gal.run>
 L:	patches@lists.gal.run
@@ -82,6 +89,13 @@ L:	patches@lists.gal.run
 S:	Supported
 P:	products/gal/README.md
 F:	products/gal/
+
+GAL CAPACITY
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
+S:	Maintained
+P:	products/gal-capacity/README.md
+F:	products/gal-capacity/
 
 IMAGINED COSMOS
 M:	Shay <patches@lists.gal.run>
