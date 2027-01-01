@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.3.0 draft · 1 January 2027
+
+- Derive sharp bounds on the number of selected ticks reaching a threshold. Include a proof, endpoint histories and exhaustive checks against 11,111 cases.
+- Measure what retaining physical identity and splitting windows contribute. Couple the earlier models in an offline example with two architectures, verified returns and concurrent claims.
+
 ### 0.2.0 draft · 1 January 2027
 
 - Add *When can a cloud lend capacity safely?* with a local protocol, exact loan limit, attainable worst case and separate tests of useful work.

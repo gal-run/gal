@@ -4,13 +4,19 @@
 
 We study when work can start, what limits its progress and how much waiting a different allocation could remove across an entire cloud.
 
-[Whitepaper 0.2.0](002-when-can-a-cloud-lend/lending.pdf) · [Evidence and reproduction](002-when-can-a-cloud-lend/README.md) · [Changelog](CHANGELOG.md)
+[Whitepaper 0.3.0](003-when-can-work-start/windows.pdf) · [Evidence and reproduction](003-when-can-work-start/README.md) · [Changelog](CHANGELOG.md)
+
+## Study 003. When could waiting work have started?
+
+Each of two machines can supply one worker on two of four ticks. A job needs both workers at once. The same totals can describe two opportunities or none. The [paper](003-when-can-work-start/paper.md) determines the least and greatest number of selected ticks reaching a threshold under the stated counter model. It includes a construction for each endpoint. The [data](003-when-can-work-start/data/) cover every small case in the [design](003-when-can-work-start/PROTOCOL.md).
+
+The [window audit](window-audit/README.md) combines all three studies. It distinguishes waiting, missing evidence and an observed opportunity across two architectures. Its examples are synthetic.
 
 ## Study 002. When can a cloud lend capacity safely?
 
 Two owners observe the same idle capacity. One can recover a loan in a tick. The other needs two. When can each offer enough to start forty jobs while keeping 95% of capacity busy? On a constructed pair of machines, the first can do both in 28 of 81 starting states. The second cannot do both in any of them.
 
-The [paper](002-when-can-a-cloud-lend/paper.md) derives the largest safe loan from the possible growth of demand and the time to verified return. The [supplement](002-when-can-a-cloud-lend/supplement.md) compares four policies and separates busy time from useful results. The [protocol](002-when-can-a-cloud-lend/PROTOCOL.md), [proofs](002-when-can-a-cloud-lend/Lending.lean) and [data](002-when-can-a-cloud-lend/data/) cover the mathematical study. Operational validation remains open.
+The [paper](002-when-can-a-cloud-lend/paper.md) derives the largest safe loan from the possible growth of demand and the time to verified return. The [supplement](002-when-can-a-cloud-lend/supplement.md) compares four policies and separates busy time from useful results. The [protocol](002-when-can-a-cloud-lend/PROTOCOL.md), [proofs](002-when-can-a-cloud-lend/Lending.lean) and [data](002-when-can-a-cloud-lend/data/) cover the mathematical study. Operational validation remains open. [PDF and reproduction](002-when-can-a-cloud-lend/README.md).
 
 ## Study 001. When can work begin?
 
@@ -32,7 +38,7 @@ Every operation that occupies a resource or has a claim on it belongs here. That
 
 The [field protocol](supplement.md#measuring-an-operating-cloud) separates the study from the proposed measurements. The [comparison with existing systems](supplement.md#what-existing-systems-can-supply) identifies where to test a maintained project first.
 
-## Reproduce both studies
+## Reproduce the three studies
 
 From this directory with Python 3.12 and Lean 4.36.0 on the path, run the following. The model uses the standard libraries. No cloud account or network access is required.
 
@@ -44,6 +50,8 @@ python3 -IB reproduce.py "$log"
 python3 -IB test_study.py
 sh 002-when-can-a-cloud-lend/check.sh
 sh loan-placement/check.sh
+sh 003-when-can-work-start/check.sh
+sh window-audit/check.sh
 ```
 
 ## Status
