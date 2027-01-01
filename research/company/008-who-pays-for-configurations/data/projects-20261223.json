@@ -1,0 +1,143 @@
+{
+ "drawn": "2026-12-23T11:51:33+00:00",
+ "seed": 20261223,
+ "popular": {
+  "found": 1000,
+  "read": 1000,
+  "kept": 1000,
+  "projects": 1000,
+  "with_agent_files": {
+   "n": 587,
+   "of": 1000,
+   "percent": 58.7
+  },
+  "H1_two_or_more_agents": {
+   "n": 343,
+   "of": 587,
+   "percent": 58.4
+  },
+  "families": {
+   "shared": {
+    "n": 501,
+    "of": 587,
+    "percent": 85.3
+   },
+   "claude": {
+    "n": 342,
+    "of": 587,
+    "percent": 58.3
+   },
+   "cursor": {
+    "n": 33,
+    "of": 587,
+    "percent": 5.6
+   },
+   "copilot": {
+    "n": 107,
+    "of": 587,
+    "percent": 18.2
+   },
+   "gemini": {
+    "n": 47,
+    "of": 587,
+    "percent": 8.0
+   },
+   "other": {
+    "n": 74,
+    "of": 587,
+    "percent": 12.6
+   }
+  },
+  "H2_two_texts": {
+   "n": 13,
+   "of": 224,
+   "percent": 5.8
+  },
+  "pairs": {
+   "link": 63,
+   "names": 146,
+   "same": 2,
+   "two": 13
+  },
+  "H3_five_or_more_left_out": {
+   "n": 71,
+   "of": 542,
+   "percent": 13.1
+  },
+  "left_out_median": 2.0,
+  "H4_deny_without_sandbox": {
+   "n": 10,
+   "of": 10,
+   "percent": 100.0
+  }
+ },
+ "ordinary": {
+  "found": 907,
+  "read": 907,
+  "kept": 907,
+  "projects": 907,
+  "with_agent_files": {
+   "n": 258,
+   "of": 907,
+   "percent": 28.4
+  },
+  "H1_two_or_more_agents": {
+   "n": 106,
+   "of": 258,
+   "percent": 41.1
+  },
+  "families": {
+   "shared": {
+    "n": 197,
+    "of": 258,
+    "percent": 76.4
+   },
+   "claude": {
+    "n": 140,
+    "of": 258,
+    "percent": 54.3
+   },
+   "cursor": {
+    "n": 8,
+    "of": 258,
+    "percent": 3.1
+   },
+   "copilot": {
+    "n": 24,
+    "of": 258,
+    "percent": 9.3
+   },
+   "gemini": {
+    "n": 6,
+    "of": 258,
+    "percent": 2.3
+   },
+   "other": {
+    "n": 23,
+    "of": 258,
+    "percent": 8.9
+   }
+  },
+  "H2_two_texts": {
+   "n": 6,
+   "of": 80,
+   "percent": 7.5
+  },
+  "pairs": {
+   "link": 22,
+   "names": 52,
+   "two": 6
+  },
+  "H3_five_or_more_left_out": {
+   "n": 51,
+   "of": 241,
+   "percent": 21.2
+  },
+  "left_out_median": 2,
+  "H4_deny_without_sandbox": {
+   "n": 3,
+   "of": 3,
+   "percent": 100.0
+  }
+ }
+}

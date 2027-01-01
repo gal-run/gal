@@ -1,0 +1,580 @@
+[
+ {
+  "name": "airulez-cli",
+  "url": "https://goldziher.github.io/ai-rulez/cli/",
+  "final": "https://goldziher.github.io/ai-rulez/cli/",
+  "sha256": "ce8a6d484a83ce3a9e8f23a3555a1806610969e77e2340de6e68b770e3fa48c3",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "airulez-gh-releases",
+  "url": "https://api.github.com/repos/Goldziher/ai-rulez/releases?per_page=3",
+  "final": "https://api.github.com/repos/Goldziher/ai-rulez/releases?per_page=3",
+  "sha256": "f5c3825684ea7cca2463448aafb1486968a02f0cab9d480629aa22c7b6f83a2f",
+  "at": "2026-12-23T11:44:28+00:00"
+ },
+ {
+  "name": "airulez-graph",
+  "url": "https://goldziher.github.io/ai-rulez/graph-command/",
+  "final": "https://goldziher.github.io/ai-rulez/graph-command/",
+  "sha256": "2c523068e991c8dafb81e432c80bf2ae7c48c868fd8d4000959929aebb7870a3",
+  "at": "2026-12-23T11:44:28+00:00"
+ },
+ {
+  "name": "airulez-harnesses",
+  "url": "https://goldziher.github.io/ai-rulez/harnesses/",
+  "final": "https://goldziher.github.io/ai-rulez/harnesses/",
+  "sha256": "47cb0a5bdc246c6637ab084891d53ce050e9e2969a530578540a31d0fb00f549",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "airulez-policy",
+  "url": "https://goldziher.github.io/ai-rulez/policy/",
+  "final": "https://goldziher.github.io/ai-rulez/policy/",
+  "sha256": "25c5c3cef7311786dd34c72e4d2ccf285519c76af8764ba76519d96404ba4ad7",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "airulez-readme",
+  "url": "https://raw.githubusercontent.com/Goldziher/ai-rulez/main/README.md",
+  "final": "https://raw.githubusercontent.com/Goldziher/ai-rulez/main/README.md",
+  "sha256": "c55fb1d67242db73c5fde63961f9323b19cc1cdd4ca38d88f844f9e1ebb7eb23",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "airulez-resolve",
+  "url": "https://goldziher.github.io/ai-rulez/resolve-command/",
+  "final": "https://goldziher.github.io/ai-rulez/resolve-command/",
+  "sha256": "6657468d6df2f23cb7474c288bca1fb9655eb6bbea8bd71887e12c70a114b740",
+  "at": "2026-12-23T11:44:28+00:00"
+ },
+ {
+  "name": "airulez-settings",
+  "url": "https://goldziher.github.io/ai-rulez/settings/",
+  "final": "https://goldziher.github.io/ai-rulez/settings/",
+  "sha256": "f355b15b39a0417bc9fbec186549befe28a2ac41cb64e913faf75a5d41202f95",
+  "at": "2026-12-23T11:44:28+00:00"
+ },
+ {
+  "name": "airulez-verifiers",
+  "url": "https://goldziher.github.io/ai-rulez/verifiers/",
+  "final": "https://goldziher.github.io/ai-rulez/verifiers/",
+  "sha256": "2e22cb8f3c74dc18f174690439141de6e6fd33318adf0c628cac9a6ee5b6cb4b",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "bitwarden",
+  "url": "https://bitwarden.com/pricing/",
+  "final": "https://bitwarden.com/pricing/",
+  "sha256": "f4a3d6f9a8014d6b0d2cf0126669c2434b99274417a69a1d2fae11f864f8a454",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "bitwarden-self",
+  "url": "https://bitwarden.com/help/licensing-on-premise/",
+  "final": "https://bitwarden.com/help/licensing-on-premise/",
+  "sha256": "dfaffe9b2982f02d5db68731e947177363d39d0c2c48dc1f75843bb2f6db31cf",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "calcom",
+  "url": "https://cal.com/pricing",
+  "final": "https://cal.com/pricing",
+  "sha256": "76f5f0aa05452309ffd7390d1a50e10752bc34f763f60793c1420f1aff6a37f8",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "caldiy-readme",
+  "url": "https://raw.githubusercontent.com/calcom/cal.diy/main/README.md",
+  "final": "https://raw.githubusercontent.com/calcom/cal.diy/main/README.md",
+  "sha256": "a9a6121c41b37242a4aac18704037dcff14f23d41dbf74b8a18c9e3d393b01e7",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "cc-switch-readme",
+  "url": "https://raw.githubusercontent.com/farion1231/cc-switch/main/README.md",
+  "final": "https://raw.githubusercontent.com/farion1231/cc-switch/main/README.md",
+  "sha256": "ebb4de343f927d736206a06f0260c063ede50ec9e903091ba0cae905c98f5762",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "chatwoot",
+  "url": "https://www.chatwoot.com/pricing",
+  "final": "https://www.chatwoot.com/pricing",
+  "sha256": "dfd0841b1a3fc8105cfc12d554d304ed10adbf4009f04809b144d7f5637160c2",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "claude-permissions",
+  "url": "https://code.claude.com/docs/en/permissions.md",
+  "final": "https://code.claude.com/docs/en/permissions.md",
+  "sha256": "7a09d826de9e800e314912667c608cf29618318142df09a105090c8c94d394f4",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "claude-pricing",
+  "url": "https://claude.com/pricing",
+  "final": "https://claude.com/pricing",
+  "sha256": "ff7483a20a0bc830d1c007580eda38dd5f309f5f2b82aa880a1c3aef17d0656d",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "claude-server-settings",
+  "url": "https://code.claude.com/docs/en/server-managed-settings.md",
+  "final": "https://code.claude.com/docs/en/server-managed-settings.md",
+  "sha256": "179cc586df8e085af4ae87e80bf71f5c1b942d70edace78b3ef2a9fc6213e254",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "codex-managed",
+  "url": "https://developers.openai.com/codex/enterprise/managed-configuration",
+  "final": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+  "sha256": "c2c2c23a2c17aaebb4d1433caef3d41abe617eebaf81587279a81c34f2196837",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "codex-pricing",
+  "url": "https://developers.openai.com/codex/pricing",
+  "final": "https://learn.chatgpt.com/docs/pricing",
+  "sha256": "0e65eea1e7d2f9e8ab92d668f670bb283722913824caecf0f0d7fd5179def973",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "copilot-org-instructions",
+  "url": "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-organization-instructions",
+  "final": "https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-organization-instructions",
+  "sha256": "6f765c49947d8ffd76888adc8845061af9e28b37c4b22c7ce1955a3abc3070cb",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "copilot-plans",
+  "url": "https://github.com/features/copilot/plans",
+  "final": "https://github.com/features/copilot/plans",
+  "sha256": "ac336b285b3fb1d111b4ee7c7b336ffd51004dbc373574500f59d93e27287dd7",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "cursor-enterprise",
+  "url": "https://cursor.com/docs/enterprise.md",
+  "final": "https://docs.grok.com/build/agents-window/enterprise.md",
+  "sha256": "f5a517e551f712224f5132acdc27a40ad68faca8bf3717d46358f067cad6b328",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "cursor-pricing",
+  "url": "https://cursor.com/pricing",
+  "final": "https://grok.com/pricing",
+  "sha256": "e6a2df3a5d5f23502ea7fcaca05744052d458723f275563c2013e508a720c39a",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "cursor-rules2",
+  "url": "https://docs.grok.com/build/agents-window/rules.md",
+  "final": "https://docs.grok.com/build/agents-window/rules.md",
+  "sha256": "34d9898b1fff02dc7ca6d74b96449f9642454ffd9b3dce5a38a7b1ba56aefcbd",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "cursor-team-pricing",
+  "url": "https://cursor.com/docs/account/teams/pricing.md",
+  "final": "https://docs.grok.com/build/agents-window/account/teams/pricing.md",
+  "sha256": "9e7f1629910812f75e55e156f677fa9695c7486e1892ccb472339fc35576a082",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "cursor-teamrules",
+  "url": "https://docs.grok.com/build/agents-window/enterprise/llm-safety-and-controls.md",
+  "final": "https://docs.grok.com/build/agents-window/enterprise/llm-safety-and-controls.md",
+  "sha256": "682d054b495cd2a226110a113a66c3ebedac80cc937d404d3b0337fe4d779000",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "dekita",
+  "url": "https://dev.to/dekita/ai-coding-agents-work-across-repositories-their-configuration-does-not-5l7",
+  "final": "https://dev.to/dekita/ai-coding-agents-work-across-repositories-their-configuration-does-not-5l7",
+  "sha256": "4c09be9ad471a00afa6d3ee6ac89a40471d9381760f2e5901749e6592b4adfc8",
+  "at": "2026-12-23T11:40:05+00:00"
+ },
+ {
+  "name": "endor-critical",
+  "url": "https://www.endorlabs.com/learn/critical-controls-coding-agents",
+  "final": "https://www.endorlabs.com/learn/critical-controls-coding-agents",
+  "sha256": "498b78302d13e0d50ed74d943697c4bc9e86fb2c82e4ec728f1cc1623b1df631",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "endor-governance",
+  "url": "https://www.endorlabs.com/use-case/coding-agent-governance",
+  "final": "https://www.endorlabs.com/use-case/coding-agent-governance",
+  "sha256": "cc0290344dbaf45999bd122f00c16c771f04b6775688d12b40b1d605f70bf7ee",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "endor-pricing",
+  "url": "https://www.endorlabs.com/pricing",
+  "final": "https://www.endorlabs.com/pricing",
+  "sha256": "b066ea7738c8cc67a3956e3ea9cd2cc21af8b827f56532cbd747117871d540c0",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "flagsmith",
+  "url": "https://www.flagsmith.com/pricing",
+  "final": "https://www.flagsmith.com/pricing",
+  "sha256": "0959fee4c9f6642f20ce063d6ac06264cacf54a0b22db0239f62fb73a26e5a31",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "gh-agentsync",
+  "url": "https://api.github.com/repos/x0c/agentsync",
+  "final": "https://api.github.com/repos/x0c/agentsync",
+  "sha256": "ffe692da14f351587fd04cbfd932f55edd2e504ab828cbc522fff355f466f00d",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "gh-airulez",
+  "url": "https://api.github.com/repos/Goldziher/ai-rulez",
+  "final": "https://api.github.com/repos/Goldziher/ai-rulez",
+  "sha256": "f11b1ed0a01c3dd667830b574352a44a8de014465db3e42de09c9534c692d264",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "gh-ccswitch",
+  "url": "https://api.github.com/repos/farion1231/cc-switch",
+  "final": "https://api.github.com/repos/farion1231/cc-switch",
+  "sha256": "ec6dafbbc578cddb00545bef26935b00c43add75aeebe123bce7785f8636904e",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "gh-ruler",
+  "url": "https://api.github.com/repos/intellectronica/ruler",
+  "final": "https://api.github.com/repos/intellectronica/ruler",
+  "sha256": "2e822bf1be10721427e78181e8209cd98d44fd77a71ce9ac50dbf7583cf0a5a0",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "gh-rulesync",
+  "url": "https://api.github.com/repos/dyoshikawa/rulesync",
+  "final": "https://api.github.com/repos/dyoshikawa/rulesync",
+  "sha256": "d33affe0de5106bf104a22a1c18874458f0775884f863054486fde3736ec388f",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "ghost",
+  "url": "https://ghost.org/pricing/",
+  "final": "https://ghost.org/pricing/",
+  "sha256": "d84d12c21d996396195837da314551b77143fa288e7adaec279a144c3706b219",
+  "at": "2026-12-23T11:43:12+00:00"
+ },
+ {
+  "name": "ghost-monthly",
+  "url": "https://ghost.org/pricing/",
+  "final": "https://ghost.org/pricing/",
+  "sha256": "02ed7372c67894c1081b02601d3a48f85bbb8dfc524b22aa61a4bfd4ebbd386b",
+  "at": "2026-12-23",
+  "note": "read in a browser with the page's own switch set; the hash is of the text shown"
+ },
+ {
+  "name": "ghost-self",
+  "url": "https://ghost.org/docs/hosting/",
+  "final": "https://docs.ghost.org/hosting",
+  "sha256": "8170f7db65de7d9f1dc489936c53db368bb0aefb74139c220c916ae561052e8c",
+  "at": "2026-12-23T11:44:21+00:00"
+ },
+ {
+  "name": "gitea",
+  "url": "https://about.gitea.com/pricing/",
+  "final": "https://about.gitea.com/pricing/",
+  "sha256": "7774d8a8a78498b7f88481640f9b1d250d77008b94b1829328c7108ae04639b6",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "gitea-cloud",
+  "url": "https://about.gitea.com/products/cloud/",
+  "final": "https://about.gitea.com/products/cloud/",
+  "sha256": "a18d206c1ce492cbadd1ca76098103c1647bcb67b851b5ea52286887ccd605e5",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "gitea-cloud-managed",
+  "url": "https://about.gitea.com/pricing/",
+  "final": "https://about.gitea.com/pricing/",
+  "sha256": "50546cca29d9ce48828642a7313357de5e749141a845f7e2b2e97f0b58693994",
+  "at": "2026-12-23",
+  "note": "read in a browser with the page's own switch set; the hash is of the text shown"
+ },
+ {
+  "name": "grafana",
+  "url": "https://grafana.com/pricing/",
+  "final": "https://grafana.com/pricing/",
+  "sha256": "9f07f74904eda7d5d2ac4d3f17c26a884fb04767ad813b73750418d976926967",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "grafana-oss",
+  "url": "https://grafana.com/oss-vs-cloud/",
+  "final": "https://grafana.com/oss-vs-cloud/",
+  "sha256": "7ed87ccee5b3cb4544b5436fc256ec4472b912ab41b8900582d9d44cd5dccbaf",
+  "at": "2026-12-23T11:44:19+00:00"
+ },
+ {
+  "name": "grafana-users",
+  "url": "https://grafana.com/pricing/",
+  "final": "https://grafana.com/pricing/",
+  "sha256": "bcbd6476572d7c0be6b228771cfe078bf586716bbdb5873ceb4fdb603e63a516",
+  "at": "2026-12-23",
+  "note": "read in a browser with the page's own switch set; the hash is of the text shown"
+ },
+ {
+  "name": "growthbook",
+  "url": "https://www.growthbook.io/pricing",
+  "final": "https://www.growthbook.io/pricing",
+  "sha256": "9759e08ad71ff6c19bd53088025428d45a44dae17ed32a7203f8efe05f0bee7a",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "growthbook-self",
+  "url": "https://docs.growthbook.io/self-host",
+  "final": "https://docs.growthbook.io/self-host",
+  "sha256": "dbb38d15e0b027196a9e78bcc7098fdbd432120beeb7838f2c6ec3b521b25ceb",
+  "at": "2026-12-23T11:44:19+00:00"
+ },
+ {
+  "name": "healthchecks",
+  "url": "https://healthchecks.io/pricing/",
+  "final": "https://healthchecks.io/pricing/",
+  "sha256": "b6863134d09d97fb674d20414358ff299d92e0c3a52aba8bab94583472600139",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "healthchecks-faq",
+  "url": "https://healthchecks.io/faq/",
+  "final": "https://healthchecks.io/faq/",
+  "sha256": "a1608acaa47919c1a34f9e8e86d43941b0cf521a0a38b72e070a461e4bda3e70",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "healthchecks-self",
+  "url": "https://healthchecks.io/docs/self_hosted/",
+  "final": "https://healthchecks.io/docs/self_hosted/",
+  "sha256": "0bf21f68e60784cc8316084a3063ee4afa58c28195556daaa306c4e99990ae35",
+  "at": "2026-12-23T11:44:18+00:00"
+ },
+ {
+  "name": "infisical",
+  "url": "https://infisical.com/pricing",
+  "final": "https://infisical.com/pricing",
+  "sha256": "0c7e055b1800e34df02c5f2557ab1d3983108e7d6317d1002d28f66f4302eecc",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "infisical-ee",
+  "url": "https://infisical.com/docs/self-hosting/ee",
+  "final": "https://infisical.com/docs/self-hosting/ee",
+  "sha256": "da4b17b424f2c8c3ef3459cfe51bb670c524f1f7e1db752ed6fd716a640b5c1f",
+  "at": "2026-12-23T11:44:19+00:00"
+ },
+ {
+  "name": "island-governance",
+  "url": "https://www.island.io/article/coding-agent-governance",
+  "final": "https://www.island.io/article/coding-agent-governance",
+  "sha256": "3595ea41fedb37ccd41f3418eb8fcea8a6eb9735ebc9072be7e82aa7300c8d45",
+  "at": "2026-12-23T11:40:03+00:00"
+ },
+ {
+  "name": "langfuse",
+  "url": "https://langfuse.com/pricing",
+  "final": "https://langfuse.com/pricing",
+  "sha256": "ca1e4d69afdf14d510b15d43e19ce87e37211c3ebbd4ba9aa8717e9f2ed2a931",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "langfuse-self",
+  "url": "https://langfuse.com/pricing-self-host",
+  "final": "https://langfuse.com/pricing-self-host",
+  "sha256": "e0e865b8f7c0579ebfb90480f5c0352ed1b0a23030a31bbf56e96fc824123a71",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "miniflux",
+  "url": "https://miniflux.app/hosting.html",
+  "final": "https://miniflux.app/hosting.html",
+  "sha256": "ffcc4e1e0fe892a92e6d9e1194bdaa7b4245b78d5dd1ea1445a9700e58bb081a",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "mintive-agentmon",
+  "url": "https://www.mintive.com/agent-monitor",
+  "final": "https://www.mintive.com/agent-monitor",
+  "sha256": "3412692709be482cc48585cbeb93e7488e3667dde1de256200a79716432fe2ca",
+  "at": "2026-12-23T11:43:12+00:00"
+ },
+ {
+  "name": "mintive-guard",
+  "url": "https://www.mintive.com/mint-guard",
+  "final": "https://www.mintive.com/mint-guard",
+  "sha256": "3af8ba32bb066474fbd3ab911aad23227555db8a532ed7192e3cf40d139cf759",
+  "at": "2026-12-23T11:43:12+00:00"
+ },
+ {
+  "name": "mintmcp-pricing",
+  "url": "https://www.mintmcp.com/pricing",
+  "final": "https://www.mintive.com/pricing",
+  "sha256": "949feb017471a1a49f60455c8c231d42209099f8f695b928a31861eb3c8ef2b9",
+  "at": "2026-12-23T11:40:05+00:00"
+ },
+ {
+  "name": "npm-airulez",
+  "url": "https://api.npmjs.org/downloads/point/last-month/ai-rulez",
+  "final": "https://api.npmjs.org/downloads/point/last-month/ai-rulez",
+  "sha256": "f527e0561b4084ad4f8f8e04c7769bcfdf63b7727f6df143ecc52a73b1f449dd",
+  "at": "2026-12-23T11:40:05+00:00"
+ },
+ {
+  "name": "npm-ruler",
+  "url": "https://api.npmjs.org/downloads/point/last-month/@intellectronica/ruler",
+  "final": "https://api.npmjs.org/downloads/point/last-month/@intellectronica/ruler",
+  "sha256": "6cc5e409067b277b5907c412bd2ada3ca2e0d2fffe712e379a951fa91999963f",
+  "at": "2026-12-23T11:40:05+00:00"
+ },
+ {
+  "name": "npm-rulesync",
+  "url": "https://api.npmjs.org/downloads/point/last-month/rulesync",
+  "final": "https://api.npmjs.org/downloads/point/last-month/rulesync",
+  "sha256": "209245b8237fbe71a5755c4f42c255d6abe17bfd9deb7cc239761ac8a4f27413",
+  "at": "2026-12-23T11:40:05+00:00"
+ },
+ {
+  "name": "plausible",
+  "url": "https://plausible.io/#pricing",
+  "final": "https://plausible.io/#pricing",
+  "sha256": "010e902ff7df1a71242f7d03b2d663e600190358a07a3c2f14286103280f59ff",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "plausible-ce",
+  "url": "https://plausible.io/self-hosted-web-analytics",
+  "final": "https://plausible.io/self-hosted-web-analytics",
+  "sha256": "dab492ae0c5c39747a1d808b52c42387ab3b08d5b6e5465edb5ff120aee2b620",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "posthog",
+  "url": "https://posthog.com/pricing",
+  "final": "https://posthog.com/pricing",
+  "sha256": "983c0b64c4404bc79102505daf0d00b1e6f0fbab9b13dc097658632787111062",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "posthog-self",
+  "url": "https://posthog.com/docs/self-host",
+  "final": "https://posthog.com/docs/self-host",
+  "sha256": "441c9c684c8fecb95355d150d183591a051f3d02908e7e67c7f5a11af4ecd4c4",
+  "at": "2026-12-23T11:44:19+00:00"
+ },
+ {
+  "name": "pragmatic",
+  "url": "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026",
+  "final": "https://newsletter.pragmaticengineer.com/p/ai-tooling-2026",
+  "sha256": "e4cc31dbee040fae468c8550b783c81c451c5af2642214622cda7d2380cb0cde",
+  "at": "2026-12-23T11:40:05+00:00"
+ },
+ {
+  "name": "prismor-docs",
+  "url": "https://docs.prismor.dev/",
+  "final": "https://www.prismor.dev/docs",
+  "sha256": "4cbb67da2fbf4f0119eaae00c0038a4f4a131fdbc8f626be486f2cf5a617eb33",
+  "at": "2026-12-23T11:44:20+00:00"
+ },
+ {
+  "name": "prismor-guide",
+  "url": "https://www.prismor.dev/buyers-guide/coding-agent-governance",
+  "final": "https://www.prismor.dev/buyers-guide/coding-agent-governance",
+  "sha256": "e639e2a07b8db6b8a0bf21fcac64864fe5c0aa98374c7f8087d77497f9fb157c",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "prismor-home",
+  "url": "https://www.prismor.dev/",
+  "final": "https://www.prismor.dev/",
+  "sha256": "b1a95bddfb539d8fe36db2a897f141a58b2ea892b1fdbffe850d159ce068a6d0",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "prismor-pricing",
+  "url": "https://www.prismor.dev/pricing",
+  "final": "https://www.prismor.dev/pricing",
+  "sha256": "14a9600327395c03efc28b3757911d94968cddf8df6e5b7509bb6f4c80711358",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "ruler-readme",
+  "url": "https://raw.githubusercontent.com/intellectronica/ruler/main/README.md",
+  "final": "https://raw.githubusercontent.com/intellectronica/ruler/main/README.md",
+  "sha256": "edbbacf3e72972f9e55908ae08d32de9a3084d0886e9867e9c6dde0cc39e0e92",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "rulesync-readme",
+  "url": "https://raw.githubusercontent.com/dyoshikawa/rulesync/main/README.md",
+  "final": "https://raw.githubusercontent.com/dyoshikawa/rulesync/main/README.md",
+  "sha256": "33d51450c981a2cdda3467b895df22cc6ae29c7205c919b1ea77b0ce0cfdbaa2",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "so-survey",
+  "url": "https://survey.stackoverflow.co/2026/ai",
+  "final": "https://survey.stackoverflow.co/2026/ai",
+  "sha256": "8d4c91e212ce01c0f3800153af82fed1ff7885bf1bf838186e47494643ef4b3b",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "so-survey-data",
+  "url": "https://survey.stackoverflow.co/2026/ai/data",
+  "final": "https://survey.stackoverflow.co/2026/ai/data",
+  "sha256": "8cf4e0e9372d641a078973fffbc6825842ac5c8fb1fee185e45ad28943501814",
+  "at": "2026-12-23T11:40:04+00:00"
+ },
+ {
+  "name": "supabase",
+  "url": "https://supabase.com/pricing",
+  "final": "https://supabase.com/pricing",
+  "sha256": "7d016b8e531b23beee199eeba4f7a7ec3f481e57e6f3c2b00ffcc4139c9d8b43",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "umami",
+  "url": "https://umami.is/pricing",
+  "final": "https://umami.is/pricing",
+  "sha256": "d01622204fa083526eab715c73f285f91717cb4b756b8d1381c74934f398327f",
+  "at": "2026-12-23T11:43:10+00:00"
+ },
+ {
+  "name": "umami-vs",
+  "url": "https://umami.is/docs/cloud",
+  "final": "https://docs.umami.is/docs/cloud",
+  "sha256": "ec40186be48259ce6f9b6c61d12337b81ce7cfcec0e6465dd0fe57e760c3aae5",
+  "at": "2026-12-23T11:44:19+00:00"
+ },
+ {
+  "name": "unleash",
+  "url": "https://www.getunleash.io/pricing",
+  "final": "https://www.getunleash.io/pricing",
+  "sha256": "a826e0475d240292904f26f0bd608edecca0b69fce447fd68e6013165a080c77",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "windmill",
+  "url": "https://www.windmill.dev/pricing",
+  "final": "https://www.windmill.dev/pricing",
+  "sha256": "96188d3afc31c07952a6d2caa36d1682d388b30bd0b1e1b06ecf8846cb744e0e",
+  "at": "2026-12-23T11:43:11+00:00"
+ },
+ {
+  "name": "windmill-cloud-monthly",
+  "url": "https://www.windmill.dev/pricing",
+  "final": "https://www.windmill.dev/pricing",
+  "sha256": "dae0c6aaf91b4e1a4eb4e907bd0e1ad92350c14d7393d54f559d27b4bd74fed2",
+  "at": "2026-12-23",
+  "note": "read in a browser with the page's own switch set; the hash is of the text shown"
+ }
+]

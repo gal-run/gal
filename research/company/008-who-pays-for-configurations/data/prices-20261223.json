@@ -1,0 +1,156 @@
+{
+  "read": "2026-12-23",
+  "note": "Asking prices in US dollars a month, billed monthly where the page shows it. one: the cheapest paid plan for one person. five: the cheapest plan that takes five people, for all five. same: does the version one hosts oneself have every feature of the hosted one, in the maker's own words. Written by hand from the pages; page hashes in sources.json.",
+  "dropped": {
+    "PostHog": "no plan price, usage only",
+    "Cal.com": "its open edition, Cal.diy, is a separate project that says it has no hosted version"
+  },
+  "set": [
+    {
+      "name": "Healthchecks.io",
+      "licence": "BSD-3-Clause",
+      "one": 5,
+      "five": 20,
+      "form": "flat",
+      "same": "not stated",
+      "free_hosted": true
+    },
+    {
+      "name": "Plausible",
+      "licence": "AGPL-3.0",
+      "one": 9,
+      "five": 19,
+      "form": "flat",
+      "same": "no",
+      "free_hosted": false
+    },
+    {
+      "name": "Umami",
+      "licence": "MIT",
+      "one": 20,
+      "five": 20,
+      "form": "flat",
+      "same": "no",
+      "free_hosted": true
+    },
+    {
+      "name": "Bitwarden",
+      "licence": "AGPL-3.0, with parts under its own licence",
+      "one": 1.65,
+      "five": 20,
+      "form": "per person",
+      "same": "no",
+      "free_hosted": true,
+      "billed": "yearly"
+    },
+    {
+      "name": "Infisical",
+      "licence": "MIT, with parts under its own licence",
+      "one": 23,
+      "five": 115,
+      "form": "per person",
+      "same": "no",
+      "free_hosted": true
+    },
+    {
+      "name": "Supabase",
+      "licence": "Apache-2.0",
+      "one": 25,
+      "five": 25,
+      "form": "flat",
+      "same": "not stated",
+      "free_hosted": true
+    },
+    {
+      "name": "Grafana",
+      "licence": "AGPL-3.0",
+      "one": 19,
+      "five": 35,
+      "form": "flat plus per person",
+      "same": "no",
+      "free_hosted": true
+    },
+    {
+      "name": "Unleash",
+      "licence": "AGPL-3.0",
+      "one": 75,
+      "five": 375,
+      "form": "per person",
+      "same": "no",
+      "free_hosted": false
+    },
+    {
+      "name": "Flagsmith",
+      "licence": "BSD-3-Clause",
+      "one": 45,
+      "five": 300,
+      "form": "flat",
+      "same": "not stated",
+      "free_hosted": true
+    },
+    {
+      "name": "GrowthBook",
+      "licence": "MIT, with parts under its own licence",
+      "one": 40,
+      "five": 200,
+      "form": "per person",
+      "same": "no",
+      "free_hosted": true
+    },
+    {
+      "name": "Langfuse",
+      "licence": "MIT, with parts under its own licence",
+      "one": 29,
+      "five": 29,
+      "form": "flat",
+      "same": "no",
+      "free_hosted": true
+    },
+    {
+      "name": "Windmill",
+      "licence": "AGPL-3.0, with parts under its own licence",
+      "one": 10,
+      "five": 50,
+      "form": "per person",
+      "same": "no",
+      "free_hosted": true
+    },
+    {
+      "name": "Gitea",
+      "licence": "MIT",
+      "one": 19,
+      "five": 95,
+      "form": "per person",
+      "same": "not stated",
+      "free_hosted": true
+    },
+    {
+      "name": "Ghost",
+      "licence": "MIT",
+      "one": 18,
+      "five": 239,
+      "form": "flat",
+      "same": "yes",
+      "free_hosted": false
+    },
+    {
+      "name": "Miniflux",
+      "licence": "Apache-2.0",
+      "one": 1.25,
+      "five": null,
+      "form": "no team plan",
+      "same": "yes",
+      "free_hosted": false,
+      "billed": "yearly"
+    },
+    {
+      "name": "Chatwoot",
+      "licence": "MIT, with parts under its own licence",
+      "one": 19,
+      "five": 95,
+      "form": "per person",
+      "same": "no",
+      "free_hosted": true
+    }
+  ]
+}

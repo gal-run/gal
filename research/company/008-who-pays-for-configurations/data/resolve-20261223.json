@@ -1,0 +1,13 @@
+{
+ "tool": "ai-rulez 5.20.0, linux amd64, sha256 of the archive 189d6ea52ac8c12284f770bc610364939cd26f5930a0fb7793ccd4af36a90cf2",
+ "run": "ai-rulez resolve main.py --agent NAME, in four projects of two or three files, without a network and without a home folder, 23 December 2026",
+ "observed": "study 008 of agent configuration, 15 December 2026: Codex CLI 0.177.4, Pi 1.10.0, Kimi CLI 1.52.0, Mistral Vibe 3.2.3",
+ "note": "Its documentation says that --agent lists the items that exclude an agent. It does not say that it follows each agent's own loading rules.",
+ "projects": {
+  "CLAUDE.md": {"resolve, same for all": ["CLAUDE.md"], "codex": [], "pi": ["CLAUDE.md"], "kimi": [], "vibe": []},
+  "AGENTS.md": {"resolve, same for all": ["AGENTS.md"], "codex": ["AGENTS.md"], "pi": ["AGENTS.md"], "kimi": ["AGENTS.md"], "vibe": ["AGENTS.md"]},
+  "AGENTS.md and CLAUDE.md": {"resolve, same for all": ["AGENTS.md", "CLAUDE.md"], "codex": ["AGENTS.md"], "pi": ["AGENTS.md"], "kimi": ["AGENTS.md"], "vibe": ["AGENTS.md"]},
+  "AGENTS.md and AGENTS.override.md": {"resolve, same for all": ["AGENTS.override.md"], "codex": ["AGENTS.override.md"], "pi": ["AGENTS.override.md"], "kimi": ["AGENTS.md"], "vibe": ["AGENTS.md"]}
+ },
+ "agree": [7, 16]
+}
