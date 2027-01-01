@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	Version    = "0.1.0-dev.2"
+	Version    = "0.1.0-dev.3"
 	Schema     = "gal-capacity/1"
 	workLimit  = 250000
 	widthLimit = 16384
@@ -93,14 +93,28 @@ func (b *batch) solve(room vector, work *int) (Plan, string) {
 func pack[T key](b *batch, room vector, work *int) (Plan, string) {
 	layer := []partial[T]{{}}
 	var frozen []partial[T]
-	index := map[T]int{layer[0].used: 0}
+	index := make(map[T]int)
 	for j, job := range b.jobs {
 		if len(job.choices) == 0 {
 			continue
 		}
-		// Skipping preserves all existing totals. Extend only the immutable
-		// preceding layer so a request can never supply its own predecessor.
-		frozen = append(frozen[:0], layer...)
+		// Both skipping and accepting move to the next boundary. A skip
+		// can also merge keys. Keep actual debits with the winning witness.
+		frozen, layer = layer, frozen[:0]
+		clear(index)
+		future := &b.future[j+1]
+		for i := range frozen {
+			p := &frozen[i]
+			key := clipped(p.used, &room, future, len(b.axes))
+			if slot, ok := index[key]; ok {
+				if layer[slot].count < p.count {
+					layer[slot] = *p
+				}
+				continue
+			}
+			index[key] = len(layer)
+			layer = append(layer, *p)
+		}
 		for i := range frozen {
 			prev := &frozen[i]
 		optionLoop:
@@ -117,7 +131,8 @@ func pack[T key](b *batch, room vector, work *int) (Plan, string) {
 					}
 					total[axis] += cost[axis]
 				}
-				slot, exists := index[total]
+				key := clipped(total, &room, future, len(b.axes))
+				slot, exists := index[key]
 				if exists && layer[slot].count >= prev.count+1 {
 					continue
 				}
@@ -126,7 +141,7 @@ func pack[T key](b *batch, room vector, work *int) (Plan, string) {
 						return Plan{}, limited
 					}
 					slot = len(layer)
-					index[total] = slot
+					index[key] = slot
 					layer = append(layer, partial[T]{})
 				}
 				layer[slot] = partial[T]{total, prev.count + 1, &selection{prev.last, j, k}}
@@ -186,6 +201,7 @@ func Evaluate(raw []byte, ref Reference) Reply {
 			least[i] = min(least[i], room[i])
 		}
 	}
+	b.prepare()
 	work := workLimit
 	fixed, reason := b.solve(least, &work)
 	if reason != "" {

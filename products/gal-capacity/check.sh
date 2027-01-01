@@ -4,9 +4,14 @@ cd "$(dirname "$0")"
 scratch=$(mktemp -d)
 trap 'rm -rf "$scratch"' EXIT
 export GOTOOLCHAIN=local GOPROXY=off CGO_ENABLED=0 GOWORK=off GOENV=off
-if [ "$#" -eq 1 ]; then
+test "$#" -le 2
+if [ "$#" -ge 1 ]; then
     test -s "$1"
     export CAPACITY_ORACLE="$1"
+fi
+if [ "$#" -eq 2 ]; then
+    test -s "$2"
+    export CAPACITY_GRID="$2"
 fi
 test -z "$(gofmt -l .)"
 go vet ./...
@@ -34,4 +39,7 @@ mutate input.go TestDuplicate 's/out\[k\]; exists {/out[k]; exists \&\& false {/
 mutate input.go TestInterval 's/ || rev != ref.Revision/ || (rev != ref.Revision \&\& false)/' 'wanted refusal stale_version'
 mutate authority_test.go TestReceipt 's/if a.revision != v {/if false {/' 'stale revision reused'
 mutate authority_test.go TestReceipt 's/!confirmed || a.active != token/a.active != token/' 'early credit'
-echo "All seven mutations failed at the intended assertions."
+mutate order.go TestBoundArithmetic 's/return math.MaxInt64/return x + y/' 'unsafe sum'
+mutate order.go TestBoundArithmetic 's/, future\[k\])/, max(0, future[k]-1))/' 'remaining demand understated'
+mutate order.go TestPlacementOrders 's/if len(order) < 2 {/if len(order) > 0 {/' 'expected counts 10/10/10'
+echo "All ten mutations failed at the intended assertions."

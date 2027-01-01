@@ -32,6 +32,7 @@ type batch struct {
 	axes                            []string
 	rooms                           map[string]vector
 	jobs                            []request
+	future                          []vector
 	expires, returnBy, coveredUntil int64
 }
 

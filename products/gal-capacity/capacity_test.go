@@ -185,14 +185,25 @@ func TestSearchStops(t *testing.T) {
 	refuseOnly(t, run(t, swap(t, 129)), limited)
 	m := swap(t, 100)
 	m["protected"] = object{"many": object{"a": 0, "b": 0}}
-	refuseOnly(t, run(t, m), limited)
+	result := run(t, m)
+	exact(t, result, 100, 100, 100)
+	if len(result.Fixed.Placements) != 100 || result.Fixed.Debit["a"]+result.Fixed.Debit["b"] != 100 {
+		t.Fatal("missing flexible assignments")
+	}
 	m = swap(t, 15)
 	m["capacity"] = object{"x": 32767}
 	m["protected"] = object{"width": object{"x": 0}}
 	for i := 0; i < 15; i++ {
 		m["requests"].(object)[fmt.Sprint(i)] = object{"only": object{"x": 1 << i}}
 	}
+	result = run(t, m)
+	exact(t, result, 15, 15, 15)
+	if len(result.Fixed.Placements) != 15 || result.Fixed.Debit["x"] != 32767 {
+		t.Fatal("missing power assignments")
+	}
+	m["requests"].(object)["z"] = object{"all": object{"x": 32767}}
 	refuseOnly(t, run(t, m), limited)
+	refuseOnly(t, run(t, expensive(t)), limited)
 }
 func TestAxes(t *testing.T) {
 	for _, n := range []int{1, 4, 5, 8, 9, 16, 17, 32, 33} {

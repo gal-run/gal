@@ -62,4 +62,10 @@ func TestBinary(t *testing.T) {
 	for _, s := range shapes {
 		binary(t, path, raw(t, document(t, forty(s.kind), map[string]triple{"known": s.room})))
 	}
+	sites := make([]int, 40)
+	for i := range sites {
+		sites[i] = i % 20
+	}
+	binary(t, path, raw(t, paired(t, sites, 19, 16)))
+	binary(t, path, raw(t, expensive(t)))
 }

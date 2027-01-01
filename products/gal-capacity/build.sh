@@ -9,14 +9,15 @@ export LC_ALL=C
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 version=$(awk -F '"' '/^[[:space:]]*Version[[:space:]]*=/{print $2}' capacity.go)
-test "$version" = 0.1.0-dev.2
+test "$version" = 0.1.0-dev.3
 prefix=gal-capacity-$version
 mkdir "$dest"
 for arch in amd64 arm64; do
     GOARCH=$arch go build -trimpath -buildvcs=false -o "$dest/$prefix-linux-$arch" ./cmd/gal-capacity
 done
 mkdir -p "$tmp/$prefix"
-for file in go.mod capacity.go input.go cmd/gal-capacity/main.go \
+for file in go.mod capacity.go input.go order.go cmd/gal-capacity/main.go \
+    residual_test.go \
     authority_test.go binary_test.go comparison_test.go capacity_test.go \
     examples/shared.json LICENSE LICENSE-TEXT mark.svg README.md CONTRACT.md \
     CHECKS.md RELEASE.md CHANGELOG.md check.sh build.sh
