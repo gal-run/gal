@@ -16,9 +16,15 @@ Use manual, agent-finish or pre-commit locally. For pre-push, ci, pull-request
 and scheduled, give both full commit IDs. Output is one advisory JSON record.
 See docs/eval.md for provider settings. Native checks still run separately.";
 const REVIEW: &str = "usage: gal review --base SHA --head SHA < result.json
+       gal review --last
 
 Read a saved evaluation from a trusted job and check the exact base and head.
-Print a Markdown summary. No model request, credential or write is needed.";
+Print a Markdown summary. No model request, credential or write is needed.
+
+  --last  the answer from when Cursor's agent finished, if it is still about the
+          files as they are now (gal apply --for cursor)";
+
+const FINISH: &str = "agent-finish";
 
 type Result<T> = std::result::Result<T, &'static str>;
 
@@ -285,6 +291,73 @@ pub fn run(words: Vec<String>) -> i32 {
     }
 }
 
+// One fixed order, so a hook file shows at a glance what was chosen.
+// The preview proves that the plan can be asked. It sends nothing.
+pub(crate) fn chosen(words: Vec<String>) -> Result<Vec<String>> {
+    let opts = args(words, &["--plan", "--provider", "--send"])?;
+    let (Some(plan), Some(provider), true) = (
+        opts.get("--plan"),
+        opts.get("--provider").filter(|p| ["own", "hosted"].contains(&p.as_str())),
+        opts.contains_key("--send"),
+    ) else {
+        return Err("GAL Review needs all three: --plan FILE, --provider own or hosted, and --send.");
+    };
+    // It becomes a part of a line that a shell reads.
+    if !snapshot::safe_path(plan) {
+        return Err("Use the plan's exact path in the project, without blanks or other signs.");
+    }
+    let record = assess(["--plan", plan, "--stage", FINISH].map(String::from).to_vec())?;
+    if record.answer.status == Status::Skipped && record.evidence.is_none() {
+        return Err("Add agent-finish to the stages of the plan, and commit it first.");
+    }
+    Ok(["--plan", plan, "--provider", provider, "--send"]
+        .map(String::from)
+        .to_vec())
+}
+
+/// Asks when an agent has finished and keeps the answer for `gal review --last`. Also names what was
+/// asked about, so that a caller can tell the same answer from a new one.
+pub(crate) fn finished(words: Vec<String>) -> (Status, String) {
+    let stage = ["--stage", FINISH].map(String::from);
+    let asked = assess([&words[..], &stage].concat()).and_then(|record| {
+        let about = format!("{} {} {:?}", record.plan, record.policy, record.evidence);
+        if record.answer.status != Status::Skipped {
+            let bytes = serde_json::to_string(&record).map_err(|_| "Cannot keep the answer.")?;
+            let file = last_file().ok_or("Cannot keep the answer.")?;
+            let _ = std::fs::remove_file(&file);
+            crate::follow::add_to(&file, &bytes).map_err(|_| "Cannot keep the answer.")?;
+        }
+        Ok((record.answer.status, about))
+    });
+    asked.unwrap_or_else(|why| {
+        eprintln!("gal eval: {why}");
+        (Status::Unavailable, why.into())
+    })
+}
+
+fn last_file() -> Option<PathBuf> {
+    let root = Path::new(".").canonicalize().ok()?;
+    Some(state()?.join(format!("last-{}.json", eval::digest(root.to_str()?))))
+}
+
+fn last() -> Result<String> {
+    const NONE: &str = "No saved answer is about the files as they are now.";
+    let bytes = last_file().and_then(|f| std::fs::read(f).ok()).ok_or(NONE)?;
+    let r: Record = serde_json::from_slice(&bytes).map_err(|_| NONE)?;
+    let snap = Snapshot::open(Path::new("."), Stage::AgentFinish, None, None).ok_or(NONE)?;
+    let (p, hash) = policy(&snap, &r.plan)?;
+    let work = subject(&snap, &p, &hash);
+    if r.version != 1
+        || r.stage != FINISH
+        || r.base != snap.base
+        || r.policy != hash
+        || r.evidence != work.as_ref().map(Subject::evidence)
+    {
+        return Err(NONE);
+    }
+    advisory(&r, p.stages.contains(&r.stage), || work)
+}
+
 fn render(words: Vec<String>) -> Result<String> {
     let opts = args(words, &["--base", "--head"])?;
     let base = opts.get("--base").ok_or("Supply --base.")?;
@@ -314,9 +387,19 @@ fn render(words: Vec<String>) -> Result<String> {
     if r.policy != hash || r.paths != p.paths || r.owner != p.owner || r.rule != p.rule {
         return Err("Record does not match the trusted plan.");
     }
+    advisory(&r, p.stages.contains(&r.stage), || {
+        subject(&snap, &p, &hash)
+    })
+}
+
+fn advisory(
+    r: &Record,
+    enabled: bool,
+    evidence: impl FnOnce() -> Option<Subject>,
+) -> Result<String> {
     let mut output = format!(
         "### GAL Review · advisory\n\n    {} ({})\n    {} -> {}\n",
-        r.rule, r.owner, base, head
+        r.rule, r.owner, r.base, r.head
     );
     let answer = &r.answer;
     let s = match answer.status {
@@ -325,8 +408,8 @@ fn render(words: Vec<String>) -> Result<String> {
         Status::Unavailable => "Provider unavailable. No assessment.",
         Status::Insufficient => "Insufficient evidence. Ask the owner for context.",
         Status::Clear | Status::Finding => {
-            let work = subject(&snap, &p, &hash).ok_or("Required evidence is unavailable.")?;
-            if !p.stages.contains(&r.stage)
+            let work = evidence().ok_or("Required evidence is unavailable.")?;
+            if !enabled
                 || r.evidence != Some(work.evidence())
                 || !answer.valid(&work.files)
                 || r.provider.is_none()
@@ -364,7 +447,12 @@ pub fn review(words: Vec<String>) -> i32 {
         println!("{REVIEW}");
         return 0;
     }
-    match render(words) {
+    let read = if words == ["--last"] {
+        last()
+    } else {
+        render(words)
+    };
+    match read {
         Ok(md) => {
             print!("{md}");
             0

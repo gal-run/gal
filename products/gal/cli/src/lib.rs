@@ -19,6 +19,7 @@ pub mod ask;
 pub mod check;
 pub mod company;
 pub mod compose;
+mod cursor;
 pub mod evaluation;
 pub mod export;
 pub mod find;

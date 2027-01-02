@@ -51,7 +51,7 @@ const MOST: usize = 9_000;
 /// Gemini CLI waits for two minutes, as `gal apply` told it.
 const LATE: Duration = Duration::from_secs(100);
 /// At the end a program of the project may run the tests, so there is more time. But no agent refuses the end by itself when gal is late.
-const LATE_AT_THE_END: Duration = Duration::from_secs(WAITS - 60);
+pub(crate) const LATE_AT_THE_END: Duration = Duration::from_secs(WAITS - 60);
 /// How each refusal at the end begins.
 pub const NOT_YET: &str = "This can't be handed over yet";
 /// So many files are named for one rule, and so much of what a program said.
@@ -66,6 +66,9 @@ Is the sentence true of the work? Say that it isn't only if you can name the pla
 If it isn't true, say in one or two sentences where, and what to do instead.";
 
 pub fn run(args: Vec<String>) -> i32 {
+    if args.first().is_some_and(|a| a == "cursor") {
+        return crate::cursor::run(args[1..].to_vec());
+    }
     let mut given = String::new();
     // The second word says whose rules it is about.
     let company = args.get(1).is_some_and(|a| a == "company");

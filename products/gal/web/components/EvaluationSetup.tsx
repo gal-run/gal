@@ -10,7 +10,7 @@ const rules = [
 ]
 const stages = [
   ['manual', 'On demand', 'Run in the project root to compare saved files with HEAD.'],
-  ['agent-finish', 'When an agent finishes', 'Run in a trusted completion hook after files are saved.'],
+  ['agent-finish', 'When an agent finishes', 'Run in a trusted completion hook after files are saved. In Cursor, gal apply --for cursor sets one up.'],
   ['pre-commit', 'Before a commit', 'Run in a pre-commit hook to check the staged files.'],
   ['pre-push', 'Before a push', 'Use the remote and local commit IDs for each branch being updated.'],
   ['ci', 'In CI', 'Use a trusted base and the exact commit built by CI.'],
