@@ -4,6 +4,15 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ## Unreleased
 
+### Added
+
+- **Cursor** can have its finished work checked. [`gal apply --for cursor`](docs/apply.md#cursor) adds one line to `.cursor/hooks.json`, and every other byte stays. When the agent has finished, `gal` compares the work with your rules and tells the agent once what is wrong. With a plan and a service that you choose, GAL Review looks at it too. It follows Cursor's documentation, and nobody has tried it in Cursor itself yet.
+- `gal review --last` shows the answer from when Cursor's agent finished, without a model call. It shows nothing once the files are others.
+
+### Changed
+
+- Before an agent changes `.cursor/hooks.json`, a person is asked, as with the settings of the other agents. `gal check` asks about a change of it too.
+
 ## [0.12.0](https://github.com/gal-run/gal/releases/tag/v0.12.0) - 2027-01-01
 
 ### Added

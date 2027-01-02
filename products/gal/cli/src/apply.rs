@@ -6,6 +6,7 @@
 
 use crate::raptor;
 use crate::agent::{ANTIGRAVITY_SERVERS, Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
+use crate::cursor;
 use crate::follow::{is_a_name, real, PROGRAMS};
 use crate::form::{self, names_a_program, place, Decision, Item, FINISH, PROMPT};
 use crate::managed;
@@ -25,12 +26,15 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use toml_edit::{DocumentMut, Item as Toml};
 
-const USAGE: &str = "usage: gal apply [FOLDER] [--for AGENT] [--dry-run] [--import | --remove]
+pub(crate) const USAGE: &str = "usage: gal apply [FOLDER] [--for AGENT] [--dry-run] [--import | --remove]
+       gal apply [FOLDER] --for cursor [--plan FILE --provider own|hosted --send]
 
 Gives Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode what
 .agents/rules.gal says, each in its own files. Run it again after every change. What you wrote in those files yourself stays.
 
   --for AGENT   claude, codex, gemini, agy or opencode. Default: those set up here or installed
+  --for cursor  look at the work when Cursor's agent has finished, and tell it once what is
+                wrong. With a plan, GAL Review looks at it too, and asks the service you choose
   --dry-run     show what would arrive and which files would change, and write nothing
   --import      start the file with what .claude/settings.json refuses or asks about already
   --remove      take everything out again that gal wrote here. .agents/rules.gal stays";
@@ -49,11 +53,12 @@ const LINK: &str = ".claude/skills";
 /// Without this, Codex tells its model the names of the skills and not what they are for (question 024).
 const DESCRIPTIONS: &str = "features.omit_skill_descriptions";
 /// The agent may change its own controls only when a person says yes. That it can't do so by itself is what question 019 asks for.
-pub const OWN: [&str; 22] = [
+pub const OWN: [&str; 23] = [
     form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".claude/settings.local.json", ".codex/**", ".gemini/**", ".opencode/**", ANTIGRAVITY_SERVERS, ANTIGRAVITY_TEXT,
     // Antigravity CLI starts programs from these, and each of them can switch ours off (seen with 1.6.4). A `*` here would also cover folders below.
     ".agents/hooks.json", ".agents/plugins.json", ".agents/plugins/**", ".agent/hooks.json", ".agent/plugins.json", ".agent/plugins/**",
     "_agents/hooks.json", "_agents/plugins.json", "_agents/plugins/**", "_agent/hooks.json", "_agent/plugins.json", "_agent/plugins/**",
+    cursor::FILE,
 ];
 
 /// How an item reaches an agent.
@@ -374,7 +379,7 @@ pub struct Plan {
 }
 
 #[derive(Debug, PartialEq)]
-enum Change {
+pub(crate) enum Change {
     Write(&'static str, String),
     /// A file of our own, with its new text.
     Ours(String, String),
@@ -393,7 +398,7 @@ impl Change {
     }
 }
 
-fn text_of(root: &Path, path: &str) -> Result<Option<String>, String> {
+pub(crate) fn text_of(root: &Path, path: &str) -> Result<Option<String>, String> {
     match fs::read_to_string(root.join(path)) {
         Ok(text) => Ok(Some(text)),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
@@ -962,6 +967,9 @@ fn agents(files: &[Walked], asked: &[Agent], record: &Record) -> Vec<Agent> {
 }
 
 pub fn run(args: Vec<String>) -> i32 {
+    if args.windows(2).any(|two| two == ["--for", "cursor"]) {
+        return cursor::apply(args);
+    }
     let (mut folder, mut asked, mut dry, mut import, mut remove) = (None, Vec::new(), false, false, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
@@ -976,7 +984,7 @@ pub fn run(args: Vec<String>) -> i32 {
             "--for" => match args.next().as_deref().and_then(Agent::read) {
                 Some(agent) => asked.push(agent),
                 None => {
-                    eprintln!("gal apply: --for needs claude, codex, gemini, agy or opencode");
+                    eprintln!("gal apply: --for needs claude, codex, gemini, agy, opencode or cursor");
                     return 2;
                 }
             },
@@ -1034,7 +1042,9 @@ fn apply(folder: &Path, asked: &[Agent], dry: bool, remove: bool) -> Result<Stri
     } else {
         agents(&files, asked, &record).into_iter().map(|a| Plan::new(&root, &items, a, &record)).collect::<Result<Vec<_>, _>>()?
     };
-    let changed: Vec<&Change> = plans.iter().flat_map(|p| &p.changes).collect();
+    // Cursor gets its hook only when somebody asks for it, but it goes with everything else.
+    let hook = if remove { cursor::change(&root, None)? } else { None };
+    let changed: Vec<&Change> = plans.iter().flat_map(|p| &p.changes).chain(&hook).collect();
     if !dry {
         let new = Record::new(&text, plans.iter().map(|p| (p.agent.id().to_string(), p.wrote.clone())).collect());
         // Everything is checked before the first file is written.
@@ -1206,7 +1216,7 @@ fn take_over(folder: &Path, dry: bool) -> Result<String, String> {
 }
 
 /// Where a file really lies. A link that leads out of the project isn't followed.
-fn inside(root: &Path, path: &str) -> Result<PathBuf, String> {
+pub(crate) fn inside(root: &Path, path: &str) -> Result<PathBuf, String> {
     let link = path == LINK;
     let found = if link { real(&root.join(".claude")).join("skills") } else { real(&root.join(path)) };
     if found.starts_with(root) { Ok(found) } else { Err(format!("{path} is a link that leads out of the project")) }
@@ -1229,7 +1239,7 @@ pub(crate) fn write_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     done
 }
 
-fn carry_out(change: &Change, path: &Path) -> std::io::Result<()> {
+pub(crate) fn carry_out(change: &Change, path: &Path) -> std::io::Result<()> {
     match change {
         Change::Write(_, text) | Change::Ours(_, text) => write(path, text),
         Change::Remove(_) => {

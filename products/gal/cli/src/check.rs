@@ -7,7 +7,7 @@ use crate::follow::{self, real, Checked};
 use crate::form::{self, Item};
 use crate::table::{clean, colour, paint};
 use crate::{finish, managed, scan};
-use std::collections::{BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::path::{Component, Path, PathBuf};
 
 const USAGE: &str = "usage: gal check [FOLDER] [--since STATE] [--reviewed]
@@ -47,8 +47,9 @@ pub fn run(args: Vec<String>) -> i32 {
     }
     let here = std::env::current_dir().unwrap_or_default();
     let root = real(&folder.map_or(here.clone(), |f| here.join(f)));
-    match check(&root, &since) {
-        Ok((files, found)) => {
+    let found = changed(&root, &since).and_then(|change| Ok((judged(&root, &change)?.ok_or(format!("there is no {} here", form::FILE))?, change.files.len())));
+    match found {
+        Ok((found, files)) => {
             print!("{}", show(&scan::project(&root), files, &found, reviewed, colour()));
             match (&found.against[..], &found.asks[..], &found.unknown[..]) {
                 ([], [], []) => 0,
@@ -65,11 +66,23 @@ pub fn run(args: Vec<String>) -> i32 {
     }
 }
 
-fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
+/// What is different here from a state of git, by file and with what it held before. The work began at `base`, and others may have gone on to `tip` since.
+pub(crate) struct Change {
+    tip: String,
+    base: String,
+    pub files: BTreeMap<String, Option<finish::Kept>>,
+}
+
+pub(crate) fn changed(root: &Path, since: &str) -> Result<Change, String> {
     let missing = || format!("git doesn't know {since} here, or not where your work began. In a pipeline, get the project with its history first");
     let tip = finish::state(root, since).ok_or_else(missing)?;
     let base = finish::apart(root, &tip).ok_or_else(missing)?;
-    let changed = finish::changed(root, &base, &|_| true).ok_or("git can't say what was changed")?;
+    let files = finish::changed(root, &base, &|_| true).ok_or("git can't say what was changed")?;
+    Ok(Change { tip, base, files })
+}
+
+/// What the rules say about it. None if the project has none.
+pub(crate) fn judged(root: &Path, Change { tip, base, files: changed }: &Change) -> Result<Option<Checked>, String> {
     // A change doesn't decide by which rules it is checked. Those from before it count too, and those that came into the other state since, and the strictest wins.
     let mut items: Vec<Item> = Vec::new();
     let now = match std::fs::read_to_string(root.join(form::FILE)) {
@@ -77,9 +90,9 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
         Err(e) => return Err(format!("{}: {}", form::FILE, e.kind())),
     };
-    let all = [finish::held(root, &base, form::FILE)?, finish::held(root, &tip, form::FILE)?, now];
+    let all = [finish::held(root, base, form::FILE)?, finish::held(root, tip, form::FILE)?, now];
     if all.iter().all(Option::is_none) {
-        return Err(format!("there is no {} here", form::FILE));
+        return Ok(None);
     }
     for text in all.into_iter().flatten() {
         for item in form::in_force(form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?) {
@@ -95,10 +108,10 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
     // A pattern takes no `/` at its end, so what lies in a folder has its own.
     let on_the_way: Vec<String> = on_the_way.map(form::exactly).flat_map(|name| [format!("{name}/*"), name]).collect();
     own.extend(on_the_way);
-    let own = follow::of_a_change(root, apply::guards(own).collect(), &changed)?;
-    let mut found = follow::of_a_change(root, items, &changed)?;
+    let own = follow::of_a_change(root, apply::guards(own).collect(), changed)?;
+    let mut found = follow::of_a_change(root, items, changed)?;
     found.asks.extend(own.asks);
-    Ok((changed.len(), found))
+    Ok(Some(found))
 }
 
 /// The names under which git can report a change of what decides what holds: the rules, the programs, the settings of the agents and the hooks files that a list of

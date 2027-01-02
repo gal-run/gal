@@ -8,6 +8,7 @@
 use crate::raptor;
 use crate::agent;
 use crate::apply;
+use crate::cursor;
 use crate::form;
 use crate::gone::Gone;
 use crate::loading::loading_view;
@@ -650,6 +651,7 @@ fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fi
         Some(plan) if plan.is_done() => plan.cell(),
         Some(_) => cell(Answer::No, "gal apply wasn't run since the last change".to_string()),
         None if agent::Agent::ALL.iter().any(|a| a.id() == agent.id) => cell(Answer::No, "the file can't be read".to_string()),
+        None if agent.id == "grok-build" && cursor::is_set_up(root) => cell(Answer::Partly, "only the finished work is checked".to_string()),
         None => cell(Answer::No, "gal can't write it for this agent yet".to_string()),
     };
     Some(Row { name: form::FILE.into(), files: 1, agents: all.iter().map(|a| (a.id.clone(), answer(a))).collect() })

@@ -8,9 +8,10 @@ gal apply --dry-run       only show what would arrive and what would change
 gal apply --import        start the file with the rules that Claude Code already has
 gal apply --for codex     for one agent: claude, codex, gemini, agy or opencode
 gal apply --remove        take it all out again
+gal apply --for cursor    have Cursor's finished work checked
 ```
 
-Without `--for`, it writes for the agents that are set up in the project or installed on your computer.
+Without `--for`, it writes for the agents that are set up in the project or installed on your computer. [Cursor](#cursor) gets something only when you ask for it.
 
 Run it again after a change. `gal scan` tells you when you forgot.
 
@@ -89,6 +90,40 @@ So `gal apply` also lets Claude Code and Codex ask `gal` before each command. It
 - **A check at the end holds ten times in one request of Antigravity CLI.** After the tenth refusal it ends anyway, and no setting changes that.
 - **A control whose program isn't there** refuses until the program is there.
 
+## Cursor
+
+Cursor, which its maker calls Grok Build now, can start a program when its agent has finished. `gal apply --for cursor` makes that program `gal`.
+
+```
+gal apply --for cursor                 check the finished work against .agents/rules.gal
+gal apply --for cursor --dry-run       only show what would be added
+gal apply --for cursor --remove        take it out again
+```
+
+Each time the agent has finished, `gal` does what [`gal check`](check.md) does: it compares what you haven't committed yet with your rules. When all is well, you notice nothing. Else Cursor sends its agent one more message, such as this one:
+
+> gal: the work is against a rule of this project. Run `gal check` to see which one. Put right what you changed yourself, run it again, and tell me what is left.
+
+**With GAL Review**, a model looks at the work too. Write [a plan](eval.md) with `agent-finish` among its `stages`, commit it, and choose who is asked:
+
+```
+gal apply --for cursor --plan .agents/evals/setup.toml --provider own --send
+```
+
+Each time one of the plan's files has changed when the agent finishes, the service that you chose gets these files, before and after, and that can cost money. If it finds something, the agent hears that there is a finding, and reads it with `gal review --last`. That command asks nobody. Once the files, the plan or your last commit are others, it shows nothing and returns 2.
+
+- **Your own hooks stay.** `gal` puts one line into `.cursor/hooks.json`, in front of yours, and leaves every other byte where it is. `--remove` brings the file back as it was. A file that `gal` can't read stays untouched, and you hear why. It never goes to `~/.cursor`, where your hooks for all projects are.
+- **Cursor sends one message at the end, and no more.** If a hook of your own in the same file has one too, yours is sent, and `gal`'s isn't.
+- **You hear it once.** One message of yours is followed by one of `gal` at most, and the same about the same files is said once. Each costs you a turn of the model.
+- **Only fixed sentences are sent.** Cursor takes them for your words. So what a rule, a file or a model says never stands in one.
+- **Commit `.cursor/hooks.json`.** Your team then has it too. Who doesn't have `gal` notices nothing: Cursor goes on without it.
+
+This is less than the other agents get. `gal` sees the work only when it is done, so it stops no command and no change on the way. It looks at all that isn't committed, also at what you changed yourself, and not at what the agent has committed. So let [`gal check`](check.md#in-a-pipeline) look again where your work is merged. In Cursor, the **Hooks** tab under **Customize** shows whether it ran.
+
+It follows Cursor's [documentation](https://docs.grok.com/build/agents-window/hooks) of 9 December 2026, and we haven't tried it in Cursor itself yet. It is for the editor: Cursor's terminal program reads other files.
+
 ## What it keeps
 
 For rules that look back, such as `after`, `gal` keeps a list for each session in `~/.local/state/gal/history`, [in the same format](format.md#what-happened): names of files and commands, readable only for you. It is deleted after 30 days without a change, and nothing is sent anywhere.
+
+For Cursor, `gal` keeps one small file for each project in `~/.local/state/gal/cursor`, so that it doesn't say the same twice. It holds fingerprints of what was said, and no name of a file. GAL Review's last answer lies with [its other answers](eval.md#reuse-and-repeat).
