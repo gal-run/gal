@@ -2,7 +2,7 @@
 
 Draft 0.6.0 · 2 January 2027 · Multi-Agent Systems Research
 
-Use the included directory structure. From the root of the extracted archive the research is under research/multi-agent-systems. The other research directory contains the shared GAL template. The mark comes from logo/logo.svg.
+From the root of public GAL the research is under research/multi-agent-systems. The shared template is in research/agent-configuration/papers. The mark comes from logo/logo.svg.
 
 ## Calculations
 
@@ -34,4 +34,4 @@ python3 -IB typeset.py > "$work/one-conversation.tex"
 (cd "$work" && SOURCE_DATE_EPOCH=1798848000 tectonic -X compile --untrusted --only-cached one-conversation.tex)
 ~~~
 
-PANDOC can specify an absolute path to the existing executable. The cached TeX bundle reports a text decoding warning in a comment of lineno.sty. Inspect the output for missing characters and check all rendered pages. The source archive contains the local draft. It carries no author approval, publication or release.
+PANDOC can specify an absolute path to the existing executable. The cached TeX bundle reports a text decoding warning in a comment of lineno.sty. Inspect the output for missing characters and check all rendered pages. This is a draft for author review. We know of no review by others.
