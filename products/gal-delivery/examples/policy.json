@@ -1,0 +1,14 @@
+{
+  "schema": "gal-delivery/1",
+  "project": "orchard",
+  "owner": "maintainers",
+  "revision": 3,
+  "actions": {
+    "merge": "auto",
+    "build": "auto",
+    "release": "review",
+    "promote": "review",
+    "rollback": "review",
+    "retire": "off"
+  }
+}

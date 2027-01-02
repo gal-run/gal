@@ -1,0 +1,18 @@
+{
+  "schema": "gal-delivery/1",
+  "project": "orchard",
+  "target": "main",
+  "change": "pr-42",
+  "generation": 7,
+  "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "head": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "tree": "cccccccccccccccccccccccccccccccccccccccc",
+  "evidence": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "phase": "merge",
+  "scope": "ordinary",
+  "health": "pending",
+  "receipt": "absent",
+  "open": true,
+  "checked": true,
+  "capacity": true
+}
