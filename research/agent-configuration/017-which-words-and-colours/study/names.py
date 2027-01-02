@@ -22,8 +22,8 @@ def slips(a, b):
     return d[len(a), len(b)]
 
 def other_meanings():
-    """Places in the documentation where a name of ours stands as part of another thing's name."""
-    other = re.compile(r"\b(?:lock ?files?|locksmith|file locks?|scan(?:ner|ning) (?:tool|engine)|virus scan|send ?mail|try/catch|(?:Cargo|package|yarn|uv|poetry)[.-]lock)\b", re.I)
+    """Places in the documentation where a name of ours stands as part of another thing's name. `lock` and `try` aren't names of ours any more (AMENDMENT-1.md)."""
+    other = re.compile(r"\b(?:scan(?:ner|ning) (?:tool|engine)|virus scan|send ?mail)\b", re.I)
     return [(f.name, m.group(0)) for f in [*sorted((GAL / "docs").glob("*.md")), GAL / "README.md"] for m in other.finditer(f.read_text())]
 
 if __name__ == "__main__":
