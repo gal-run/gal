@@ -55,9 +55,12 @@ for one in "${running[@]}"; do wait "$one"; done
 rm "$out/THIRD-PARTY.txt"
 
 cd "$out"
+# install.sh also keeps the version that is public now, and takes it until the files of the new one are.
+was=$(sed -n 's/^version=//p' "$here/install.sh")
+[ "$was" = "$version" ] || sed -i -e "s/^before=.*/before=$was/" -e 's/ sum=\([0-9a-f]*\) older=[0-9a-f]*/ sum=\1 older=\1/' "$here/install.sh"
 sed -i "s/^version=.*/version=$version/" "$here/install.sh"
 for system in "${systems[@]%%:*}"; do
   sum=$(sha256sum "gal-$system.tar.gz" | cut -d' ' -f1)
-  sed -i "s/^\( *$system) sum=\).*/\1$sum ;;/" "$here/install.sh"
+  sed -i "s/^\( *$system) sum=\)[0-9a-f]*/\1$sum/" "$here/install.sh"
 done
 sha256sum gal-*.tar.gz
