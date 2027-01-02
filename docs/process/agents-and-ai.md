@@ -31,7 +31,10 @@ certifies; an agent never signs off) and adds what GAL's own heavy use of agents
 
 ## What the maintainers do about it
 
-- An agent's checks and summaries are an aid to review, never a replacement. A person reads what is applied.
+- An agent's checks and summaries are an aid to review, never a replacement. A person reads every patch from outside before it is applied.
+- The maintainers' own ordinary changes join `main` once their tests pass, and no person reads each one first. Agents write most of them. A
+  program with fixed rules puts them there, never an agent. Money, security, keys, releases, dependencies and the project's own rules wait
+  for a maintainer.
 - Every agent message is kept in the archive, so what an agent said can be read and questioned.
 - An attempt to steer an agent with text in a patch or a message (prompt injection) is reported to the maintainers and may end the
   sender's access to the list.
