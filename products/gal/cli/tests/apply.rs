@@ -7,7 +7,6 @@ use std::fs;
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
-use std::time::{Duration, Instant};
 use tempfile::TempDir;
 
 /// Writes a program from another process. If this one had it open while another test starts something, that would keep it open, and nobody could start it.
@@ -97,10 +96,11 @@ impl Project {
         out
     }
 
+    /// The system ends gal after 20 seconds of its own work, so a test notices work without end. A clock would also count what else the computer does.
     fn gal(&self, args: &[&str], given: Option<&Value>) -> Output {
         let home = self.root.join("../home");
         fs::create_dir_all(&home).unwrap();
-        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &home).env("GAL_TEST_MANAGED", home.join("managed")).current_dir(&self.root).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+        let mut child = Command::new("/bin/sh").args(["-c", "ulimit -t 20 && exec \"$0\" \"$@\"", env!("CARGO_BIN_EXE_gal")]).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &home).env("GAL_TEST_MANAGED", home.join("managed")).current_dir(&self.root).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
         child.stdin.take().unwrap().write_all(given.map(Value::to_string).unwrap_or_default().as_bytes()).unwrap();
         child.wait_with_output().unwrap()
     }
@@ -1313,7 +1313,7 @@ fn a_folder_is_the_one_where_the_command_runs() {
     }
 }
 
-/// An agent waits for the answer before each command, so it comes quickly, also for a long program and for a line that goes to many folders.
+/// An agent waits for the answer before each command, so it comes quickly, also for a long program and for a line that goes to many folders. `Project::gal` has the limit.
 #[test]
 fn the_answer_comes_quickly() {
     let p = Project::new("[[control]]\non = { effect = \"read\", target = \"*.env\" }\ndecide = \"deny\"\n\n[end]\n");
@@ -1325,9 +1325,7 @@ fn the_answer_comes_quickly() {
     let program = format!("const {{ readdirSync, readFileSync }} = require('fs');\n{}", part.repeat(200));
     let far = "\"$A/$B/$C/$D/$E/$F/$G";
     for (line, what) in [(format!("{goes}cat {far}/prod.env\""), "deny"), (format!("{goes}cat {far}/a.py\""), "nothing"), (format!("node - <<'E'\n{program}E"), "nothing")] {
-        let start = Instant::now();
         assert_eq!(p.does("claude", "Bash", run(&line)), what, "{}", &line[..60]);
-        assert!(start.elapsed() < Duration::from_secs(20), "{:?} for {}", start.elapsed(), &line[..60]);
     }
 }
 

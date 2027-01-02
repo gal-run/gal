@@ -51,9 +51,9 @@ fn put(root: &Path, rel: &str, content: &str) {
     fs::write(abs, content).unwrap();
 }
 
-/// Runs `gal` in a folder, with only these programs on the computer.
+/// Runs `gal` in a folder, with only these programs on the computer. The system ends it after 20 seconds of its own work, so a test notices work without end.
 fn gal(root: &Path, programs: &Path, args: &[&str]) -> Output {
-    Command::new(BIN).env_clear().env("PATH", programs).env("HOME", programs).current_dir(root).stdin(Stdio::null()).args(args).output().unwrap()
+    Command::new("/bin/sh").args(["-c", "ulimit -t 20 && exec \"$0\" \"$@\"", BIN]).args(args).env_clear().env("PATH", programs).env("HOME", programs).current_dir(root).stdin(Stdio::null()).output().unwrap()
 }
 
 fn out(o: &Output) -> String {
@@ -474,8 +474,7 @@ fn files_that_pull_each_other_in_are_read_once() {
     let dir = tree(&files);
     let none = programs(&[]);
     let scan = || out(&gal(dir.path(), none.path(), &["scan", "--for", "claude"]));
-    let start = std::time::Instant::now();
-    assert!(scan().contains("Claude Code doesn't read AGENTS.md.") && start.elapsed().as_secs() < 5, "{:?} {}", start.elapsed(), scan());
+    assert!(scan().contains("Claude Code doesn't read AGENTS.md."), "{}", scan());
     // One line in one of them brings the text after all.
     put(dir.path(), "docs/39.md", "@../AGENTS.md\n");
     assert!(scan().contains("Nothing to fix."), "{}", scan());
