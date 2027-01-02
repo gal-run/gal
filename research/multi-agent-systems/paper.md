@@ -310,9 +310,11 @@ Now let the door look only every two seconds. Three of the five were lost after 
 
 We had the door when the agents went to work for the third time. The machine, too, had meanwhile been told to wait much longer. It stayed for forty-five minutes, until the time we had set for it. Of the pieces begun on it 225 were answered. But it was the longer patience that kept it. Twice in the first ninety seconds it had no question at all, once for 3.6 seconds and once for 1.7. By the rule of the second run it would have been given back again.[^quiet]
 
-The first time twelve agents stood at the door. The door was a program on the same server as the agents. As a rule it looked five times a second. Now the others had commands to run, and it looked almost a second after the machine had fallen silent. The first question that it let in then needed almost three seconds to reach the machine. The second time nobody stood at the door any more. All forty-four were in, and each was at work on an answer. About that case the rule says nothing.
+The first time twelve agents stood at the door. The door was a program on the same server as the agents. As a rule it looked five times a second. Now the others had commands to run, and it looked almost a second after the machine had fallen silent. The first question that it let in needed almost three seconds more to reach the machine. We do not know why. A door that had looked in time would probably have come too late as well. Our proof counts a question from the moment it leaves the agent, and the machine counts it when it arrives.
 
-*A door must not have to wait in the crowd it admits.*
+The second time nobody stood at the door any more. All forty-four were in, and each was at work on an answer. About that case the rule says nothing.
+
+*A question on its way does not yet keep the machine.*
 
 In § 16 we asked where a change can be held until we know enough about it. The point that prevents a loss must also be able to act at the moment the loss threatens.
 
@@ -396,7 +398,7 @@ For the person another record is needed. Mark each question with the decision th
 
 Give both teams the same checks, replies, priorities and limits. Let the lead assign work in one and let workers take it in the other. A lost refusal or an excess charge refutes the claim that both kept the agreement. A delay in taking a ready check measures a cost our calculation neglects.[^future]
 
-Give the door, and the programs that carry the questions, processors of their own. If the machine still falls silent while somebody stands at the door, we gave the wrong reason in § 20. Double the processors of the server while the agents are in step. The share of § 21 must then rise from $s/(s+c/k)$ to $s/(s+c/2k)$. If it stays where it was, the machine was not waiting for the server. Draw twenty answers at random and let a person read them before anybody counts answers again.
+Give the door a processor of its own and bring every question to the machine at once. If the machine still falls silent while somebody stands at the door, we gave the wrong reason in § 20. Double the processors of the server while the agents are in step. The share of § 21 must then rise from $s/(s+c/k)$ to $s/(s+c/2k)$. If it stays where it was, the machine was not waiting for the server. Draw twenty answers at random and let a person read them before anybody counts answers again.
 
 Return to the person who answered “Linux.” To claim we saved the developer a question, we must show which question an earlier answer settled. To claim we saved the team a round, we must show which check would otherwise have delayed the finish. To claim that an answer was cheap, we must first show that it was right.
 

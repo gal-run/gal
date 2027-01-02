@@ -64,7 +64,7 @@ Paths beginning with research refer to the GAL source tree at a8168b586297e86988
 | MAS002 | Included | 2–7, 21–24 | [002-one-conversation/README.md](002-one-conversation/README.md) | `4a58ce4c8eda0b991f5a227141f9fda7a19f883ff6825abaf7b76a92c47cb594` |
 | MAS003 | Included | 9, 25 | [003-questions-after-refusal/README.md](003-questions-after-refusal/README.md) | `84e6eea953f7534c28493cca9686e8f3c4a3e947a3af69404488999ba755cdf7` |
 | MAS004 | Included | 4–5, 10–11, 26–35 | [004-one-decision-many-workers/README.md](004-one-decision-many-workers/README.md) | `ab763ec10df2f8ee3c2ac77b19d9962b577c3e498b7cf5b65ddcae93b03fb120` |
-| MAS005 | Included | 13–18, 29–33 | [005-many-agents-one-gpu/README.md](005-many-agents-one-gpu/README.md) | `7d1e0bca9c39fa3108738e55db99edab415817a55410858e4a8d403b04dd5bd8` |
+| MAS005 | Included | 13–18, 29–33 | [005-many-agents-one-gpu/README.md](005-many-agents-one-gpu/README.md) | `f54239fb6ec4e193931af7bdc2269403ede7dc04e908ef5430f86dfcb1780182` |
 | Decision | Included | 12, 51 | [decision/README.md](decision/README.md) | `921b1b127617cbc4368bcfdae52ef76c945081ecd43dec57455dcf570a47c225` |
 
 ## Extending the paper

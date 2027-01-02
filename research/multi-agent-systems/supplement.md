@@ -171,7 +171,7 @@ Before the third run began we wrote down five expectations. A sixth was added du
 
 **What the lower curve shows.** The door let the agents in over 73 seconds. The last of them had its first answer after 79 seconds. From then until the 220th second the number of questions under way went up and down between none and forty-four. A question took the machine 0.31 seconds in this time, and in the whole run it cost the server 3.58 seconds of a processor. A team in step could so have kept the machine busy for 58 per cent of the time. It was busy for 66. From the fifth to the 36th minute the waves were flatter and the machine was 86 per cent full. We have not found out why the waves lasted so long, or why they became flatter.
 
-**The machine sees a question later.** From the 90th second on we also have the machine’s own count of its questions, once a second. It held 20.3 on average where our record holds 25.9. So a question was on its way for some 2.5 seconds before the machine had it. At the first silence the door looked some 0.8 seconds after the last answer, and some 2.8 seconds more went by until the first new question arrived. Even a door that had looked in time could not have brought it there at once. The made-up runs leave this way out.
+**The machine sees a question later.** From the 90th second on we also have the machine’s own count of its questions, once a second. It held 20.3 on average where our record holds 25.9. So a question was on its way for some 2.5 seconds before the machine had it. We do not know where that time went. At the first silence the door looked some 0.8 seconds after the last answer, and some 2.8 seconds more went by until the first new question arrived. So the way was the larger part of that silence, and the door’s delay the smaller. The made-up runs leave the way out, and so does the proof. Both count a question from the moment it leaves the agent.
 
 **Table 7.** Made-up runs with 100 pieces each, fifty for each entry. Lost means that the machine was given back, after one second without a question, while there were pieces that nobody had begun. The silence is the longest on a machine that waits for ever, the median of the fifty runs. The slow door looks every two seconds.
 
@@ -185,7 +185,7 @@ These runs contain nothing but what our explanation needs. They show that it suf
 
 # What went wrong, and where it lay
 
-**In what the agents shared.** The joint beginning cost us the machine of the second run. The door of the third ran on the server it was meant to relieve, and so did the programs that carry the questions. Most of what a question costs that server are our own checks of what an agent may do. In a rehearsal they took nine tenths of 3.35 seconds.
+**In what the agents shared.** The joint beginning cost us the machine of the second run. The door of the third ran on the server it was meant to relieve, and its questions took seconds to reach the machine. Most of what a question costs that server are our own checks of what an agent may do. In a rehearsal they took nine tenths of 3.35 seconds.
 
 **In what each agent was given.** The limit on the length of an answer also counted the agent’s thinking. Seven pieces of the first run came back without an answer for that reason, and seven more had used up their allowance for reading. Long changes were cut before the agent saw them, so that twelve of 134 answers rested on a part. A rule about file names hid files that 65 of 330 pieces needed. We found that before the large part of the second run.
 

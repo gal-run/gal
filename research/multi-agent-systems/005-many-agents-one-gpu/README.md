@@ -61,6 +61,8 @@ check the method here and cannot check our numbers.
 - The proved door is simpler than the one of the third run. That one also kept the last agents back
   and let in whoever had waited two minutes. The proof speaks of the moment after a look and
   says nothing about the time between two looks. It says nothing about agents that are already in.
+- The proof and the simulation count a question from the moment it leaves the agent. The GPU has it
+  only when it arrives. In the third run that took some 2.5 seconds, and we don't know why.
 - The simulation holds only what our explanation needs, with round numbers that belong to no GPU.
   How often a machine is lost depends on them, which is why the table has five made-up machines.
   The simulation shows that the explanation suffices. It can't show that nothing else was at work.
