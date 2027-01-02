@@ -1,0 +1,15 @@
+start	edition-7	2	2	5
+ready	headings	1
+ready	captions	1
+ready	links	1
+take	north
+take	south
+ask	1	Which spelling?	House style v7	UK	UK	US
+ask	2	Which spelling?	House style v7	US	UK	US
+take	north
+finish	3
+reply	edition-7	3cefaa555fe988ad95a0b057fb43174c8f533b0b17c249f94d1b7ca719a0c656	UK
+take	south
+take	north
+finish	4
+finish	5

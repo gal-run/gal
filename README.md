@@ -67,6 +67,7 @@ internally: one tree, one history, every project a folder.
 | [GAL](products/gal/) | You write a rule for your coding agents once. It arrives at each of them, you see whether it holds, and your team sees who decided: the `gal` command (Rust), small services (Go) and a web app | runs on your computer or your own server |
 | [GAL Capacity](products/gal-capacity/) | A standalone Go planner for requests that compete for shared resources | unpublished development build |
 | [GAL Delivery](products/gal-delivery/) | Check the next step against a project’s delivery policy and recheck it before a conditional write | Go library and offline command |
+| [GAL Teams](products/gal-teams/) | One lead collects questions while workers claim ready tasks against a shared budget | Go library and offline command |
 
 ## Conventions
 
