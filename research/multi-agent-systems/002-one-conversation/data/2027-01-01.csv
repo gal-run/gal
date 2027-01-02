@@ -1,0 +1,5 @@
+workers,cases,separate_optimal,reserved_optimal,largest_delay
+1,550,550,150,8
+2,550,550,360,2
+4,550,550,516,1
+8,550,550,547,1

@@ -58,6 +58,7 @@ internally: one tree, one history, every project a folder.
 | <img src="logo/logo.svg" alt="" width="56"> | [Evaluations Research](research/evaluations/) | How to check rules about responsibility, tell when evidence is missing and measure the effect of review | draft 0.2.0 and [study 003 on when and where to ask](research/evaluations/providers.md), 1 Jan 2027 |
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 005 and 007 answered, 19 to 22 Dec 2026 |
 | <img src="logo/logo.svg" alt="" width="56"> | [Cloud Computing Research](research/cloud-computing/) | Which requests can start, and how do distributed schedulers make that decision? | studies 001–007, draft 0.7.0, 1 Jan 2027 |
+| <img src="logo/logo.svg" alt="" width="56"> | [Multi-Agent Systems](research/multi-agent-systems/) | When must a team wait for a person, when does another agent help, and what do many agents need from one machine? | paper *Governed Coding Swarm*, draft 0.6.0, and studies 001 to 005, 2 Jan 2027 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | Does any known theory say how much energy empty space has? A paper with 48 ideas put to the question, 108 studies, machine-checked proofs and a film | published here 19 Dec 2026; the paper is at version 0.2.0 |
 
 ### Products
@@ -113,7 +114,7 @@ project's README says how to rerun it.
 
 ## License
 
-Each project folder states its own license. [Cloud Computing Research](research/cloud-computing/) uses [CC BY 4.0](research/cloud-computing/LICENSE-TEXT) for text, figures and data and [Apache-2.0](research/cloud-computing/LICENSE) for code.
+Each project folder states its own license. [Cloud Computing Research](research/cloud-computing/) uses [CC BY 4.0](research/cloud-computing/LICENSE-TEXT) for text, figures and data and [Apache-2.0](research/cloud-computing/LICENSE) for code. [Multi-Agent Systems](research/multi-agent-systems/) uses [CC BY 4.0](LICENSE-TEXT) for text and data and [Apache-2.0](LICENSE) for code.
 
 [`research/agent-configuration/`](research/agent-configuration/): text,
 figures and data under [CC BY 4.0](research/agent-configuration/LICENSE-TEXT), code under

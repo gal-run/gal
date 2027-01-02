@@ -1,0 +1,34 @@
+\begin{center}\sffamily
+\begin{tikzpicture}[x=2.34cm,y=.78cm]
+\foreach \i/\label in {0/1,1/2,2/3,3/4,4/5} {
+  \node[font=\footnotesize] at (\i+.5,1.23) {Round \label};
+}
+\foreach \y/\label in {0/Agent A,-1/Agent B,-3.9/Agent A,-4.9/Agent B} {
+  \node[anchor=east,font=\small] at (-.04,\y+.45) {\label};
+  \foreach \i in {0,...,4} {
+    \draw[black!20,thin] (\i+.018,\y+.03) rectangle (\i+.982,\y+.91);
+  }
+}
+\foreach \x/\y/\what in {0/0/1,0/-1/2,1/-1/3,0/-3.9/1,0/-4.9/2,1/-4.9/3} {
+   \fill[ink!13] (\x+.018,\y+.03) rectangle (\x+.982,\y+.91);
+   \node[font=\small] at (\x+.5,\y+.45) {\ifcase\what\or Spelling\or Links\or Figures\fi};
+}
+\foreach \x/\y/\what in {2/0/1,2/-1/2,3/0/3,3/-1/4,2/-3.9/1,2/-4.9/2,3/-4.9/3,4/-4.9/4} {
+   \fill[ink] (\x+.018,\y+.03) rectangle (\x+.982,\y+.91);
+   \node[font=\small,text=white] at (\x+.5,\y+.45) {\ifcase\what\or Install\or Launch\or Upgrade\or Remove\fi};
+}
+\foreach \x/\y in {1/0,3/-3.9} {
+   \fill[black!14] (\x+.018,\y+.03) rectangle (\x+.982,\y+.91);
+   \node[font=\small] at (\x+.5,\y+.45) {Away};
+}
+\node[font=\small] at (1.5,-3.45) {Idle};
+\foreach \y in {0,-3.9} {
+   \draw[very thick,ink] (2,\y+1.0) -- (2,\y-1.07);
+   \node[anchor=north,font=\footnotesize,text=ink] at (2,\y-1.07) {Reply};
+}
+\draw[very thick] (4,1) -- (4,-1.07);
+\draw[very thick] (5,-2.9) -- (5,-4.97);
+\node[anchor=north,font=\footnotesize] at (4,-1.07) {Finish};
+\node[anchor=north,font=\footnotesize] at (5,-4.97) {Finish};
+\end{tikzpicture}
+\end{center}

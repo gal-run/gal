@@ -1,0 +1,140 @@
+{
+  "decisions": {
+    "streams": 7776,
+    "necessary_by_stream": {
+      "5": 32,
+      "6": 320,
+      "7": 1280,
+      "8": 2560,
+      "9": 2560,
+      "10": 1024
+    },
+    "requests": {
+      "lead": 64800,
+      "direct": 77760,
+      "agreed": 64800,
+      "forward": 77760,
+      "unified": 64800
+    },
+    "permitted_per_arrangement": 38880
+  },
+  "work": {
+    "rows": [
+      {
+        "budget": 1,
+        "cases": 8,
+        "tie": 6,
+        "less": 2,
+        "unused": 2,
+        "different_work": 2,
+        "best_worst_loss": 1
+      },
+      {
+        "budget": 2,
+        "cases": 27,
+        "tie": 17,
+        "less": 10,
+        "unused": 12,
+        "different_work": 9,
+        "best_worst_loss": 1
+      },
+      {
+        "budget": 3,
+        "cases": 64,
+        "tie": 36,
+        "less": 28,
+        "unused": 40,
+        "different_work": 24,
+        "best_worst_loss": 2
+      },
+      {
+        "budget": 4,
+        "cases": 125,
+        "tie": 65,
+        "less": 60,
+        "unused": 100,
+        "different_work": 50,
+        "best_worst_loss": 2
+      },
+      {
+        "budget": 5,
+        "cases": 216,
+        "tie": 106,
+        "less": 110,
+        "unused": 210,
+        "different_work": 90,
+        "best_worst_loss": 3
+      },
+      {
+        "budget": 6,
+        "cases": 343,
+        "tie": 161,
+        "less": 182,
+        "unused": 392,
+        "different_work": 147,
+        "best_worst_loss": 3
+      },
+      {
+        "budget": 7,
+        "cases": 512,
+        "tie": 232,
+        "less": 280,
+        "unused": 672,
+        "different_work": 224,
+        "best_worst_loss": 4
+      },
+      {
+        "budget": 8,
+        "cases": 729,
+        "tie": 321,
+        "less": 408,
+        "unused": 1080,
+        "different_work": 324,
+        "best_worst_loss": 4
+      },
+      {
+        "budget": 9,
+        "cases": 1000,
+        "tie": 430,
+        "less": 570,
+        "unused": 1650,
+        "different_work": 450,
+        "best_worst_loss": 5
+      },
+      {
+        "budget": 10,
+        "cases": 1331,
+        "tie": 561,
+        "less": 770,
+        "unused": 2420,
+        "different_work": 605,
+        "best_worst_loss": 5
+      },
+      {
+        "budget": 11,
+        "cases": 1728,
+        "tie": 716,
+        "less": 1012,
+        "unused": 3432,
+        "different_work": 792,
+        "best_worst_loss": 6
+      },
+      {
+        "budget": 12,
+        "cases": 2197,
+        "tie": 897,
+        "less": 1300,
+        "unused": 4732,
+        "different_work": 1014,
+        "best_worst_loss": 6
+      }
+    ],
+    "totals": {
+      "cases": 8280,
+      "tie": 3548,
+      "less": 4732,
+      "unused": 14742,
+      "different_work": 3731
+    }
+  }
+}

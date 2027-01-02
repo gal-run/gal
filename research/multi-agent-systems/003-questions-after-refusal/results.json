@@ -1,0 +1,44 @@
+{
+  "rows": [
+    {
+      "tasks": 1,
+      "snapshots": 4,
+      "all_questions": 1,
+      "surviving": 1,
+      "changed": 0,
+      "newly_proposable": 0
+    },
+    {
+      "tasks": 2,
+      "snapshots": 32,
+      "all_questions": 16,
+      "surviving": 15,
+      "changed": 1,
+      "newly_proposable": 0
+    },
+    {
+      "tasks": 3,
+      "snapshots": 512,
+      "all_questions": 384,
+      "surviving": 335,
+      "changed": 46,
+      "newly_proposable": 14
+    },
+    {
+      "tasks": 4,
+      "snapshots": 16384,
+      "all_questions": 16384,
+      "surviving": 13227,
+      "changed": 2760,
+      "newly_proposable": 1030
+    }
+  ],
+  "total": {
+    "snapshots": 16932,
+    "all_questions": 16785,
+    "surviving": 13578,
+    "changed": 2807,
+    "newly_proposable": 1044,
+    "withheld": 3207
+  }
+}

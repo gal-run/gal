@@ -1,0 +1,17 @@
+{
+  "tasks": ["spelling", "links", "figures", "install", "launch", "upgrade", "remove", "report"],
+  "needs_system": ["install", "launch", "upgrade", "remove"],
+  "budget": 9,
+  "steps": [
+    {"case":"start",          "workers":2,"questions":1,"offer":["spelling","links"],"accepted":0,"spend":0},
+    {"case":"lower",          "workers":1,"questions":1,"offer":["figures"],"accepted":2,"spend":2},
+    {"case":"answer",         "workers":2,"questions":0,"offer":["install","launch"],"accepted":3,"spend":3},
+    {"case":"continue",       "workers":2,"questions":0,"offer":["upgrade","remove"],"accepted":5,"spend":5},
+    {"case":"collect",        "workers":2,"questions":0,"offer":["report"],"accepted":7,"spend":7},
+    {"case":"changed",        "workers":2,"questions":1,"offer":[],"accepted":6,"spend":7},
+    {"case":"refused",        "workers":2,"questions":0,"offer":[],"accepted":6,"spend":7},
+    {"case":"customer",       "workers":2,"questions":0,"offer":["upgrade"],"accepted":6,"spend":7},
+    {"case":"new-report",     "workers":2,"questions":0,"offer":["report"],"accepted":7,"spend":8},
+    {"case":"finished",       "workers":2,"questions":0,"offer":[],"accepted":8,"spend":9}
+  ]
+}

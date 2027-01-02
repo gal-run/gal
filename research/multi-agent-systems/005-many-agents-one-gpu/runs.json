@@ -1,0 +1,125 @@
+{
+ "first": {
+  "agents at most": 48,
+  "how they met the machine": "already at work",
+  "pieces": {
+   "answered": 358,
+   "failed": 15,
+   "stopped": 0,
+   "never begun": 0
+  },
+  "questions": 4209,
+  "share of the text that had been read before": 0.875,
+  "machine seconds for each answer": 5.5,
+  "processor seconds for each question": 4.0,
+  "processor seconds for each answer": 47.1,
+  "rented machine": {
+   "seconds in which it took questions": 1659.0,
+   "questions answered": 3200,
+   "full": 0.87,
+   "questions under way, mean": 36.5,
+   "questions under way, most": 48,
+   "first questions": {
+    "how_many": 44,
+    "the_first_after": 0.0,
+    "asked_within": 18.6,
+    "answered_within": 104.0
+   },
+   "longest silence between two questions": 0,
+   "next question after the last answer": 0.6,
+   "machine seconds of a question": 0.451,
+   "seconds until a question is answered": 18.9,
+   "pause of an agent, mean": 4.0,
+   "pieces begun on it": {
+    "answered": 304,
+    "failed": 5,
+    "stopped": 0
+   },
+   "rented seconds": 2206.0,
+   "rented seconds before the first question": 546.0,
+   "rented seconds for each answer begun on it": 7.3
+  }
+ },
+ "second": {
+  "agents at most": 44,
+  "how they met the machine": "together",
+  "pieces": {
+   "answered": 41,
+   "failed": 0,
+   "stopped": 44,
+   "never begun": 303
+  },
+  "questions": 461,
+  "share of the text that had been read before": 0.74,
+  "machine seconds for each answer": 6.0,
+  "processor seconds for each question": 3.38,
+  "processor seconds for each answer": 38.1,
+  "rented machine": {
+   "seconds in which it took questions": 71.1,
+   "questions answered": 44,
+   "full": 0.732,
+   "questions under way, mean": 34.7,
+   "questions under way, most": 44,
+   "first questions": {
+    "how_many": 44,
+    "the_first_after": 9.7,
+    "asked_within": 3.3,
+    "answered_within": 3.0
+   },
+   "longest silence between two questions": 0,
+   "next question after the last answer": 12.5,
+   "machine seconds of a question": 1.183,
+   "seconds until a question is answered": 56.1,
+   "pause of an agent, mean": null,
+   "pieces begun on it": {
+    "answered": 0,
+    "failed": 0,
+    "stopped": 44
+   },
+   "rented seconds": 622.1,
+   "rented seconds before the first question": 560.8,
+   "rented seconds for each answer begun on it": null
+  }
+ },
+ "third": {
+  "agents at most": 44,
+  "how they met the machine": "at a door",
+  "pieces": {
+   "answered": 295,
+   "failed": 14,
+   "stopped": 21,
+   "never begun": 114
+  },
+  "questions": 6352,
+  "share of the text that had been read before": 0.935,
+  "machine seconds for each answer": 7.9,
+  "processor seconds for each question": 3.58,
+  "processor seconds for each answer": 77.1,
+  "rented machine": {
+   "seconds in which it took questions": 2694.3,
+   "questions answered": 6000,
+   "full": 0.802,
+   "questions under way, mean": 25.4,
+   "questions under way, most": 44,
+   "first questions": {
+    "how_many": 44,
+    "the_first_after": 0.0,
+    "asked_within": 73.3,
+    "answered_within": 64.0
+   },
+   "longest silence between two questions": 0,
+   "next question after the last answer": 0.4,
+   "machine seconds of a question": 0.36,
+   "seconds until a question is answered": 11.4,
+   "pause of an agent, mean": 6.0,
+   "pieces begun on it": {
+    "answered": 225,
+    "failed": 10,
+    "stopped": 21
+   },
+   "rented seconds": 3237.9,
+   "rented seconds before the first question": 542.7,
+   "rented seconds for each answer begun on it": 14.4
+  }
+ }
+}

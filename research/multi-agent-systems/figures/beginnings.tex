@@ -1,0 +1,21 @@
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Lost, of 50 runs}} & \multicolumn{3}{c}{\textbf{Silence, seconds}}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{} & \textbf{Together} & \textbf{Door} & \textbf{Slow door} & \textbf{Together} & \textbf{Door} & \textbf{Slow door}\\
+\midrule
+8 agents & 48 & 48 & 49 & 1.8 & 1.8 & 1.8\\
+16 agents & 43 & 1 & 17 & 1.4 & 0.0 & 0.5\\
+24 agents & 50 & 0 & 4 & 1.9 & 0.0 & 0.4\\
+32 agents & 50 & 0 & 1 & 2.6 & 0.0 & 0.4\\
+44 agents & 50 & 0 & 1 & 3.5 & 0.0 & 0.4\\
+64 agents & 50 & 0 & 1 & 4.6 & 0.0 & 0.4\\
+\midrule
+\multicolumn{7}{l}{\emph{44 agents on another machine}}\\
+half as fast & 17 & 0 & 0 & 0.8 & 0.0 & 0.0\\
+twice as fast & 50 & 0 & 25 & 4.8 & 0.0 & 1.0\\
+reads faster, writes slower & 13 & 0 & 0 & 0.6 & 0.0 & 0.0\\
+reads slower, writes faster & 50 & 0 & 22 & 4.8 & 0.0 & 0.9\\
+\bottomrule
+\end{tabular}
+\end{center}

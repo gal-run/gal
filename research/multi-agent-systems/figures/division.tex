@@ -1,0 +1,31 @@
+\begin{center}\sffamily
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\footnotesize},
+ actor/.style={draw=ink,rounded corners=2pt,minimum width=2.65cm,minimum height=.67cm,fill=white},
+ lead/.style={actor,fill=ink,text=white}, agent/.style={draw=ink,fill=ink!9,minimum width=1.26cm,minimum height=.6cm}]
+\foreach \x/\cap in {0/Lead assigns,5/Peers decide,10/One conversation} {
+  \node[font=\small\bfseries] at (\x,0) {\cap};
+  \node[actor] (h\x) at (\x,-.8) {Person};
+  \node[agent] (a\x) at (\x-1.08,-4.12) {A};
+  \node[agent] (b\x) at (\x+1.08,-4.12) {B};
+}
+\draw[black!22] (2.5,.15)--(2.5,-4.83);
+\draw[black!22] (7.5,.15)--(7.5,-4.83);
+\node[lead] (l) at (0,-2.45) {Lead};
+\draw[<->,ink] (h0)--(l);
+\draw[->,ink] (l)--(a0);
+\draw[->,ink] (l)--(b0);
+\node at (0,-3.27) {assigns};
+\draw[<->,ink] (a5)--(b5);
+\draw[<->,ink] (h5.south west)--(a5.north);
+\draw[<->,ink] (h5.south east)--(b5.north);
+\node[align=center] at (5,-2.4) {Agree\\who asks};
+\node[lead] (v) at (10,-1.96) {Lead};
+\node[actor] (g) at (10,-3.04) {Ready checks};
+\draw[<->,ink] (h10)--(v);
+\draw[->,ink] (v)--(g);
+\draw[->,ink] (a10)--(g.south west);
+\draw[->,ink] (b10)--(g.south east);
+\foreach \x/\t in {0/One assigns both,5/Workers confer,10/Each claims a check}
+  \node[font=\scriptsize] at (\x,-4.82) {\t};
+\end{tikzpicture}
+\end{center}

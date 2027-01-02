@@ -1,0 +1,7 @@
+,we expected,we found,result
+E1,The machine is not given back by its rule while there are pieces that nobody has begun,"The rule had been changed before we wrote this. By the old one it would have been given back after 53 seconds","not met in substance"
+E2,The first answers of the first 44 agents are spread over at least 30 seconds,64 seconds,held
+E3,At least 90 per cent full in the middle and at least 85 in the whole window,"89.9 and 88.5 as registered, 81.5 and 80.2 with the right speed",failed
+E4,An answered piece of the most frequent kind takes 2.7 to 6.0 seconds of the machine on average,"6.38 seconds as registered, 6.03 with the right speed",failed
+E5,At least 90 in 100 of the pieces begun there and not cut off come back with an answer,225 of 235 or 95.7 in 100,held
+E6,In step the machine is full to the share of § 21 within ten points,57.9 per cent by the formula and 66.3 in fact,held

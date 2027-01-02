@@ -1,0 +1,22 @@
+\begin{center}\sffamily
+\begin{tikzpicture}[x=1.02cm,y=.88cm]
+\foreach \u in {0,...,4} {
+  \node at (\u+.5,-.39) {\u};
+  \node at (-.36,\u+.5) {\u};
+  \foreach \v in {0,...,4} {
+    \pgfmathtruncatemacro{\z}{ceil(max(0,\u+\v-3,\v-1)/2)}
+    \ifnum\z=0 \def\shade{ink}\def\fg{white}
+    \else \def\shade{ink!10}\def\fg{black}\fi
+    \fill[\shade] (\u+.02,\v+.02) rectangle (\u+.98,\v+.98);
+    \node[text=\fg] at (\u+.5,\v+.5) {\z};
+  }
+}
+\node at (2.5,-1.04) {Places lost before the reply};
+\node[rotate=90] at (-1.04,2.5) {Places lost after the reply};
+\foreach \x/\y in {2/0,1/1,0/2} {
+  \draw[thick] (\x+.04,\y+.04) rectangle (\x+.96,\y+.96);
+}
+\node[anchor=west,text width=6cm,align=left,font=\small] at (5.55,3.7) {Two workers have two ready checks. Three more need a reply after round two. They can finish in four rounds.};
+\node[anchor=west,text width=6cm,align=left,font=\small] at (5.55,1.42) {Each cell gives the extra rounds required. A zero preserves the deadline. The three outlined cases all remove exactly two places.};
+\end{tikzpicture}
+\end{center}

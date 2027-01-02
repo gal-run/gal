@@ -1,0 +1,31 @@
+machine,agents,begin,runs,lost,"answers when lost, most","longest silence, median of the runs","longest silence, most","first answers spread over, median","all done after, median"
+plain,8,together,50,48,0,1.8,2.7,1.2,1425
+plain,8,door,50,48,0,1.8,2.7,1.2,1425
+plain,8,door that looks every 2 seconds,50,49,23,1.8,2.7,1.2,1438
+plain,16,together,50,43,0,1.4,1.9,1.4,938
+plain,16,door,50,1,0,0.0,1.1,25.6,933
+plain,16,door that looks every 2 seconds,50,17,0,0.5,2.0,23.1,941
+plain,24,together,50,50,0,1.9,3.0,1.4,785
+plain,24,door,50,0,,0.0,0.4,54.0,780
+plain,24,door that looks every 2 seconds,50,4,0,0.4,1.6,47.9,786
+plain,32,together,50,50,0,2.6,3.6,1.4,723
+plain,32,door,50,0,,0.0,0.0,85.5,712
+plain,32,door that looks every 2 seconds,50,1,0,0.4,1.0,84.8,715
+plain,44,together,50,50,0,3.5,5.2,1.5,688
+plain,44,door,50,0,,0.0,0.0,135.9,676
+plain,44,door that looks every 2 seconds,50,1,0,0.4,1.0,145.1,678
+plain,64,together,50,50,0,4.6,6.9,1.9,675
+plain,64,door,50,0,,0.0,0.0,239.3,663
+plain,64,door that looks every 2 seconds,50,1,0,0.4,1.0,261.8,666
+half as fast,44,together,50,17,0,0.8,2.9,3.1,1309
+half as fast,44,door,50,0,,0.0,0.0,285.6,1317
+half as fast,44,door that looks every 2 seconds,50,0,,0.0,0.7,301.7,1317
+twice as fast,44,together,50,50,0,4.8,5.5,0.8,413
+twice as fast,44,door,50,0,,0.0,0.0,62.9,386
+twice as fast,44,door that looks every 2 seconds,50,25,0,1.0,1.6,61.0,389
+"reads faster, writes slower",44,together,50,13,0,0.6,2.8,3.1,669
+"reads faster, writes slower",44,door,50,0,,0.0,0.0,100.2,674
+"reads faster, writes slower",44,door that looks every 2 seconds,50,0,,0.0,0.3,111.7,678
+"reads slower, writes faster",44,together,50,50,0,4.8,5.5,0.8,1039
+"reads slower, writes faster",44,door,50,0,,0.0,0.0,244.9,1014
+"reads slower, writes faster",44,door that looks every 2 seconds,50,22,0,0.9,1.7,234.1,1013

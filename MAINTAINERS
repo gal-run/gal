@@ -104,6 +104,13 @@ S:	Maintained
 P:	research/imagined-cosmos/CONTRIBUTING.md
 F:	research/imagined-cosmos/
 
+MULTI-AGENT SYSTEMS
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
+S:	Maintained
+P:	research/multi-agent-systems/README.md
+F:	research/multi-agent-systems/
+
 SECURITY
 M:	Shay <patches@lists.gal.run>
 L:	security@gal.run
