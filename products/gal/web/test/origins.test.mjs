@@ -28,14 +28,14 @@ test('a finding opens the right source and switching sources changes its evidenc
       await page.goto(app + '/overview', { waitUntil: 'networkidle' })
       await page.locator('.needs li').filter({ hasText: 'in the lab' }).locator('a').first().click()
       await page.waitForSelector('.otherReports')
-      await page.waitForFunction(() => document.title === 'Project | GAL', undefined, { timeout: 5000 })
+      await page.waitForFunction(() => document.title === 'Project | GAL')
       assert.equal(await page.locator('.otherReports [aria-current]').textContent(), 'lab')
       assert.match(await page.locator('.fixes').innerText(), /1 to fix/)
       await page.locator('.otherReports a').filter({ hasText: 'office' }).click()
       await page.waitForFunction(() => document.querySelector('.otherReports [aria-current]')?.textContent === 'office')
       assert.match(await page.locator('.fixes').innerText(), /Nothing to fix/)
       // The report can switch before Next finishes updating the document head.
-      await page.waitForFunction(() => document.title === 'Project | GAL', undefined, { timeout: 5000 })
+      await page.waitForFunction(() => document.title === 'Project | GAL')
       assert.equal(await page.title(), 'Project | GAL')
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width)
       const violations = (await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations

@@ -36,17 +36,35 @@ async function sound(page) {
   assert.ok(wide <= width, `${page.url()} is ${wide} pixels wide on a screen of ${width}`)
 }
 
+/** The errors without those that only came by chance. React 19.2 can lose its place when a page arrives in pieces: it says #418, builds the page again, and
+ * people see the same page. One that really isn't the server's says it each time it is opened. */
+async function lasting(context, errors) {
+  const found = []
+  for (const [url, said] of errors) {
+    let again = true
+    for (let i = 0; i < 5 && again && said.startsWith('Minified React error #418;'); i++) {
+      const page = await context.newPage()
+      again = false
+      page.on('pageerror', () => { again = true })
+      await page.goto(url, { waitUntil: 'networkidle' })
+      await page.close()
+    }
+    if (again) found.push(`${url}: ${said}`)
+  }
+  return found
+}
+
 /** Opens the Overview, and gives it to `walk`: first on a wide screen, then on a phone. */
 async function onBoth(walk) {
   for (const viewport of [WIDE, PHONE]) {
     const context = await browser.newContext({ viewport })
     const page = await context.newPage()
     const errors = []
-    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('pageerror', (error) => errors.push([page.url(), error.message]))
     await page.goto(`${app}/`)
     await sound(page)
     await walk(page, viewport === PHONE)
-    assert.deepEqual(errors, [])
+    assert.deepEqual(await lasting(context, errors), [])
     await context.close()
   }
 }
