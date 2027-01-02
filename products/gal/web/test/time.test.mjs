@@ -95,8 +95,8 @@ test('three-agent CLI export opens locally, can be filtered and never leaves the
       const context = await browser.newContext({ viewport:{width,height:900}, colorScheme:width === 320 ? 'dark' : 'light' })
       const page = await context.newPage()
       await page.goto(app+'/time',{waitUntil:'networkidle'})
-      const uploads = []
-      page.on('request',r => uploads.push(r.method()))
+      const sent = [] // without the menu's links, which the page loads ahead once it has time
+      page.on('request',r => { if (!r.headers()['next-router-prefetch']) sent.push(`${r.method()} ${r.url()}`) })
       const open = (text,name='time.json') => page.locator('input[type=file]').setInputFiles({name,mimeType:'application/json',buffer:Buffer.from(text)})
       await page.getByRole('button',{name:'Explore an example'}).click()
       await page.waitForSelector('.timeCard')
@@ -119,7 +119,7 @@ test('three-agent CLI export opens locally, can be filtered and never leaves the
       assert.equal(await page.locator('.timeRing strong').innerText(),'1h 41m')
       await page.getByRole('button',{name:'Clear'}).click()
       assert.equal(await page.locator('.timeCard').count(),0)
-      assert.deepEqual(uploads,[])
+      assert.deepEqual(sent,[])
       await context.close()
     }
   } finally {
